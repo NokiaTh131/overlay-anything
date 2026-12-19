@@ -1,0 +1,5 @@
+{{Infobox
+|name        = Amethyst
+|category    = Mineral (Gem)
+|sellprice   = {{Prices|100}}
+}}

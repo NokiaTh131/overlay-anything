@@ -1,0 +1,10 @@
+[
+  {
+    "id": "npc:abigail/mon",
+    "npc": "npc:abigail",
+    "priority": -5,
+    "label": "Mon",
+    "entries": [ { "time": 3100, "location": "Pierre's shop" } ],
+    "mood": "happy"
+  }
+]

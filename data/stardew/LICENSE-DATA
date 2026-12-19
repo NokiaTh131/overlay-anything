@@ -1,0 +1,26 @@
+Data licence for everything under data/
+=======================================
+
+The game facts in data/ (seed files, pack.json, the compiled *.pack.sqlite,
+golden cases, review reports) are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 3.0 Unported licence (CC BY-NC-SA 3.0),
+https://creativecommons.org/licenses/by-nc-sa/3.0/ , because they describe and
+are intended to be (re)derived from the Stardew Valley Wiki
+(https://stardewvalleywiki.com), whose text is published under that licence.
+
+Attribution: Stardew Valley Wiki contributors, https://stardewvalleywiki.com .
+Every fact in the pack carries a source_url pointing at the wiki page it
+corresponds to.
+
+IMPORTANT for this version: the wiki could not be reached from the build
+environment, so the shipped facts were written by an AI model (Claude) from
+its own knowledge of the game, marked source_type "llm_extracted" and
+review_status "unreviewed". Re-run the pipeline against the live wiki and
+review the report before relying on them.
+
+No game assets (images, sprites, extracted game files) are included.
+Stardew Valley is a trademark of ConcernedApe LLC. This project is not
+affiliated with or endorsed by ConcernedApe or the Stardew Valley Wiki.
+
+The code in this repository (everything outside data/) is MIT-licensed; see
+the LICENSE file in the repository root.

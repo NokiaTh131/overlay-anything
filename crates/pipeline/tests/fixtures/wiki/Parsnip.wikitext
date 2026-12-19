@@ -1,0 +1,13 @@
+{{Infobox
+|name        = Parsnip
+|image       = Parsnip.png
+|description = A spring tuber closely related to the carrot. It has an earthy taste and is full of nutrients.
+|category    = Vegetable
+|season      = {{Season|Spring}}
+|seed        = [[Parsnip Seeds]]
+|growth      = 4 days
+|xp          = 8 Farming XP
+|edibility   = 10
+|sellprice   = {{Prices|35}}
+}}
+The '''Parsnip''' is a vegetable crop that grows from [[Parsnip Seeds]] after 4 days.

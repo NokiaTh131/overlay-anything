@@ -1,0 +1,86 @@
+{{Infobox villager
+|name        = Abigail
+|image       = Abigail.png
+|birthday    = {{Season|Fall}} 13
+|lives       = [[Pelican Town]]
+|address     = [[Pierre's General Store]]
+|family      = [[Caroline]] (Mother)<br />[[Pierre]] (Father)
+|friends     = [[Sam]], [[Sebastian]]
+|marriage    = Yes
+|clinic      = [[Winter]] 4
+|favor       = {{name|Amethyst}}
+}}
+'''Abigail''' is a villager who lives at [[Pierre's General Store]] in [[Pelican Town]].<ref>Data file: NPCDispositions.</ref>
+<!-- This comment must be ignored: {{Infobox villager|name=Wrong}} -->
+
+==Gifts==
+{{Gifts intro|Abigail}}
+
+===Love===
+{{Quote|I seriously love this! You're the best, @!}}
+{| class="wikitable sortable roundedborder"
+!Image
+!Name
+!Description
+|-
+|{{name|Amethyst|24}}
+|A purple variant of quartz.
+|-
+|[[File:Banana Pudding.png|24px|link=Banana Pudding]] [[Banana Pudding]]
+|A creamy dessert.
+|-
+|{{name|Chocolate Cake}}
+|Rich and moist.
+|-
+|{{name|Pufferfish}}
+|Inflates when threatened.
+|-
+|{{name|Pumpkin}}
+|A fall favorite.
+|}
+
+===Like===
+{{Quote|Hey, how'd you know I wanted this? Looks great!}}
+* {{name|Quartz}}
+* All Universal Likes ''(see [[Friendship#Universal Likes|Universal Likes]])''
+
+===Neutral===
+* All Universal Neutrals
+
+===Dislike===
+{{Quote|What is this?}}
+* All Universal Dislikes
+
+===Hate===
+{{Quote|What were you thinking? This is awful!}}
+* {{name|Clay}}
+* {{name|Holly}}
+
+==Schedule==
+Abigail's schedule changes with the seasons.
+
+===Spring===
+====Monday====
+{| class="wikitable"
+!Time !! Location
+|-
+| 9:00 AM || In her room at [[Pierre's General Store]].
+|-
+| 1:30 PM || Walks to the [[Pelican Town|town square]].
+|-
+| 6:00 PM || Back in her room at [[Pierre's General Store]].
+|}
+
+===Rain===
+{| class="wikitable"
+|-
+| 10:00 AM || Plays video games at [[Pierre's General Store]].
+|-
+| 4:00 PM || Practices the flute in her room.
+|}
+
+===Marriage===
+After marriage, Abigail sometimes spends the day with her parents. On Mondays she visits [[Pierre's General Store]] and on rainy days she stays home playing games.
+
+==Heart Events==
+Irrelevant section with a [[Mountain]] link.

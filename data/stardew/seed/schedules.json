@@ -1,0 +1,4873 @@
+{
+  "defaults": {
+    "source_type": "llm_extracted",
+    "retrieved_at": "2026-12-19T00:00:00Z",
+    "confidence": 0.4,
+    "wiki_base": "https://stardewvalleywiki.com/"
+  },
+  "schedules": [
+    {
+      "id": "npc:abigail/default",
+      "npc": "npc:abigail",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "in her room"
+        },
+        {
+          "time": 1300,
+          "location": "location:pelican_town",
+          "note": "wandering around town (often near the graveyard)"
+        },
+        {
+          "time": 1700,
+          "location": "location:pierres_general_store",
+          "note": "home, in her room"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:abigail/fri",
+      "npc": "npc:abigail",
+      "priority": 90,
+      "label": "Fri",
+      "conditions": {
+        "weekday": [
+          "fri"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "in her room"
+        },
+        {
+          "time": 1300,
+          "location": "location:pelican_town",
+          "note": "wandering around town"
+        },
+        {
+          "time": 1800,
+          "location": "location:stardrop_saloon",
+          "note": "game room, playing Journey of the Prairie King"
+        },
+        {
+          "time": 2330,
+          "location": "location:pierres_general_store",
+          "note": "home"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.55
+    },
+    {
+      "id": "npc:abigail/sat",
+      "npc": "npc:abigail",
+      "priority": 91,
+      "label": "Sat",
+      "conditions": {
+        "weekday": [
+          "sat"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "in her room"
+        },
+        {
+          "time": 1100,
+          "location": "location:mountain",
+          "note": "by the mountain lake, sometimes playing her flute"
+        },
+        {
+          "time": 1700,
+          "location": "location:pierres_general_store",
+          "note": "home"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:abigail/rain",
+      "npc": "npc:abigail",
+      "priority": 50,
+      "label": "rain",
+      "conditions": {
+        "weather": [
+          "rain"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "in her room"
+        },
+        {
+          "time": 1200,
+          "location": "location:pierres_general_store",
+          "note": "around the house behind the shop"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:abigail/fall_15",
+      "npc": "npc:abigail",
+      "priority": 20,
+      "label": "fall_15",
+      "conditions": {
+        "season": [
+          "fall"
+        ],
+        "day_of_month": [
+          15
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "in her room"
+        },
+        {
+          "time": 1000,
+          "location": "location:harveys_clinic",
+          "note": "annual checkup at Harvey's clinic (date reconstructed, unverified)"
+        },
+        {
+          "time": 1300,
+          "location": "location:pierres_general_store",
+          "note": "home"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.3
+    },
+    {
+      "id": "npc:alex/default",
+      "npc": "npc:alex",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:1_river_road",
+          "note": "in his room"
+        },
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "yard in front of 1 River Road, throwing his gridball"
+        },
+        {
+          "time": 1600,
+          "location": "location:1_river_road",
+          "note": "home"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.5
+    },
+    {
+      "id": "npc:alex/summer",
+      "npc": "npc:alex",
+      "priority": 100,
+      "label": "summer",
+      "conditions": {
+        "season": [
+          "summer"
+        ]
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:1_river_road",
+          "note": "in his room"
+        },
+        {
+          "time": 1000,
+          "location": "location:beach",
+          "note": "at the beach"
+        },
+        {
+          "time": 1600,
+          "location": "location:pelican_town",
+          "note": "back in town"
+        },
+        {
+          "time": 1800,
+          "location": "location:1_river_road",
+          "note": "home"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:alex/rain",
+      "npc": "npc:alex",
+      "priority": 50,
+      "label": "rain",
+      "conditions": {
+        "weather": [
+          "rain"
+        ]
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:1_river_road",
+          "note": "indoors at home, in his room"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:elliott/default",
+      "npc": "npc:elliott",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:elliotts_cabin",
+          "note": "writing at his desk"
+        },
+        {
+          "time": 1100,
+          "location": "location:beach",
+          "note": "walking the beach near his cabin"
+        },
+        {
+          "time": 1700,
+          "location": "location:elliotts_cabin",
+          "note": "home, writing"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:elliott/fri",
+      "npc": "npc:elliott",
+      "priority": 90,
+      "label": "Fri",
+      "conditions": {
+        "weekday": [
+          "fri"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:elliotts_cabin",
+          "note": "writing at his desk"
+        },
+        {
+          "time": 1100,
+          "location": "location:beach",
+          "note": "walking the beach"
+        },
+        {
+          "time": 1700,
+          "location": "location:stardrop_saloon",
+          "note": "at a table in the saloon"
+        },
+        {
+          "time": 2300,
+          "location": "location:elliotts_cabin",
+          "note": "home"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:elliott/wed",
+      "npc": "npc:elliott",
+      "priority": 91,
+      "label": "Wed",
+      "conditions": {
+        "weekday": [
+          "wed"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:elliotts_cabin",
+          "note": "writing at his desk"
+        },
+        {
+          "time": 1000,
+          "location": "location:museum",
+          "note": "reading in the library"
+        },
+        {
+          "time": 1500,
+          "location": "location:beach",
+          "note": "walking the beach"
+        },
+        {
+          "time": 1700,
+          "location": "location:elliotts_cabin",
+          "note": "home"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.3
+    },
+    {
+      "id": "npc:elliott/sat_6",
+      "npc": "npc:elliott",
+      "priority": 80,
+      "label": "Sat_6",
+      "conditions": {
+        "weekday": [
+          "sat"
+        ],
+        "heart_level": {
+          "min": 6
+        }
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:elliotts_cabin",
+          "note": "writing at his desk"
+        },
+        {
+          "time": 1100,
+          "location": "location:beach",
+          "note": "walking the beach"
+        },
+        {
+          "time": 1800,
+          "location": "location:stardrop_saloon",
+          "note": "evening at the saloon (heart-gated variant, reconstructed)"
+        },
+        {
+          "time": 2300,
+          "location": "location:elliotts_cabin",
+          "note": "home"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.3
+    },
+    {
+      "id": "npc:elliott/rain",
+      "npc": "npc:elliott",
+      "priority": 50,
+      "label": "rain",
+      "conditions": {
+        "weather": [
+          "rain"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:elliotts_cabin",
+          "note": "indoors writing all day"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:emily/default",
+      "npc": "npc:emily",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:2_willow_lane",
+          "note": "sewing in her room"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "out in town / running errands at Pierre's"
+        },
+        {
+          "time": 1600,
+          "location": "location:stardrop_saloon",
+          "note": "working her shift behind the bar"
+        },
+        {
+          "time": 2400,
+          "location": "location:2_willow_lane",
+          "note": "home after closing"
+        }
+      ],
+      "page": "Emily#Schedule",
+      "confidence": 0.5
+    },
+    {
+      "id": "npc:haley/default",
+      "npc": "npc:haley",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:2_willow_lane",
+          "note": "in her room"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "around town, taking photos (often near the river/fountain)"
+        },
+        {
+          "time": 1700,
+          "location": "location:2_willow_lane",
+          "note": "home"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:haley/summer",
+      "npc": "npc:haley",
+      "priority": 100,
+      "label": "summer",
+      "conditions": {
+        "season": [
+          "summer"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:2_willow_lane",
+          "note": "in her room"
+        },
+        {
+          "time": 1000,
+          "location": "location:beach",
+          "note": "sunbathing on the beach"
+        },
+        {
+          "time": 1600,
+          "location": "location:2_willow_lane",
+          "note": "home"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.5
+    },
+    {
+      "id": "npc:haley/rain",
+      "npc": "npc:haley",
+      "priority": 50,
+      "label": "rain",
+      "conditions": {
+        "weather": [
+          "rain"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:2_willow_lane",
+          "note": "stays home in her room"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.5
+    },
+    {
+      "id": "npc:harvey/default",
+      "npc": "npc:harvey",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:harveys_room",
+          "note": "upstairs in his apartment"
+        },
+        {
+          "time": 900,
+          "location": "location:harveys_clinic",
+          "note": "working at the clinic (short hours)"
+        },
+        {
+          "time": 1200,
+          "location": "location:pelican_town",
+          "note": "walking around town"
+        },
+        {
+          "time": 1700,
+          "location": "location:harveys_room",
+          "note": "upstairs, listening to his radio"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:harvey/tue",
+      "npc": "npc:harvey",
+      "priority": 90,
+      "label": "Tue",
+      "conditions": {
+        "weekday": [
+          "tue"
+        ]
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:harveys_room",
+          "note": "upstairs in his apartment"
+        },
+        {
+          "time": 900,
+          "location": "location:harveys_clinic",
+          "note": "working at the clinic (open until 3pm)"
+        },
+        {
+          "time": 1500,
+          "location": "location:pelican_town",
+          "note": "walking around town"
+        },
+        {
+          "time": 1700,
+          "location": "location:harveys_room",
+          "note": "upstairs, listening to his radio"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.55
+    },
+    {
+      "id": "npc:harvey/thu",
+      "npc": "npc:harvey",
+      "priority": 91,
+      "label": "Thu",
+      "conditions": {
+        "weekday": [
+          "thu"
+        ]
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:harveys_room",
+          "note": "upstairs in his apartment"
+        },
+        {
+          "time": 900,
+          "location": "location:harveys_clinic",
+          "note": "working at the clinic (open until 3pm)"
+        },
+        {
+          "time": 1500,
+          "location": "location:pelican_town",
+          "note": "walking around town"
+        },
+        {
+          "time": 1700,
+          "location": "location:harveys_room",
+          "note": "upstairs, listening to his radio"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.55
+    },
+    {
+      "id": "npc:leah/default",
+      "npc": "npc:leah",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:leahs_cottage",
+          "note": "sculpting in her cottage"
+        },
+        {
+          "time": 1100,
+          "location": "location:cindersap_forest",
+          "note": "foraging by the river near her cottage"
+        },
+        {
+          "time": 1600,
+          "location": "location:leahs_cottage",
+          "note": "home"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:leah/fri",
+      "npc": "npc:leah",
+      "priority": 90,
+      "label": "Fri",
+      "conditions": {
+        "weekday": [
+          "fri"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:leahs_cottage",
+          "note": "sculpting in her cottage"
+        },
+        {
+          "time": 1100,
+          "location": "location:cindersap_forest",
+          "note": "foraging by the river"
+        },
+        {
+          "time": 1800,
+          "location": "location:stardrop_saloon",
+          "note": "evening at the saloon"
+        },
+        {
+          "time": 2330,
+          "location": "location:leahs_cottage",
+          "note": "home"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:leah/rain",
+      "npc": "npc:leah",
+      "priority": 50,
+      "label": "rain",
+      "conditions": {
+        "weather": [
+          "rain"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:leahs_cottage",
+          "note": "indoors working on her art"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:maru/default",
+      "npc": "npc:maru",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:carpenters_shop",
+          "note": "tinkering in her room / workshop"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:maru/tue",
+      "npc": "npc:maru",
+      "priority": 90,
+      "label": "Tue",
+      "conditions": {
+        "weekday": [
+          "tue"
+        ]
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:carpenters_shop",
+          "note": "in her room"
+        },
+        {
+          "time": 900,
+          "location": "location:harveys_clinic",
+          "note": "working as the clinic nurse"
+        },
+        {
+          "time": 1600,
+          "location": "location:carpenters_shop",
+          "note": "home, tinkering"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:maru/thu",
+      "npc": "npc:maru",
+      "priority": 91,
+      "label": "Thu",
+      "conditions": {
+        "weekday": [
+          "thu"
+        ]
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:carpenters_shop",
+          "note": "in her room"
+        },
+        {
+          "time": 900,
+          "location": "location:harveys_clinic",
+          "note": "working as the clinic nurse"
+        },
+        {
+          "time": 1600,
+          "location": "location:carpenters_shop",
+          "note": "home, tinkering"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:penny/default",
+      "npc": "npc:penny",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:trailer",
+          "note": "at home"
+        },
+        {
+          "time": 1000,
+          "location": "location:pelican_town",
+          "note": "reading by the river / under a tree in town"
+        },
+        {
+          "time": 1700,
+          "location": "location:trailer",
+          "note": "home"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:penny/tue",
+      "npc": "npc:penny",
+      "priority": 90,
+      "label": "Tue",
+      "conditions": {
+        "weekday": [
+          "tue"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:trailer",
+          "note": "at home"
+        },
+        {
+          "time": 1000,
+          "location": "location:museum",
+          "note": "teaching Jas and Vincent in the library"
+        },
+        {
+          "time": 1400,
+          "location": "location:pelican_town",
+          "note": "back in town"
+        },
+        {
+          "time": 1700,
+          "location": "location:trailer",
+          "note": "home"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.5
+    },
+    {
+      "id": "npc:penny/wed",
+      "npc": "npc:penny",
+      "priority": 91,
+      "label": "Wed",
+      "conditions": {
+        "weekday": [
+          "wed"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:trailer",
+          "note": "at home"
+        },
+        {
+          "time": 1000,
+          "location": "location:museum",
+          "note": "teaching Jas and Vincent in the library"
+        },
+        {
+          "time": 1400,
+          "location": "location:pelican_town",
+          "note": "back in town"
+        },
+        {
+          "time": 1700,
+          "location": "location:trailer",
+          "note": "home"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.5
+    },
+    {
+      "id": "npc:penny/fri",
+      "npc": "npc:penny",
+      "priority": 92,
+      "label": "Fri",
+      "conditions": {
+        "weekday": [
+          "fri"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:trailer",
+          "note": "at home"
+        },
+        {
+          "time": 1000,
+          "location": "location:museum",
+          "note": "teaching Jas and Vincent in the library"
+        },
+        {
+          "time": 1400,
+          "location": "location:pelican_town",
+          "note": "back in town"
+        },
+        {
+          "time": 1700,
+          "location": "location:trailer",
+          "note": "home"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:penny/rain",
+      "npc": "npc:penny",
+      "priority": 50,
+      "label": "rain",
+      "conditions": {
+        "weather": [
+          "rain"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:trailer",
+          "note": "stays home"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:sam/default",
+      "npc": "npc:sam",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:1_willow_lane",
+          "note": "in his room playing guitar"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "skateboarding around town"
+        },
+        {
+          "time": 1700,
+          "location": "location:1_willow_lane",
+          "note": "home"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:sam/fri",
+      "npc": "npc:sam",
+      "priority": 90,
+      "label": "Fri",
+      "conditions": {
+        "weekday": [
+          "fri"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:1_willow_lane",
+          "note": "in his room playing guitar"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "skateboarding around town"
+        },
+        {
+          "time": 1800,
+          "location": "location:stardrop_saloon",
+          "note": "game room, playing pool with Sebastian"
+        },
+        {
+          "time": 2330,
+          "location": "location:1_willow_lane",
+          "note": "home"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.55
+    },
+    {
+      "id": "npc:sam/mon",
+      "npc": "npc:sam",
+      "priority": 91,
+      "label": "Mon",
+      "conditions": {
+        "weekday": [
+          "mon"
+        ]
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:1_willow_lane",
+          "note": "in his room"
+        },
+        {
+          "time": 900,
+          "location": "location:jojamart",
+          "note": "working at JojaMart"
+        },
+        {
+          "time": 1700,
+          "location": "location:1_willow_lane",
+          "note": "home, playing guitar"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:sam/wed",
+      "npc": "npc:sam",
+      "priority": 92,
+      "label": "Wed",
+      "conditions": {
+        "weekday": [
+          "wed"
+        ]
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:1_willow_lane",
+          "note": "in his room"
+        },
+        {
+          "time": 900,
+          "location": "location:jojamart",
+          "note": "working at JojaMart"
+        },
+        {
+          "time": 1700,
+          "location": "location:1_willow_lane",
+          "note": "home, playing guitar"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:sam/rain",
+      "npc": "npc:sam",
+      "priority": 50,
+      "label": "rain",
+      "conditions": {
+        "weather": [
+          "rain"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:1_willow_lane",
+          "note": "stays home in his room"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:sebastian/default",
+      "npc": "npc:sebastian",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 1000,
+          "location": "location:carpenters_shop",
+          "note": "in his basement room at the computer"
+        },
+        {
+          "time": 1800,
+          "location": "location:mountain",
+          "note": "by the mountain lake near his house"
+        },
+        {
+          "time": 2000,
+          "location": "location:carpenters_shop",
+          "note": "back in his room"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:sebastian/fri",
+      "npc": "npc:sebastian",
+      "priority": 90,
+      "label": "Fri",
+      "conditions": {
+        "weekday": [
+          "fri"
+        ]
+      },
+      "entries": [
+        {
+          "time": 1000,
+          "location": "location:carpenters_shop",
+          "note": "in his basement room"
+        },
+        {
+          "time": 1800,
+          "location": "location:stardrop_saloon",
+          "note": "game room, playing pool with Sam"
+        },
+        {
+          "time": 2330,
+          "location": "location:carpenters_shop",
+          "note": "home"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.55
+    },
+    {
+      "id": "npc:sebastian/rain",
+      "npc": "npc:sebastian",
+      "priority": 50,
+      "label": "rain",
+      "conditions": {
+        "weather": [
+          "rain"
+        ]
+      },
+      "entries": [
+        {
+          "time": 1000,
+          "location": "location:carpenters_shop",
+          "note": "in his basement room"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:shane/default",
+      "npc": "npc:shane",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:marnies_ranch",
+          "note": "in his room"
+        },
+        {
+          "time": 900,
+          "location": "location:jojamart",
+          "note": "working at JojaMart"
+        },
+        {
+          "time": 1700,
+          "location": "location:stardrop_saloon",
+          "note": "drinking at the saloon after work"
+        },
+        {
+          "time": 2400,
+          "location": "location:marnies_ranch",
+          "note": "home"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.5
+    },
+    {
+      "id": "npc:shane/sat",
+      "npc": "npc:shane",
+      "priority": 90,
+      "label": "Sat",
+      "conditions": {
+        "weekday": [
+          "sat"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:marnies_ranch",
+          "note": "around the ranch"
+        },
+        {
+          "time": 1800,
+          "location": "location:stardrop_saloon",
+          "note": "drinking at the saloon"
+        },
+        {
+          "time": 2400,
+          "location": "location:marnies_ranch",
+          "note": "home"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:shane/sun",
+      "npc": "npc:shane",
+      "priority": 91,
+      "label": "Sun",
+      "conditions": {
+        "weekday": [
+          "sun"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:marnies_ranch",
+          "note": "around the ranch"
+        },
+        {
+          "time": 1800,
+          "location": "location:stardrop_saloon",
+          "note": "drinking at the saloon"
+        },
+        {
+          "time": 2400,
+          "location": "location:marnies_ranch",
+          "note": "home"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.4
+    },
+    {
+      "id": "npc:pierre/default",
+      "npc": "npc:pierre",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "behind the shop counter"
+        },
+        {
+          "time": 1700,
+          "location": "location:pierres_general_store",
+          "note": "in the living quarters behind the shop"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:pierre/wed",
+      "npc": "npc:pierre",
+      "priority": 90,
+      "label": "Wed",
+      "conditions": {
+        "weekday": [
+          "wed"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "shop closed on Wednesdays"
+        },
+        {
+          "time": 1000,
+          "location": "location:pelican_town",
+          "note": "out in town while the shop is closed (where exactly: reconstructed)"
+        },
+        {
+          "time": 1700,
+          "location": "location:pierres_general_store",
+          "note": "home"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:robin/default",
+      "npc": "npc:robin",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:carpenters_shop",
+          "note": "behind the shop counter"
+        },
+        {
+          "time": 1700,
+          "location": "location:carpenters_shop",
+          "note": "in the house with Demetrius and Maru"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:robin/tue",
+      "npc": "npc:robin",
+      "priority": 90,
+      "label": "Tue",
+      "conditions": {
+        "weekday": [
+          "tue"
+        ]
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:carpenters_shop",
+          "note": "at home; counter closed on Tuesdays"
+        },
+        {
+          "time": 1000,
+          "location": "location:pelican_town",
+          "note": "in town for her aerobics class (exact spot reconstructed)"
+        },
+        {
+          "time": 1600,
+          "location": "location:carpenters_shop",
+          "note": "home"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:gus/default",
+      "npc": "npc:gus",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:stardrop_saloon",
+          "note": "in the saloon kitchen"
+        },
+        {
+          "time": 1200,
+          "location": "location:stardrop_saloon",
+          "note": "behind the bar"
+        },
+        {
+          "time": 2400,
+          "location": "location:stardrop_saloon",
+          "note": "closing up"
+        }
+      ],
+      "page": "Gus#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:linus/default",
+      "npc": "npc:linus",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 700,
+          "location": "location:linus_tent",
+          "note": "at his tent"
+        },
+        {
+          "time": 900,
+          "location": "location:mountain",
+          "note": "foraging around the mountain"
+        },
+        {
+          "time": 1500,
+          "location": "location:linus_tent",
+          "note": "back at his tent"
+        }
+      ],
+      "page": "Linus#Schedule",
+      "confidence": 0.35
+    },
+    {
+      "id": "npc:linus/rain",
+      "npc": "npc:linus",
+      "priority": 50,
+      "label": "rain",
+      "conditions": {
+        "weather": [
+          "rain"
+        ]
+      },
+      "entries": [
+        {
+          "time": 700,
+          "location": "location:linus_tent",
+          "note": "sheltering in his tent (guessed)"
+        }
+      ],
+      "page": "Linus#Schedule",
+      "confidence": 0.3
+    },
+    {
+      "id": "npc:willy/default",
+      "npc": "npc:willy",
+      "priority": 130,
+      "label": "default",
+      "conditions": {},
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:fish_shop",
+          "note": "behind the shop counter"
+        },
+        {
+          "time": 1700,
+          "location": "location:fish_shop",
+          "note": "in the back of his shop"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.5
+    },
+    {
+      "id": "npc:willy/sat",
+      "npc": "npc:willy",
+      "priority": 90,
+      "label": "Sat",
+      "conditions": {
+        "weekday": [
+          "sat"
+        ]
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:beach",
+          "note": "fishing (shop closed Saturdays)"
+        },
+        {
+          "time": 1700,
+          "location": "location:fish_shop",
+          "note": "home"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:abigail/egg_festival",
+      "npc": "npc:abigail",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:abigail/flower_dance",
+      "npc": "npc:abigail",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:abigail/luau",
+      "npc": "npc:abigail",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:abigail/dance_of_the_moonlight_jellies",
+      "npc": "npc:abigail",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "in her room"
+        },
+        {
+          "time": 1300,
+          "location": "location:pelican_town",
+          "note": "wandering around town (often near the graveyard)"
+        },
+        {
+          "time": 1700,
+          "location": "location:pierres_general_store",
+          "note": "home, in her room"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:abigail/stardew_valley_fair",
+      "npc": "npc:abigail",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:abigail/spirits_eve",
+      "npc": "npc:abigail",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "in her room"
+        },
+        {
+          "time": 1300,
+          "location": "location:pelican_town",
+          "note": "wandering around town (often near the graveyard)"
+        },
+        {
+          "time": 1700,
+          "location": "location:pierres_general_store",
+          "note": "home, in her room"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:abigail/festival_of_ice",
+      "npc": "npc:abigail",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:abigail/feast_of_the_winter_star",
+      "npc": "npc:abigail",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Abigail#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:pierre/egg_festival",
+      "npc": "npc:pierre",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "running his festival shop stand"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:pierre/flower_dance",
+      "npc": "npc:pierre",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "running his festival shop stand"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:pierre/luau",
+      "npc": "npc:pierre",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:pierre/dance_of_the_moonlight_jellies",
+      "npc": "npc:pierre",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "behind the shop counter"
+        },
+        {
+          "time": 1700,
+          "location": "location:pierres_general_store",
+          "note": "in the living quarters behind the shop"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:pierre/stardew_valley_fair",
+      "npc": "npc:pierre",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "running his competing booth"
+        },
+        {
+          "time": 1500,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:pierre/spirits_eve",
+      "npc": "npc:pierre",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pierres_general_store",
+          "note": "behind the shop counter"
+        },
+        {
+          "time": 1700,
+          "location": "location:pierres_general_store",
+          "note": "in the living quarters behind the shop"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "running his festival shop stand"
+        },
+        {
+          "time": 2350,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:pierre/festival_of_ice",
+      "npc": "npc:pierre",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:pierre/feast_of_the_winter_star",
+      "npc": "npc:pierre",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:pierres_general_store",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Pierre#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:alex/egg_festival",
+      "npc": "npc:alex",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_river_road",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:alex/flower_dance",
+      "npc": "npc:alex",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_river_road",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:alex/luau",
+      "npc": "npc:alex",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_river_road",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:alex/dance_of_the_moonlight_jellies",
+      "npc": "npc:alex",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:1_river_road",
+          "note": "in his room"
+        },
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "yard in front of 1 River Road, throwing his gridball"
+        },
+        {
+          "time": 1600,
+          "location": "location:1_river_road",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:1_river_road",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:alex/stardew_valley_fair",
+      "npc": "npc:alex",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:1_river_road",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:alex/spirits_eve",
+      "npc": "npc:alex",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:1_river_road",
+          "note": "in his room"
+        },
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "yard in front of 1 River Road, throwing his gridball"
+        },
+        {
+          "time": 1600,
+          "location": "location:1_river_road",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:1_river_road",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:alex/festival_of_ice",
+      "npc": "npc:alex",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_river_road",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:alex/feast_of_the_winter_star",
+      "npc": "npc:alex",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_river_road",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Alex#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:elliott/egg_festival",
+      "npc": "npc:elliott",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:elliotts_cabin",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:elliott/flower_dance",
+      "npc": "npc:elliott",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:elliotts_cabin",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:elliott/luau",
+      "npc": "npc:elliott",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:elliotts_cabin",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:elliott/dance_of_the_moonlight_jellies",
+      "npc": "npc:elliott",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:elliotts_cabin",
+          "note": "writing at his desk"
+        },
+        {
+          "time": 1100,
+          "location": "location:beach",
+          "note": "walking the beach near his cabin"
+        },
+        {
+          "time": 1700,
+          "location": "location:elliotts_cabin",
+          "note": "home, writing"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:elliotts_cabin",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:elliott/stardew_valley_fair",
+      "npc": "npc:elliott",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:elliotts_cabin",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:elliott/spirits_eve",
+      "npc": "npc:elliott",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:elliotts_cabin",
+          "note": "writing at his desk"
+        },
+        {
+          "time": 1100,
+          "location": "location:beach",
+          "note": "walking the beach near his cabin"
+        },
+        {
+          "time": 1700,
+          "location": "location:elliotts_cabin",
+          "note": "home, writing"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:elliotts_cabin",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:elliott/festival_of_ice",
+      "npc": "npc:elliott",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:elliotts_cabin",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:elliott/feast_of_the_winter_star",
+      "npc": "npc:elliott",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:elliotts_cabin",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Elliott#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:emily/egg_festival",
+      "npc": "npc:emily",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Emily#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:emily/flower_dance",
+      "npc": "npc:emily",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Emily#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:emily/luau",
+      "npc": "npc:emily",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Emily#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:emily/dance_of_the_moonlight_jellies",
+      "npc": "npc:emily",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:2_willow_lane",
+          "note": "sewing in her room"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "out in town / running errands at Pierre's"
+        },
+        {
+          "time": 1600,
+          "location": "location:stardrop_saloon",
+          "note": "working her shift behind the bar"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Emily#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:emily/stardew_valley_fair",
+      "npc": "npc:emily",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Emily#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:emily/spirits_eve",
+      "npc": "npc:emily",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:2_willow_lane",
+          "note": "sewing in her room"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "out in town / running errands at Pierre's"
+        },
+        {
+          "time": 1600,
+          "location": "location:stardrop_saloon",
+          "note": "working her shift behind the bar"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Emily#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:emily/festival_of_ice",
+      "npc": "npc:emily",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Emily#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:emily/feast_of_the_winter_star",
+      "npc": "npc:emily",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Emily#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:haley/egg_festival",
+      "npc": "npc:haley",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:haley/flower_dance",
+      "npc": "npc:haley",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:haley/luau",
+      "npc": "npc:haley",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:haley/dance_of_the_moonlight_jellies",
+      "npc": "npc:haley",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:2_willow_lane",
+          "note": "in her room"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "around town, taking photos (often near the river/fountain)"
+        },
+        {
+          "time": 1700,
+          "location": "location:2_willow_lane",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:haley/stardew_valley_fair",
+      "npc": "npc:haley",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:haley/spirits_eve",
+      "npc": "npc:haley",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:2_willow_lane",
+          "note": "in her room"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "around town, taking photos (often near the river/fountain)"
+        },
+        {
+          "time": 1700,
+          "location": "location:2_willow_lane",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:haley/festival_of_ice",
+      "npc": "npc:haley",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:haley/feast_of_the_winter_star",
+      "npc": "npc:haley",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:2_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Haley#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:harvey/egg_festival",
+      "npc": "npc:harvey",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:harveys_room",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:harvey/flower_dance",
+      "npc": "npc:harvey",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:harveys_room",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:harvey/luau",
+      "npc": "npc:harvey",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:harveys_room",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:harvey/dance_of_the_moonlight_jellies",
+      "npc": "npc:harvey",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:harveys_room",
+          "note": "upstairs in his apartment"
+        },
+        {
+          "time": 900,
+          "location": "location:harveys_clinic",
+          "note": "working at the clinic (short hours)"
+        },
+        {
+          "time": 1200,
+          "location": "location:pelican_town",
+          "note": "walking around town"
+        },
+        {
+          "time": 1700,
+          "location": "location:harveys_room",
+          "note": "upstairs, listening to his radio"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:harveys_room",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:harvey/stardew_valley_fair",
+      "npc": "npc:harvey",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:harveys_room",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:harvey/spirits_eve",
+      "npc": "npc:harvey",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:harveys_room",
+          "note": "upstairs in his apartment"
+        },
+        {
+          "time": 900,
+          "location": "location:harveys_clinic",
+          "note": "working at the clinic (short hours)"
+        },
+        {
+          "time": 1200,
+          "location": "location:pelican_town",
+          "note": "walking around town"
+        },
+        {
+          "time": 1700,
+          "location": "location:harveys_room",
+          "note": "upstairs, listening to his radio"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:harveys_room",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:harvey/festival_of_ice",
+      "npc": "npc:harvey",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:harveys_room",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:harvey/feast_of_the_winter_star",
+      "npc": "npc:harvey",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:harveys_room",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Harvey#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:leah/egg_festival",
+      "npc": "npc:leah",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:leahs_cottage",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:leah/flower_dance",
+      "npc": "npc:leah",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:leahs_cottage",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:leah/luau",
+      "npc": "npc:leah",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:leahs_cottage",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:leah/dance_of_the_moonlight_jellies",
+      "npc": "npc:leah",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:leahs_cottage",
+          "note": "sculpting in her cottage"
+        },
+        {
+          "time": 1100,
+          "location": "location:cindersap_forest",
+          "note": "foraging by the river near her cottage"
+        },
+        {
+          "time": 1600,
+          "location": "location:leahs_cottage",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:leahs_cottage",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:leah/stardew_valley_fair",
+      "npc": "npc:leah",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:leahs_cottage",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:leah/spirits_eve",
+      "npc": "npc:leah",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:leahs_cottage",
+          "note": "sculpting in her cottage"
+        },
+        {
+          "time": 1100,
+          "location": "location:cindersap_forest",
+          "note": "foraging by the river near her cottage"
+        },
+        {
+          "time": 1600,
+          "location": "location:leahs_cottage",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:leahs_cottage",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:leah/festival_of_ice",
+      "npc": "npc:leah",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:leahs_cottage",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:leah/feast_of_the_winter_star",
+      "npc": "npc:leah",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:leahs_cottage",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Leah#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:maru/egg_festival",
+      "npc": "npc:maru",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:maru/flower_dance",
+      "npc": "npc:maru",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:maru/luau",
+      "npc": "npc:maru",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:maru/dance_of_the_moonlight_jellies",
+      "npc": "npc:maru",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:carpenters_shop",
+          "note": "tinkering in her room / workshop"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:maru/stardew_valley_fair",
+      "npc": "npc:maru",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:maru/spirits_eve",
+      "npc": "npc:maru",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:carpenters_shop",
+          "note": "tinkering in her room / workshop"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:maru/festival_of_ice",
+      "npc": "npc:maru",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:maru/feast_of_the_winter_star",
+      "npc": "npc:maru",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Maru#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sebastian/egg_festival",
+      "npc": "npc:sebastian",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sebastian/flower_dance",
+      "npc": "npc:sebastian",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sebastian/luau",
+      "npc": "npc:sebastian",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sebastian/dance_of_the_moonlight_jellies",
+      "npc": "npc:sebastian",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 1000,
+          "location": "location:carpenters_shop",
+          "note": "in his basement room at the computer"
+        },
+        {
+          "time": 1800,
+          "location": "location:mountain",
+          "note": "by the mountain lake near his house"
+        },
+        {
+          "time": 2000,
+          "location": "location:carpenters_shop",
+          "note": "back in his room"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:sebastian/stardew_valley_fair",
+      "npc": "npc:sebastian",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sebastian/spirits_eve",
+      "npc": "npc:sebastian",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 1000,
+          "location": "location:carpenters_shop",
+          "note": "in his basement room at the computer"
+        },
+        {
+          "time": 1800,
+          "location": "location:mountain",
+          "note": "by the mountain lake near his house"
+        },
+        {
+          "time": 2000,
+          "location": "location:carpenters_shop",
+          "note": "back in his room"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:sebastian/festival_of_ice",
+      "npc": "npc:sebastian",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sebastian/feast_of_the_winter_star",
+      "npc": "npc:sebastian",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sebastian#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:robin/egg_festival",
+      "npc": "npc:robin",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:robin/flower_dance",
+      "npc": "npc:robin",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:robin/luau",
+      "npc": "npc:robin",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:robin/dance_of_the_moonlight_jellies",
+      "npc": "npc:robin",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:carpenters_shop",
+          "note": "behind the shop counter"
+        },
+        {
+          "time": 1700,
+          "location": "location:carpenters_shop",
+          "note": "in the house with Demetrius and Maru"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:robin/stardew_valley_fair",
+      "npc": "npc:robin",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:robin/spirits_eve",
+      "npc": "npc:robin",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:carpenters_shop",
+          "note": "behind the shop counter"
+        },
+        {
+          "time": 1700,
+          "location": "location:carpenters_shop",
+          "note": "in the house with Demetrius and Maru"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:robin/festival_of_ice",
+      "npc": "npc:robin",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:robin/feast_of_the_winter_star",
+      "npc": "npc:robin",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:carpenters_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Robin#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:penny/egg_festival",
+      "npc": "npc:penny",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:trailer",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:penny/flower_dance",
+      "npc": "npc:penny",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:trailer",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:penny/luau",
+      "npc": "npc:penny",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:trailer",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:penny/dance_of_the_moonlight_jellies",
+      "npc": "npc:penny",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:trailer",
+          "note": "at home"
+        },
+        {
+          "time": 1000,
+          "location": "location:pelican_town",
+          "note": "reading by the river / under a tree in town"
+        },
+        {
+          "time": 1700,
+          "location": "location:trailer",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:trailer",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:penny/stardew_valley_fair",
+      "npc": "npc:penny",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:trailer",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:penny/spirits_eve",
+      "npc": "npc:penny",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:trailer",
+          "note": "at home"
+        },
+        {
+          "time": 1000,
+          "location": "location:pelican_town",
+          "note": "reading by the river / under a tree in town"
+        },
+        {
+          "time": 1700,
+          "location": "location:trailer",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:trailer",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:penny/festival_of_ice",
+      "npc": "npc:penny",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:trailer",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:penny/feast_of_the_winter_star",
+      "npc": "npc:penny",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:trailer",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Penny#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sam/egg_festival",
+      "npc": "npc:sam",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sam/flower_dance",
+      "npc": "npc:sam",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sam/luau",
+      "npc": "npc:sam",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sam/dance_of_the_moonlight_jellies",
+      "npc": "npc:sam",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:1_willow_lane",
+          "note": "in his room playing guitar"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "skateboarding around town"
+        },
+        {
+          "time": 1700,
+          "location": "location:1_willow_lane",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:1_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:sam/stardew_valley_fair",
+      "npc": "npc:sam",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:1_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sam/spirits_eve",
+      "npc": "npc:sam",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:1_willow_lane",
+          "note": "in his room playing guitar"
+        },
+        {
+          "time": 1100,
+          "location": "location:pelican_town",
+          "note": "skateboarding around town"
+        },
+        {
+          "time": 1700,
+          "location": "location:1_willow_lane",
+          "note": "home"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:1_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:sam/festival_of_ice",
+      "npc": "npc:sam",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:sam/feast_of_the_winter_star",
+      "npc": "npc:sam",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:1_willow_lane",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Sam#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:shane/egg_festival",
+      "npc": "npc:shane",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:marnies_ranch",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:shane/flower_dance",
+      "npc": "npc:shane",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:marnies_ranch",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:shane/luau",
+      "npc": "npc:shane",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:marnies_ranch",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:shane/dance_of_the_moonlight_jellies",
+      "npc": "npc:shane",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:marnies_ranch",
+          "note": "in his room"
+        },
+        {
+          "time": 900,
+          "location": "location:jojamart",
+          "note": "working at JojaMart"
+        },
+        {
+          "time": 1700,
+          "location": "location:stardrop_saloon",
+          "note": "drinking at the saloon after work"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:marnies_ranch",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:shane/stardew_valley_fair",
+      "npc": "npc:shane",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:marnies_ranch",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:shane/spirits_eve",
+      "npc": "npc:shane",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 800,
+          "location": "location:marnies_ranch",
+          "note": "in his room"
+        },
+        {
+          "time": 900,
+          "location": "location:jojamart",
+          "note": "working at JojaMart"
+        },
+        {
+          "time": 1700,
+          "location": "location:stardrop_saloon",
+          "note": "drinking at the saloon after work"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:marnies_ranch",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:shane/festival_of_ice",
+      "npc": "npc:shane",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:marnies_ranch",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:shane/feast_of_the_winter_star",
+      "npc": "npc:shane",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:marnies_ranch",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Shane#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:gus/egg_festival",
+      "npc": "npc:gus",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:stardrop_saloon",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Gus#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:gus/flower_dance",
+      "npc": "npc:gus",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:stardrop_saloon",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Gus#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:gus/luau",
+      "npc": "npc:gus",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:stardrop_saloon",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Gus#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:gus/dance_of_the_moonlight_jellies",
+      "npc": "npc:gus",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:stardrop_saloon",
+          "note": "in the saloon kitchen"
+        },
+        {
+          "time": 1200,
+          "location": "location:stardrop_saloon",
+          "note": "behind the bar"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:stardrop_saloon",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Gus#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:gus/stardew_valley_fair",
+      "npc": "npc:gus",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:stardrop_saloon",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Gus#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:gus/spirits_eve",
+      "npc": "npc:gus",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:stardrop_saloon",
+          "note": "in the saloon kitchen"
+        },
+        {
+          "time": 1200,
+          "location": "location:stardrop_saloon",
+          "note": "behind the bar"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:stardrop_saloon",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Gus#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:gus/festival_of_ice",
+      "npc": "npc:gus",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Festival of Ice in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:stardrop_saloon",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Gus#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:gus/feast_of_the_winter_star",
+      "npc": "npc:gus",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:stardrop_saloon",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Gus#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:linus/spirits_eve",
+      "npc": "npc:linus",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 700,
+          "location": "location:linus_tent",
+          "note": "at his tent"
+        },
+        {
+          "time": 900,
+          "location": "location:mountain",
+          "note": "foraging around the mountain"
+        },
+        {
+          "time": 1500,
+          "location": "location:linus_tent",
+          "note": "back at his tent"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:linus_tent",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Linus#Schedule",
+      "confidence": 0.3
+    },
+    {
+      "id": "npc:linus/feast_of_the_winter_star",
+      "npc": "npc:linus",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:linus_tent",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Linus#Schedule",
+      "confidence": 0.3
+    },
+    {
+      "id": "npc:willy/egg_festival",
+      "npc": "npc:willy",
+      "priority": 10,
+      "label": "Egg Festival",
+      "conditions": {
+        "festival": "festival:egg_festival"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Egg Festival in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:fish_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:willy/flower_dance",
+      "npc": "npc:willy",
+      "priority": 11,
+      "label": "Flower Dance",
+      "conditions": {
+        "festival": "festival:flower_dance"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "at the Flower Dance in Cindersap Forest"
+        },
+        {
+          "time": 1400,
+          "location": "location:fish_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:willy/luau",
+      "npc": "npc:willy",
+      "priority": 12,
+      "label": "Luau",
+      "conditions": {
+        "festival": "festival:luau"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:beach",
+          "note": "at the Luau on the beach"
+        },
+        {
+          "time": 1400,
+          "location": "location:fish_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:willy/dance_of_the_moonlight_jellies",
+      "npc": "npc:willy",
+      "priority": 13,
+      "label": "Dance of the Moonlight Jellies",
+      "conditions": {
+        "festival": "festival:dance_of_the_moonlight_jellies"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:fish_shop",
+          "note": "behind the shop counter"
+        },
+        {
+          "time": 1700,
+          "location": "location:fish_shop",
+          "note": "in the back of his shop"
+        },
+        {
+          "time": 2200,
+          "location": "location:beach",
+          "note": "at the Dance of the Moonlight Jellies on the beach"
+        },
+        {
+          "time": 2400,
+          "location": "location:fish_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:willy/stardew_valley_fair",
+      "npc": "npc:willy",
+      "priority": 14,
+      "label": "Stardew Valley Fair",
+      "conditions": {
+        "festival": "festival:stardew_valley_fair"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Stardew Valley Fair in the town square"
+        },
+        {
+          "time": 1500,
+          "location": "location:fish_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:willy/spirits_eve",
+      "npc": "npc:willy",
+      "priority": 15,
+      "label": "Spirit's Eve",
+      "conditions": {
+        "festival": "festival:spirits_eve"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:fish_shop",
+          "note": "behind the shop counter"
+        },
+        {
+          "time": 1700,
+          "location": "location:fish_shop",
+          "note": "in the back of his shop"
+        },
+        {
+          "time": 2200,
+          "location": "location:pelican_town",
+          "note": "at the Spirit's Eve in the town square"
+        },
+        {
+          "time": 2350,
+          "location": "location:fish_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.45
+    },
+    {
+      "id": "npc:willy/festival_of_ice",
+      "npc": "npc:willy",
+      "priority": 16,
+      "label": "Festival of Ice",
+      "conditions": {
+        "festival": "festival:festival_of_ice"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:cindersap_forest",
+          "note": "hosting the ice-fishing contest"
+        },
+        {
+          "time": 1400,
+          "location": "location:fish_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.6
+    },
+    {
+      "id": "npc:willy/feast_of_the_winter_star",
+      "npc": "npc:willy",
+      "priority": 17,
+      "label": "Feast of the Winter Star",
+      "conditions": {
+        "festival": "festival:feast_of_the_winter_star"
+      },
+      "entries": [
+        {
+          "time": 900,
+          "location": "location:pelican_town",
+          "note": "at the Feast of the Winter Star in the town square"
+        },
+        {
+          "time": 1400,
+          "location": "location:fish_shop",
+          "note": "home after the festival"
+        }
+      ],
+      "page": "Willy#Schedule",
+      "confidence": 0.6
+    }
+  ]
+}

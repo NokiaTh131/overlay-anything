@@ -1,0 +1,98 @@
+{
+  "defaults": {
+    "source_type": "llm_extracted",
+    "retrieved_at": "2026-12-19T00:00:00Z",
+    "confidence": 0.75,
+    "wiki_base": "https://stardewvalleywiki.com/"
+  },
+  "festivals": [
+    {
+      "id": "festival:egg_festival",
+      "name": "Egg Festival",
+      "season": "spring",
+      "day": 13,
+      "start_time": 900,
+      "end_time": 1400,
+      "location": "location:pelican_town",
+      "page": "Egg_Festival",
+      "confidence": 0.75
+    },
+    {
+      "id": "festival:flower_dance",
+      "name": "Flower Dance",
+      "season": "spring",
+      "day": 24,
+      "start_time": 900,
+      "end_time": 1400,
+      "location": "location:cindersap_forest",
+      "page": "Flower_Dance",
+      "confidence": 0.75
+    },
+    {
+      "id": "festival:luau",
+      "name": "Luau",
+      "season": "summer",
+      "day": 11,
+      "start_time": 900,
+      "end_time": 1400,
+      "location": "location:beach",
+      "page": "Luau",
+      "confidence": 0.75
+    },
+    {
+      "id": "festival:dance_of_the_moonlight_jellies",
+      "name": "Dance of the Moonlight Jellies",
+      "season": "summer",
+      "day": 28,
+      "start_time": 2200,
+      "end_time": 2400,
+      "location": "location:beach",
+      "page": "Dance_of_the_Moonlight_Jellies",
+      "confidence": 0.75
+    },
+    {
+      "id": "festival:stardew_valley_fair",
+      "name": "Stardew Valley Fair",
+      "season": "fall",
+      "day": 16,
+      "start_time": 900,
+      "end_time": 1500,
+      "location": "location:pelican_town",
+      "page": "Stardew_Valley_Fair",
+      "confidence": 0.75
+    },
+    {
+      "id": "festival:spirits_eve",
+      "name": "Spirit's Eve",
+      "season": "fall",
+      "day": 27,
+      "start_time": 2200,
+      "end_time": 2350,
+      "location": "location:pelican_town",
+      "page": "Spirit's_Eve",
+      "confidence": 0.75
+    },
+    {
+      "id": "festival:festival_of_ice",
+      "name": "Festival of Ice",
+      "season": "winter",
+      "day": 8,
+      "start_time": 900,
+      "end_time": 1400,
+      "location": "location:cindersap_forest",
+      "page": "Festival_of_Ice",
+      "confidence": 0.75
+    },
+    {
+      "id": "festival:feast_of_the_winter_star",
+      "name": "Feast of the Winter Star",
+      "season": "winter",
+      "day": 25,
+      "start_time": 900,
+      "end_time": 1400,
+      "location": "location:pelican_town",
+      "page": "Feast_of_the_Winter_Star",
+      "confidence": 0.75
+    }
+  ]
+}

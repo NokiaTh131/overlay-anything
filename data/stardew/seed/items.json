@@ -1,0 +1,6133 @@
+{
+ "defaults": {
+  "source_type": "llm_extracted",
+  "retrieved_at": "2026-12-19T00:00:00Z",
+  "confidence": 0.7,
+  "wiki_base": "https://stardewvalleywiki.com/"
+ },
+ "entities": [
+  {
+   "id": "item:parsnip",
+   "kind": "item",
+   "name": "Parsnip",
+   "page": "Parsnip",
+   "summary": "Spring crop, 4 days to grow, sells for 35g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 35,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 4,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:parsnip_seeds",
+   "kind": "item",
+   "name": "Parsnip Seeds",
+   "page": "Parsnip_Seeds",
+   "summary": "Seed for Parsnip (Spring, 4 days); Pierre sells it for 20g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:green_bean",
+   "kind": "item",
+   "name": "Green Bean",
+   "page": "Green_Bean",
+   "aliases": [
+    "Green Beans",
+    "Bean"
+   ],
+   "summary": "Spring crop, 10 days to grow, regrows every 3 days, sells for 40g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 40,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 10,
+    "regrows": true
+   }
+  },
+  {
+   "id": "item:bean_starter",
+   "kind": "item",
+   "name": "Bean Starter",
+   "page": "Bean_Starter",
+   "aliases": [
+    "Green Bean Seeds"
+   ],
+   "summary": "Seed for Green Bean (Spring, 10 days, regrows every 3 days); Pierre sells it for 60g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:cauliflower",
+   "kind": "item",
+   "name": "Cauliflower",
+   "page": "Cauliflower",
+   "summary": "Spring crop, 12 days to grow, sells for 175g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 175,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 12,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:cauliflower_seeds",
+   "kind": "item",
+   "name": "Cauliflower Seeds",
+   "page": "Cauliflower_Seeds",
+   "summary": "Seed for Cauliflower (Spring, 12 days); Pierre sells it for 80g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:potato",
+   "kind": "item",
+   "name": "Potato",
+   "page": "Potato",
+   "summary": "Spring crop, 6 days to grow, sells for 80g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 80,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 6,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:potato_seeds",
+   "kind": "item",
+   "name": "Potato Seeds",
+   "page": "Potato_Seeds",
+   "summary": "Seed for Potato (Spring, 6 days); Pierre sells it for 50g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:kale",
+   "kind": "item",
+   "name": "Kale",
+   "page": "Kale",
+   "summary": "Spring crop, 6 days to grow, sells for 110g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 110,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 6,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:kale_seeds",
+   "kind": "item",
+   "name": "Kale Seeds",
+   "page": "Kale_Seeds",
+   "summary": "Seed for Kale (Spring, 6 days); Pierre sells it for 70g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:garlic",
+   "kind": "item",
+   "name": "Garlic",
+   "page": "Garlic",
+   "summary": "Spring crop, 4 days to grow, sells for 60g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 60,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 4,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:garlic_seeds",
+   "kind": "item",
+   "name": "Garlic Seeds",
+   "page": "Garlic_Seeds",
+   "summary": "Seed for Garlic (Spring, 4 days); Pierre sells it for 40g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:unmilled_rice",
+   "kind": "item",
+   "name": "Unmilled Rice",
+   "page": "Unmilled_Rice",
+   "aliases": [
+    "Rice crop"
+   ],
+   "summary": "Spring crop, 8 days to grow, sells for 30g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 30,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 8,
+    "regrows": false
+   },
+   "confidence": 0.55
+  },
+  {
+   "id": "item:rice_shoot",
+   "kind": "item",
+   "name": "Rice Shoot",
+   "page": "Rice_Shoot",
+   "aliases": [
+    "Rice Seeds"
+   ],
+   "summary": "Seed for Unmilled Rice (Spring, 8 days); Pierre sells it for 40g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:tulip",
+   "kind": "item",
+   "name": "Tulip",
+   "page": "Tulip",
+   "summary": "Spring flower, 6 days to grow, sells for 30g.",
+   "ext": {
+    "category": "flower",
+    "sell_price": 30,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 6,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:tulip_bulb",
+   "kind": "item",
+   "name": "Tulip Bulb",
+   "page": "Tulip_Bulb",
+   "aliases": [
+    "Tulip Seeds"
+   ],
+   "summary": "Seed for Tulip (Spring, 6 days); Pierre sells it for 20g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:blue_jazz",
+   "kind": "item",
+   "name": "Blue Jazz",
+   "page": "Blue_Jazz",
+   "summary": "Spring flower, 7 days to grow, sells for 50g.",
+   "ext": {
+    "category": "flower",
+    "sell_price": 50,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 7,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:jazz_seeds",
+   "kind": "item",
+   "name": "Jazz Seeds",
+   "page": "Jazz_Seeds",
+   "aliases": [
+    "Blue Jazz Seeds"
+   ],
+   "summary": "Seed for Blue Jazz (Spring, 7 days); Pierre sells it for 30g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:strawberry",
+   "kind": "item",
+   "name": "Strawberry",
+   "page": "Strawberry",
+   "aliases": [
+    "Strawberries"
+   ],
+   "summary": "Spring crop, 8 days to grow, regrows every 4 days, sells for 120g. Seeds are sold at the Egg Festival.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 120,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 8,
+    "regrows": true
+   }
+  },
+  {
+   "id": "item:rhubarb",
+   "kind": "item",
+   "name": "Rhubarb",
+   "page": "Rhubarb",
+   "summary": "Spring crop, 13 days to grow, sells for 220g. Seeds come from the Oasis in the Calico Desert.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 220,
+    "seasons": [
+     "spring"
+    ],
+    "grow_days": 13,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:melon",
+   "kind": "item",
+   "name": "Melon",
+   "page": "Melon",
+   "summary": "Summer crop, 12 days to grow, sells for 250g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 250,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 12,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:melon_seeds",
+   "kind": "item",
+   "name": "Melon Seeds",
+   "page": "Melon_Seeds",
+   "summary": "Seed for Melon (Summer, 12 days); Pierre sells it for 80g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:tomato",
+   "kind": "item",
+   "name": "Tomato",
+   "page": "Tomato",
+   "aliases": [
+    "Tomatoes"
+   ],
+   "summary": "Summer crop, 11 days to grow, regrows every 4 days, sells for 60g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 60,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 11,
+    "regrows": true
+   }
+  },
+  {
+   "id": "item:tomato_seeds",
+   "kind": "item",
+   "name": "Tomato Seeds",
+   "page": "Tomato_Seeds",
+   "summary": "Seed for Tomato (Summer, 11 days, regrows every 4 days); Pierre sells it for 50g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:blueberry",
+   "kind": "item",
+   "name": "Blueberry",
+   "page": "Blueberry",
+   "aliases": [
+    "Blueberries"
+   ],
+   "summary": "Summer crop, 13 days to grow, regrows every 4 days, sells for 50g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 50,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 13,
+    "regrows": true
+   }
+  },
+  {
+   "id": "item:blueberry_seeds",
+   "kind": "item",
+   "name": "Blueberry Seeds",
+   "page": "Blueberry_Seeds",
+   "summary": "Seed for Blueberry (Summer, 13 days, regrows every 4 days); Pierre sells it for 80g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:hot_pepper",
+   "kind": "item",
+   "name": "Hot Pepper",
+   "page": "Hot_Pepper",
+   "aliases": [
+    "Pepper",
+    "Chili"
+   ],
+   "summary": "Summer crop, 5 days to grow, regrows every 3 days, sells for 40g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 40,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 5,
+    "regrows": true
+   }
+  },
+  {
+   "id": "item:pepper_seeds",
+   "kind": "item",
+   "name": "Pepper Seeds",
+   "page": "Pepper_Seeds",
+   "aliases": [
+    "Hot Pepper Seeds"
+   ],
+   "summary": "Seed for Hot Pepper (Summer, 5 days, regrows every 3 days); Pierre sells it for 40g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:radish",
+   "kind": "item",
+   "name": "Radish",
+   "page": "Radish",
+   "summary": "Summer crop, 6 days to grow, sells for 90g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 90,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 6,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:radish_seeds",
+   "kind": "item",
+   "name": "Radish Seeds",
+   "page": "Radish_Seeds",
+   "summary": "Seed for Radish (Summer, 6 days); Pierre sells it for 40g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:red_cabbage",
+   "kind": "item",
+   "name": "Red Cabbage",
+   "page": "Red_Cabbage",
+   "summary": "Summer crop, 9 days to grow, sells for 260g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 260,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 9,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:red_cabbage_seeds",
+   "kind": "item",
+   "name": "Red Cabbage Seeds",
+   "page": "Red_Cabbage_Seeds",
+   "summary": "Seed for Red Cabbage (Summer, 9 days); Pierre sells it for 100g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:poppy",
+   "kind": "item",
+   "name": "Poppy",
+   "page": "Poppy",
+   "summary": "Summer flower, 7 days to grow, sells for 140g.",
+   "ext": {
+    "category": "flower",
+    "sell_price": 140,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 7,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:poppy_seeds",
+   "kind": "item",
+   "name": "Poppy Seeds",
+   "page": "Poppy_Seeds",
+   "summary": "Seed for Poppy (Summer, 7 days); Pierre sells it for 100g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:summer_spangle",
+   "kind": "item",
+   "name": "Summer Spangle",
+   "page": "Summer_Spangle",
+   "aliases": [
+    "Spangle"
+   ],
+   "summary": "Summer flower, 8 days to grow, sells for 90g.",
+   "ext": {
+    "category": "flower",
+    "sell_price": 90,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 8,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:spangle_seeds",
+   "kind": "item",
+   "name": "Spangle Seeds",
+   "page": "Spangle_Seeds",
+   "aliases": [
+    "Summer Spangle Seeds"
+   ],
+   "summary": "Seed for Summer Spangle (Summer, 8 days); Pierre sells it for 50g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:hops",
+   "kind": "item",
+   "name": "Hops",
+   "page": "Hops",
+   "summary": "Summer crop, 11 days to grow, regrows every 1 day, sells for 25g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 25,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 11,
+    "regrows": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "id": "item:hops_starter",
+   "kind": "item",
+   "name": "Hops Starter",
+   "page": "Hops_Starter",
+   "aliases": [
+    "Hops Seeds"
+   ],
+   "summary": "Seed for Hops (Summer, 11 days, regrows every 1 day); Pierre sells it for 60g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:starfruit",
+   "kind": "item",
+   "name": "Starfruit",
+   "page": "Starfruit",
+   "summary": "Summer crop, 13 days to grow, sells for 750g. Seeds come from the Oasis in the Calico Desert.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 750,
+    "seasons": [
+     "summer"
+    ],
+    "grow_days": 13,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:wheat",
+   "kind": "item",
+   "name": "Wheat",
+   "page": "Wheat",
+   "summary": "Summer and Fall crop, 4 days to grow, sells for 25g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 25,
+    "seasons": [
+     "summer",
+     "fall"
+    ],
+    "grow_days": 4,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:wheat_seeds",
+   "kind": "item",
+   "name": "Wheat Seeds",
+   "page": "Wheat_Seeds",
+   "summary": "Seed for Wheat (Summer and Fall, 4 days); Pierre sells it for 10g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:corn",
+   "kind": "item",
+   "name": "Corn",
+   "page": "Corn",
+   "summary": "Summer and Fall crop, 14 days to grow, regrows every 4 days, sells for 50g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 50,
+    "seasons": [
+     "summer",
+     "fall"
+    ],
+    "grow_days": 14,
+    "regrows": true
+   }
+  },
+  {
+   "id": "item:corn_seeds",
+   "kind": "item",
+   "name": "Corn Seeds",
+   "page": "Corn_Seeds",
+   "summary": "Seed for Corn (Summer and Fall, 14 days, regrows every 4 days); Pierre sells it for 150g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:sunflower",
+   "kind": "item",
+   "name": "Sunflower",
+   "page": "Sunflower",
+   "summary": "Summer and Fall flower, 8 days to grow, sells for 80g.",
+   "ext": {
+    "category": "flower",
+    "sell_price": 80,
+    "seasons": [
+     "summer",
+     "fall"
+    ],
+    "grow_days": 8,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:sunflower_seeds",
+   "kind": "item",
+   "name": "Sunflower Seeds",
+   "page": "Sunflower_Seeds",
+   "summary": "Seed for Sunflower (Summer and Fall, 8 days); Pierre sells it for 200g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:pumpkin",
+   "kind": "item",
+   "name": "Pumpkin",
+   "page": "Pumpkin",
+   "summary": "Fall crop, 13 days to grow, sells for 320g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 320,
+    "seasons": [
+     "fall"
+    ],
+    "grow_days": 13,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:pumpkin_seeds",
+   "kind": "item",
+   "name": "Pumpkin Seeds",
+   "page": "Pumpkin_Seeds",
+   "summary": "Seed for Pumpkin (Fall, 13 days); Pierre sells it for 100g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:cranberries",
+   "kind": "item",
+   "name": "Cranberries",
+   "page": "Cranberries",
+   "aliases": [
+    "Cranberry"
+   ],
+   "summary": "Fall crop, 7 days to grow, regrows every 5 days, sells for 75g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 75,
+    "seasons": [
+     "fall"
+    ],
+    "grow_days": 7,
+    "regrows": true
+   }
+  },
+  {
+   "id": "item:cranberry_seeds",
+   "kind": "item",
+   "name": "Cranberry Seeds",
+   "page": "Cranberry_Seeds",
+   "summary": "Seed for Cranberries (Fall, 7 days, regrows every 5 days); Pierre sells it for 240g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:eggplant",
+   "kind": "item",
+   "name": "Eggplant",
+   "page": "Eggplant",
+   "summary": "Fall crop, 5 days to grow, regrows every 5 days, sells for 60g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 60,
+    "seasons": [
+     "fall"
+    ],
+    "grow_days": 5,
+    "regrows": true
+   }
+  },
+  {
+   "id": "item:eggplant_seeds",
+   "kind": "item",
+   "name": "Eggplant Seeds",
+   "page": "Eggplant_Seeds",
+   "summary": "Seed for Eggplant (Fall, 5 days, regrows every 5 days); Pierre sells it for 20g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:yam",
+   "kind": "item",
+   "name": "Yam",
+   "page": "Yam",
+   "summary": "Fall crop, 10 days to grow, sells for 160g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 160,
+    "seasons": [
+     "fall"
+    ],
+    "grow_days": 10,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:yam_seeds",
+   "kind": "item",
+   "name": "Yam Seeds",
+   "page": "Yam_Seeds",
+   "summary": "Seed for Yam (Fall, 10 days); Pierre sells it for 60g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:bok_choy",
+   "kind": "item",
+   "name": "Bok Choy",
+   "page": "Bok_Choy",
+   "aliases": [
+    "Bokchoy"
+   ],
+   "summary": "Fall crop, 4 days to grow, sells for 80g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 80,
+    "seasons": [
+     "fall"
+    ],
+    "grow_days": 4,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:bok_choy_seeds",
+   "kind": "item",
+   "name": "Bok Choy Seeds",
+   "page": "Bok_Choy_Seeds",
+   "summary": "Seed for Bok Choy (Fall, 4 days); Pierre sells it for 50g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:amaranth",
+   "kind": "item",
+   "name": "Amaranth",
+   "page": "Amaranth",
+   "summary": "Fall crop, 7 days to grow, sells for 150g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 150,
+    "seasons": [
+     "fall"
+    ],
+    "grow_days": 7,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:amaranth_seeds",
+   "kind": "item",
+   "name": "Amaranth Seeds",
+   "page": "Amaranth_Seeds",
+   "summary": "Seed for Amaranth (Fall, 7 days); Pierre sells it for 70g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:artichoke",
+   "kind": "item",
+   "name": "Artichoke",
+   "page": "Artichoke",
+   "summary": "Fall crop, 8 days to grow, sells for 160g.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 160,
+    "seasons": [
+     "fall"
+    ],
+    "grow_days": 8,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:artichoke_seeds",
+   "kind": "item",
+   "name": "Artichoke Seeds",
+   "page": "Artichoke_Seeds",
+   "summary": "Seed for Artichoke (Fall, 8 days); Pierre sells it for 30g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "fall"
+    ]
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:beet",
+   "kind": "item",
+   "name": "Beet",
+   "page": "Beet",
+   "aliases": [
+    "Beets"
+   ],
+   "summary": "Fall crop, 6 days to grow, sells for 100g. Seeds come from the Oasis in the Calico Desert.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 100,
+    "seasons": [
+     "fall"
+    ],
+    "grow_days": 6,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:grape",
+   "kind": "item",
+   "name": "Grape",
+   "page": "Grape",
+   "aliases": [
+    "Grapes"
+   ],
+   "summary": "Fall crop, 10 days to grow, regrows every 3 days, sells for 80g. Also forageable in summer.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 80,
+    "seasons": [
+     "summer",
+     "fall"
+    ],
+    "grow_days": 10,
+    "regrows": true
+   }
+  },
+  {
+   "id": "item:grape_starter",
+   "kind": "item",
+   "name": "Grape Starter",
+   "page": "Grape_Starter",
+   "aliases": [
+    "Grape Seeds"
+   ],
+   "summary": "Seed for Grape (Fall, 10 days, regrows every 3 days); Pierre sells it for 60g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:fairy_rose",
+   "kind": "item",
+   "name": "Fairy Rose",
+   "page": "Fairy_Rose",
+   "summary": "Fall flower, 12 days to grow, sells for 290g.",
+   "ext": {
+    "category": "flower",
+    "sell_price": 290,
+    "seasons": [
+     "fall"
+    ],
+    "grow_days": 12,
+    "regrows": false
+   }
+  },
+  {
+   "id": "item:fairy_seeds",
+   "kind": "item",
+   "name": "Fairy Seeds",
+   "page": "Fairy_Seeds",
+   "aliases": [
+    "Fairy Rose Seeds"
+   ],
+   "summary": "Seed for Fairy Rose (Fall, 12 days); Pierre sells it for 200g.",
+   "ext": {
+    "category": "seed",
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:cherry_sapling",
+   "kind": "item",
+   "name": "Cherry Sapling",
+   "page": "Cherry_Sapling",
+   "aliases": [
+    "Cherry Tree Sapling"
+   ],
+   "summary": "Fruit tree sapling that grows into a Cherry tree (fruits in Spring) after 28 days.",
+   "ext": {
+    "category": "seed"
+   }
+  },
+  {
+   "id": "item:apricot_sapling",
+   "kind": "item",
+   "name": "Apricot Sapling",
+   "page": "Apricot_Sapling",
+   "aliases": [
+    "Apricot Tree Sapling"
+   ],
+   "summary": "Fruit tree sapling that grows into a Apricot tree (fruits in Spring) after 28 days.",
+   "ext": {
+    "category": "seed"
+   }
+  },
+  {
+   "id": "item:orange_sapling",
+   "kind": "item",
+   "name": "Orange Sapling",
+   "page": "Orange_Sapling",
+   "aliases": [
+    "Orange Tree Sapling"
+   ],
+   "summary": "Fruit tree sapling that grows into a Orange tree (fruits in Summer) after 28 days.",
+   "ext": {
+    "category": "seed"
+   }
+  },
+  {
+   "id": "item:peach_sapling",
+   "kind": "item",
+   "name": "Peach Sapling",
+   "page": "Peach_Sapling",
+   "aliases": [
+    "Peach Tree Sapling"
+   ],
+   "summary": "Fruit tree sapling that grows into a Peach tree (fruits in Summer) after 28 days.",
+   "ext": {
+    "category": "seed"
+   }
+  },
+  {
+   "id": "item:pomegranate_sapling",
+   "kind": "item",
+   "name": "Pomegranate Sapling",
+   "page": "Pomegranate_Sapling",
+   "aliases": [
+    "Pomegranate Tree Sapling"
+   ],
+   "summary": "Fruit tree sapling that grows into a Pomegranate tree (fruits in Fall) after 28 days.",
+   "ext": {
+    "category": "seed"
+   }
+  },
+  {
+   "id": "item:apple_sapling",
+   "kind": "item",
+   "name": "Apple Sapling",
+   "page": "Apple_Sapling",
+   "aliases": [
+    "Apple Tree Sapling"
+   ],
+   "summary": "Fruit tree sapling that grows into a Apple tree (fruits in Fall) after 28 days.",
+   "ext": {
+    "category": "seed"
+   }
+  },
+  {
+   "id": "item:sugar",
+   "kind": "item",
+   "name": "Sugar",
+   "page": "Sugar",
+   "summary": "Cooking ingredient sold at Pierre's (100g).",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 50
+   }
+  },
+  {
+   "id": "item:wheat_flour",
+   "kind": "item",
+   "name": "Wheat Flour",
+   "page": "Wheat_Flour",
+   "aliases": [
+    "Flour"
+   ],
+   "summary": "Cooking ingredient sold at Pierre's (100g); also made from Wheat in a Mill.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 50
+   }
+  },
+  {
+   "id": "item:rice",
+   "kind": "item",
+   "name": "Rice",
+   "page": "Rice",
+   "summary": "Cooking ingredient sold at Pierre's (200g); also made from Unmilled Rice in a Mill.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:oil",
+   "kind": "item",
+   "name": "Oil",
+   "page": "Oil",
+   "aliases": [
+    "Cooking Oil"
+   ],
+   "summary": "Cooking ingredient sold at Pierre's (200g).",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:vinegar",
+   "kind": "item",
+   "name": "Vinegar",
+   "page": "Vinegar",
+   "summary": "Cooking ingredient sold at Pierre's (200g).",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:basic_fertilizer",
+   "kind": "item",
+   "name": "Basic Fertilizer",
+   "page": "Basic_Fertilizer",
+   "aliases": [
+    "Fertilizer"
+   ],
+   "summary": "Fertilizer that raises the chance of better-quality crops. Pierre sells it for 100g.",
+   "ext": {
+    "category": "fertilizer"
+   }
+  },
+  {
+   "id": "item:quality_fertilizer",
+   "kind": "item",
+   "name": "Quality Fertilizer",
+   "page": "Quality_Fertilizer",
+   "summary": "Stronger fertilizer for better-quality crops. Pierre sells it for 150g from year 2.",
+   "ext": {
+    "category": "fertilizer"
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:basic_retaining_soil",
+   "kind": "item",
+   "name": "Basic Retaining Soil",
+   "page": "Basic_Retaining_Soil",
+   "summary": "Soil additive that helps tilled soil stay watered overnight. Pierre sells it for 100g.",
+   "ext": {
+    "category": "fertilizer"
+   }
+  },
+  {
+   "id": "item:quality_retaining_soil",
+   "kind": "item",
+   "name": "Quality Retaining Soil",
+   "page": "Quality_Retaining_Soil",
+   "summary": "Better soil additive that keeps tilled soil watered more often. Pierre sells it for 150g from year 2.",
+   "ext": {
+    "category": "fertilizer"
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:speed_gro",
+   "kind": "item",
+   "name": "Speed-Gro",
+   "page": "Speed-Gro",
+   "summary": "Fertilizer that makes crops grow about 10% faster. Pierre sells it for 100g.",
+   "ext": {
+    "category": "fertilizer"
+   }
+  },
+  {
+   "id": "item:deluxe_speed_gro",
+   "kind": "item",
+   "name": "Deluxe Speed-Gro",
+   "page": "Deluxe_Speed-Gro",
+   "summary": "Fertilizer that makes crops grow about 25% faster. Pierre sells it for 150g from year 2.",
+   "ext": {
+    "category": "fertilizer"
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:bouquet",
+   "kind": "item",
+   "name": "Bouquet",
+   "page": "Bouquet",
+   "summary": "Gift that starts dating a marriage candidate once you have 8 hearts with them; sold at Pierre's.",
+   "ext": {
+    "category": "other",
+    "sell_price": 100
+   },
+   "confidence": 0.65
+  },
+  {
+   "id": "item:wood",
+   "kind": "item",
+   "name": "Wood",
+   "page": "Wood",
+   "summary": "Basic building material from chopping trees and branches; Robin sells it too.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 2
+   }
+  },
+  {
+   "id": "item:stone",
+   "kind": "item",
+   "name": "Stone",
+   "page": "Stone",
+   "summary": "Basic building material from breaking rocks; Robin sells it too.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 2
+   }
+  },
+  {
+   "id": "item:hardwood",
+   "kind": "item",
+   "name": "Hardwood",
+   "page": "Hardwood",
+   "summary": "Sturdy wood from large stumps and logs (Secret Woods, Mahogany trees); Robin sells it later on.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 15
+   }
+  },
+  {
+   "id": "item:beer",
+   "kind": "item",
+   "name": "Beer",
+   "page": "Beer",
+   "summary": "Sold by Gus at the Stardrop Saloon for 400g.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:pizza",
+   "kind": "item",
+   "name": "Pizza",
+   "page": "Pizza",
+   "summary": "Sold by Gus at the Stardrop Saloon for 600g.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:salad",
+   "kind": "item",
+   "name": "Salad",
+   "page": "Salad",
+   "summary": "Sold by Gus at the Stardrop Saloon for 220g.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 110
+   }
+  },
+  {
+   "id": "item:coffee",
+   "kind": "item",
+   "name": "Coffee",
+   "page": "Coffee",
+   "summary": "Sold by Gus at the Stardrop Saloon for 300g.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 150
+   }
+  },
+  {
+   "id": "item:bread",
+   "kind": "item",
+   "name": "Bread",
+   "page": "Bread",
+   "summary": "Sold by Gus at the Stardrop Saloon for 120g.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 60
+   }
+  },
+  {
+   "id": "item:spaghetti",
+   "kind": "item",
+   "name": "Spaghetti",
+   "page": "Spaghetti",
+   "summary": "Sold by Gus at the Stardrop Saloon for 240g.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:joja_cola",
+   "kind": "item",
+   "name": "Joja Cola",
+   "page": "Joja_Cola",
+   "aliases": [
+    "Cola"
+   ],
+   "summary": "Sold by Gus at the Stardrop Saloon for 75g.",
+   "ext": {
+    "category": "other",
+    "sell_price": 25
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:training_rod",
+   "kind": "item",
+   "name": "Training Rod",
+   "page": "Training_Rod",
+   "summary": "Beginner fishing rod that makes the fishing minigame easier; can only catch basic-quality fish. Willy sells it for 25g.",
+   "ext": {
+    "category": "tool"
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:bamboo_pole",
+   "kind": "item",
+   "name": "Bamboo Pole",
+   "page": "Bamboo_Pole",
+   "summary": "Basic fishing rod; Willy gives you one at the start of the game. Willy sells it for 500g.",
+   "ext": {
+    "category": "tool"
+   },
+   "confidence": 0.65
+  },
+  {
+   "id": "item:fiberglass_rod",
+   "kind": "item",
+   "name": "Fiberglass Rod",
+   "page": "Fiberglass_Rod",
+   "summary": "Fishing rod that can use bait. Willy sells it for 1800g (Fishing level 2).",
+   "ext": {
+    "category": "tool"
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:iridium_rod",
+   "kind": "item",
+   "name": "Iridium Rod",
+   "page": "Iridium_Rod",
+   "summary": "Best standard fishing rod; takes bait and one tackle. Willy sells it for 7500g (Fishing level 6).",
+   "ext": {
+    "category": "tool"
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:bait",
+   "kind": "item",
+   "name": "Bait",
+   "page": "Bait",
+   "summary": "Attach to a rod (Fiberglass or better) to make fish bite faster. Willy sells it for 5g (Fishing level 2).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.5
+  },
+  {
+   "id": "item:trout_soup",
+   "kind": "item",
+   "name": "Trout Soup",
+   "page": "Trout_Soup",
+   "summary": "Dish that gives a fishing buff; Willy sells it. Willy sells it for 250g.",
+   "ext": {
+    "category": "cooking"
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:crab_pot",
+   "kind": "item",
+   "name": "Crab Pot",
+   "page": "Crab_Pot",
+   "summary": "Trap placed in water that catches crabs, shellfish or trash overnight when baited. Willy sells it for 1500g (Fishing level 3).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.55
+  },
+  {
+   "id": "item:spinner",
+   "kind": "item",
+   "name": "Spinner",
+   "page": "Spinner",
+   "summary": "Tackle that makes fish bite faster. Willy sells it for 500g (Fishing level 6).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.5
+  },
+  {
+   "id": "item:trap_bobber",
+   "kind": "item",
+   "name": "Trap Bobber",
+   "page": "Trap_Bobber",
+   "summary": "Tackle that slows fish escaping when not in the bobber bar. Willy sells it for 500g (Fishing level 6).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.5
+  },
+  {
+   "id": "item:lead_bobber",
+   "kind": "item",
+   "name": "Lead Bobber",
+   "page": "Lead_Bobber",
+   "summary": "Tackle that stops the fishing bar bouncing at the bottom. Willy sells it for 200g (Fishing level 6).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.5
+  },
+  {
+   "id": "item:cork_bobber",
+   "kind": "item",
+   "name": "Cork Bobber",
+   "page": "Cork_Bobber",
+   "summary": "Tackle that makes the fishing bar slightly larger. Willy sells it for 750g (Fishing level 7).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.5
+  },
+  {
+   "id": "item:treasure_hunter",
+   "kind": "item",
+   "name": "Treasure Hunter",
+   "page": "Treasure_Hunter",
+   "summary": "Tackle that stops fish escaping while you collect treasure. Willy sells it for 750g (Fishing level 7).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.5
+  },
+  {
+   "id": "item:dressed_spinner",
+   "kind": "item",
+   "name": "Dressed Spinner",
+   "page": "Dressed_Spinner",
+   "summary": "Tackle that makes fish bite faster than a Spinner. Willy sells it for 1000g (Fishing level 8).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.5
+  },
+  {
+   "id": "item:barbed_hook",
+   "kind": "item",
+   "name": "Barbed Hook",
+   "page": "Barbed_Hook",
+   "summary": "Tackle that makes the fishing bar cling to the fish. Willy sells it for 1000g (Fishing level 8).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.5
+  },
+  {
+   "id": "item:magnet",
+   "kind": "item",
+   "name": "Magnet",
+   "page": "Magnet",
+   "summary": "Tackle that raises the chance of fishing up treasure. Willy sells it for 1000g (Fishing level 9).",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.45
+  },
+  {
+   "id": "item:wild_horseradish",
+   "kind": "item",
+   "name": "Wild Horseradish",
+   "page": "Wild_Horseradish",
+   "summary": "Spring forage (around the valley), sells for 50g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 50,
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:daffodil",
+   "kind": "item",
+   "name": "Daffodil",
+   "page": "Daffodil",
+   "summary": "Spring forage (around the valley), sells for 30g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 30,
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:leek",
+   "kind": "item",
+   "name": "Leek",
+   "page": "Leek",
+   "summary": "Spring forage (around the valley), sells for 60g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 60,
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:dandelion",
+   "kind": "item",
+   "name": "Dandelion",
+   "page": "Dandelion",
+   "summary": "Spring forage (around the valley), sells for 40g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 40,
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:spring_onion",
+   "kind": "item",
+   "name": "Spring Onion",
+   "page": "Spring_Onion",
+   "summary": "Spring forage (Cindersap Forest), sells for 8g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 8,
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:salmonberry",
+   "kind": "item",
+   "name": "Salmonberry",
+   "page": "Salmonberry",
+   "summary": "Spring forage (from bushes, Spring 15-18), sells for 5g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 5,
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:morel",
+   "kind": "item",
+   "name": "Morel",
+   "page": "Morel",
+   "summary": "Spring forage (Secret Woods), sells for 150g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 150,
+    "seasons": [
+     "spring"
+    ]
+   }
+  },
+  {
+   "id": "item:common_mushroom",
+   "kind": "item",
+   "name": "Common Mushroom",
+   "page": "Common_Mushroom",
+   "aliases": [
+    "Mushroom"
+   ],
+   "summary": "Spring (Secret Woods) and Fall forage, sells for 40g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 40,
+    "seasons": [
+     "spring",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:spice_berry",
+   "kind": "item",
+   "name": "Spice Berry",
+   "page": "Spice_Berry",
+   "summary": "Summer forage (around the valley), sells for 80g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 80,
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:sweet_pea",
+   "kind": "item",
+   "name": "Sweet Pea",
+   "page": "Sweet_Pea",
+   "summary": "Summer forage (around the valley), sells for 50g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 50,
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:fiddlehead_fern",
+   "kind": "item",
+   "name": "Fiddlehead Fern",
+   "page": "Fiddlehead_Fern",
+   "summary": "Summer forage (Secret Woods), sells for 90g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 90,
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:red_mushroom",
+   "kind": "item",
+   "name": "Red Mushroom",
+   "page": "Red_Mushroom",
+   "summary": "Forage from the Secret Woods (summer, fall) and the Mines, sells for 75g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 75,
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:wild_plum",
+   "kind": "item",
+   "name": "Wild Plum",
+   "page": "Wild_Plum",
+   "summary": "Fall forage (around the valley), sells for 80g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 80,
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:hazelnut",
+   "kind": "item",
+   "name": "Hazelnut",
+   "page": "Hazelnut",
+   "summary": "Fall forage (around the valley), sells for 90g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 90,
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:blackberry",
+   "kind": "item",
+   "name": "Blackberry",
+   "page": "Blackberry",
+   "aliases": [
+    "Blackberries"
+   ],
+   "summary": "Fall forage (from bushes, Fall 8-11), sells for 20g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 20,
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:chanterelle",
+   "kind": "item",
+   "name": "Chanterelle",
+   "page": "Chanterelle",
+   "summary": "Fall forage (Secret Woods), sells for 160g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 160,
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:purple_mushroom",
+   "kind": "item",
+   "name": "Purple Mushroom",
+   "page": "Purple_Mushroom",
+   "summary": "Rare forage from the deeper Mines, sells for 250g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 250
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "item:crystal_fruit",
+   "kind": "item",
+   "name": "Crystal Fruit",
+   "page": "Crystal_Fruit",
+   "summary": "Winter forage (around the valley), sells for 150g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 150,
+    "seasons": [
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:crocus",
+   "kind": "item",
+   "name": "Crocus",
+   "page": "Crocus",
+   "summary": "Winter forage (around the valley), sells for 60g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 60,
+    "seasons": [
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:holly",
+   "kind": "item",
+   "name": "Holly",
+   "page": "Holly",
+   "summary": "Winter forage (around the valley), sells for 80g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 80,
+    "seasons": [
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:winter_root",
+   "kind": "item",
+   "name": "Winter Root",
+   "page": "Winter_Root",
+   "summary": "Winter forage (dug up with a hoe), sells for 70g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 70,
+    "seasons": [
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:snow_yam",
+   "kind": "item",
+   "name": "Snow Yam",
+   "page": "Snow_Yam",
+   "summary": "Winter forage (dug up with a hoe), sells for 100g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 100,
+    "seasons": [
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:clam",
+   "kind": "item",
+   "name": "Clam",
+   "page": "Clam",
+   "summary": "all seasons forage (the Beach), sells for 50g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 50,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:cockle",
+   "kind": "item",
+   "name": "Cockle",
+   "page": "Cockle",
+   "summary": "all seasons forage (the Beach), sells for 50g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 50,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:mussel",
+   "kind": "item",
+   "name": "Mussel",
+   "page": "Mussel",
+   "summary": "all seasons forage (the Beach), sells for 30g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 30,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:oyster",
+   "kind": "item",
+   "name": "Oyster",
+   "page": "Oyster",
+   "summary": "all seasons forage (the Beach), sells for 40g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 40,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:coral",
+   "kind": "item",
+   "name": "Coral",
+   "page": "Coral",
+   "summary": "all seasons forage (the Beach), sells for 80g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 80,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:sea_urchin",
+   "kind": "item",
+   "name": "Sea Urchin",
+   "page": "Sea_Urchin",
+   "summary": "all seasons forage (the Beach), sells for 160g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 160,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:rainbow_shell",
+   "kind": "item",
+   "name": "Rainbow Shell",
+   "page": "Rainbow_Shell",
+   "summary": "Summer forage (the Beach), sells for 300g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 300,
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:nautilus_shell",
+   "kind": "item",
+   "name": "Nautilus Shell",
+   "page": "Nautilus_Shell",
+   "summary": "Winter forage (the Beach), sells for 120g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 120,
+    "seasons": [
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:cave_carrot",
+   "kind": "item",
+   "name": "Cave Carrot",
+   "page": "Cave_Carrot",
+   "summary": "Forage found in the Mines, sells for 25g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 25
+   }
+  },
+  {
+   "id": "item:cactus_fruit",
+   "kind": "item",
+   "name": "Cactus Fruit",
+   "page": "Cactus_Fruit",
+   "summary": "all seasons forage (Calico Desert), sells for 75g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 75,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:coconut",
+   "kind": "item",
+   "name": "Coconut",
+   "page": "Coconut",
+   "summary": "all seasons forage (Calico Desert), sells for 100g.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 100,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:pufferfish",
+   "kind": "item",
+   "name": "Pufferfish",
+   "page": "Pufferfish",
+   "summary": "Fish from the ocean (Summer on sunny days, 12pm-4pm), sells for 200g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 200,
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:anchovy",
+   "kind": "item",
+   "name": "Anchovy",
+   "page": "Anchovy",
+   "summary": "Fish from the ocean (Spring, Fall, 6am-2am), sells for 30g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 30,
+    "seasons": [
+     "spring",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:tuna",
+   "kind": "item",
+   "name": "Tuna",
+   "page": "Tuna",
+   "summary": "Fish from the ocean (Summer, Winter, 6am-7pm), sells for 100g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 100,
+    "seasons": [
+     "summer",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:sardine",
+   "kind": "item",
+   "name": "Sardine",
+   "page": "Sardine",
+   "summary": "Fish from the ocean (Spring, Fall, Winter, 6am-7pm), sells for 40g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 40,
+    "seasons": [
+     "spring",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:herring",
+   "kind": "item",
+   "name": "Herring",
+   "page": "Herring",
+   "summary": "Fish from the ocean (Spring, Winter, 6am-2am), sells for 30g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 30,
+    "seasons": [
+     "spring",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:red_mullet",
+   "kind": "item",
+   "name": "Red Mullet",
+   "page": "Red_Mullet",
+   "summary": "Fish from the ocean (Summer, Winter, 6am-7pm), sells for 75g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75,
+    "seasons": [
+     "summer",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:eel",
+   "kind": "item",
+   "name": "Eel",
+   "page": "Eel",
+   "summary": "Fish from the ocean (Spring, Fall in rain, 4pm-2am), sells for 85g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 85,
+    "seasons": [
+     "spring",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:octopus",
+   "kind": "item",
+   "name": "Octopus",
+   "page": "Octopus",
+   "summary": "Fish from the ocean (Summer, 6am-1pm), sells for 150g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 150,
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:red_snapper",
+   "kind": "item",
+   "name": "Red Snapper",
+   "page": "Red_Snapper",
+   "summary": "Fish from the ocean (Summer, Fall in rain, 6am-7pm), sells for 50g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 50,
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:squid",
+   "kind": "item",
+   "name": "Squid",
+   "page": "Squid",
+   "summary": "Fish from the ocean (Winter, 6pm-2am), sells for 80g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 80,
+    "seasons": [
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:sea_cucumber",
+   "kind": "item",
+   "name": "Sea Cucumber",
+   "page": "Sea_Cucumber",
+   "summary": "Fish from the ocean (Fall, Winter, 6am-7pm), sells for 75g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75,
+    "seasons": [
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:super_cucumber",
+   "kind": "item",
+   "name": "Super Cucumber",
+   "page": "Super_Cucumber",
+   "summary": "Fish from the ocean (Summer, Fall, 6pm-2am), sells for 250g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 250,
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:flounder",
+   "kind": "item",
+   "name": "Flounder",
+   "page": "Flounder",
+   "summary": "Fish from the ocean (Spring, Summer, 6am-8pm), sells for 100g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 100,
+    "seasons": [
+     "spring",
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:halibut",
+   "kind": "item",
+   "name": "Halibut",
+   "page": "Halibut",
+   "summary": "Fish from the ocean (Spring, Summer, Winter, 6am-2am), sells for 80g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 80,
+    "seasons": [
+     "spring",
+     "summer",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:albacore",
+   "kind": "item",
+   "name": "Albacore",
+   "page": "Albacore",
+   "summary": "Fish from the ocean (Fall, Winter, 6am-2am), sells for 75g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75,
+    "seasons": [
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:tilapia",
+   "kind": "item",
+   "name": "Tilapia",
+   "page": "Tilapia",
+   "summary": "Fish from the ocean (Summer, Fall, 6am-2pm), sells for 75g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75,
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:bream",
+   "kind": "item",
+   "name": "Bream",
+   "page": "Bream",
+   "summary": "Fish from rivers (all seasons, 6pm-2am), sells for 45g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 45,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:smallmouth_bass",
+   "kind": "item",
+   "name": "Smallmouth Bass",
+   "page": "Smallmouth_Bass",
+   "summary": "Fish from rivers (Spring, Fall, 6am-2am), sells for 50g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 50,
+    "seasons": [
+     "spring",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:rainbow_trout",
+   "kind": "item",
+   "name": "Rainbow Trout",
+   "page": "Rainbow_Trout",
+   "aliases": [
+    "Trout"
+   ],
+   "summary": "Fish from rivers and the mountain lake (Summer on sunny days, 6am-7pm), sells for 65g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 65,
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:salmon",
+   "kind": "item",
+   "name": "Salmon",
+   "page": "Salmon",
+   "summary": "Fish from rivers (Fall, 6am-7pm), sells for 75g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75,
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:sunfish",
+   "kind": "item",
+   "name": "Sunfish",
+   "page": "Sunfish",
+   "summary": "Fish from rivers (Spring, Summer on sunny days, 6am-7pm), sells for 30g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 30,
+    "seasons": [
+     "spring",
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:shad",
+   "kind": "item",
+   "name": "Shad",
+   "page": "Shad",
+   "summary": "Fish from rivers (Spring, Summer, Fall in rain, 9am-2am), sells for 60g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 60,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:tiger_trout",
+   "kind": "item",
+   "name": "Tiger Trout",
+   "page": "Tiger_Trout",
+   "summary": "Fish from rivers (Fall, Winter, 6am-7pm), sells for 150g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 150,
+    "seasons": [
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:pike",
+   "kind": "item",
+   "name": "Pike",
+   "page": "Pike",
+   "summary": "Fish from rivers and the forest pond (Summer, Winter, 6am-2am), sells for 100g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 100,
+    "seasons": [
+     "summer",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:catfish",
+   "kind": "item",
+   "name": "Catfish",
+   "page": "Catfish",
+   "summary": "Fish from rivers and the Secret Woods pond (Spring, Fall in rain, 6am-12am), sells for 200g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 200,
+    "seasons": [
+     "spring",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:walleye",
+   "kind": "item",
+   "name": "Walleye",
+   "page": "Walleye",
+   "summary": "Fish from rivers, the mountain lake and the forest pond (Fall in rain, 12pm-2am), sells for 105g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 105,
+    "seasons": [
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:perch",
+   "kind": "item",
+   "name": "Perch",
+   "page": "Perch",
+   "summary": "Fish from rivers, the mountain lake and the forest pond (Winter, 6am-2am), sells for 55g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 55,
+    "seasons": [
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:chub",
+   "kind": "item",
+   "name": "Chub",
+   "page": "Chub",
+   "summary": "Fish from the forest river and the mountain lake (all seasons, 6am-2am), sells for 50g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 50,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:dorado",
+   "kind": "item",
+   "name": "Dorado",
+   "page": "Dorado",
+   "summary": "Fish from the forest river (Summer, 6am-7pm), sells for 100g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 100,
+    "seasons": [
+     "summer"
+    ]
+   }
+  },
+  {
+   "id": "item:lingcod",
+   "kind": "item",
+   "name": "Lingcod",
+   "page": "Lingcod",
+   "summary": "Fish from rivers and the mountain lake (Winter, 6am-2am), sells for 120g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 120,
+    "seasons": [
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:largemouth_bass",
+   "kind": "item",
+   "name": "Largemouth Bass",
+   "page": "Largemouth_Bass",
+   "aliases": [
+    "Bass"
+   ],
+   "summary": "Fish from the mountain lake (all seasons, 6am-7pm), sells for 100g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 100,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:carp",
+   "kind": "item",
+   "name": "Carp",
+   "page": "Carp",
+   "summary": "Fish from the mountain lake and the Secret Woods pond (Spring, Summer, Fall, 6am-2am), sells for 30g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 30,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall"
+    ]
+   }
+  },
+  {
+   "id": "item:bullhead",
+   "kind": "item",
+   "name": "Bullhead",
+   "page": "Bullhead",
+   "summary": "Fish from the mountain lake (all seasons, 6am-2am), sells for 75g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:sturgeon",
+   "kind": "item",
+   "name": "Sturgeon",
+   "page": "Sturgeon",
+   "summary": "Fish from the mountain lake (Summer, Winter, 6am-7pm), sells for 200g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 200,
+    "seasons": [
+     "summer",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:midnight_carp",
+   "kind": "item",
+   "name": "Midnight Carp",
+   "page": "Midnight_Carp",
+   "summary": "Fish from the mountain lake and the forest pond (Fall, Winter, 10pm-2am), sells for 150g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 150,
+    "seasons": [
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:woodskip",
+   "kind": "item",
+   "name": "Woodskip",
+   "page": "Woodskip",
+   "summary": "Fish from the Secret Woods pond (all seasons, 6am-2am), sells for 75g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:ghostfish",
+   "kind": "item",
+   "name": "Ghostfish",
+   "page": "Ghostfish",
+   "summary": "Fish from the Mines (all seasons), sells for 45g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 45
+   }
+  },
+  {
+   "id": "item:stonefish",
+   "kind": "item",
+   "name": "Stonefish",
+   "page": "Stonefish",
+   "summary": "Fish from the Mines (all seasons), sells for 300g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:ice_pip",
+   "kind": "item",
+   "name": "Ice Pip",
+   "page": "Ice_Pip",
+   "summary": "Fish from the Mines (all seasons), sells for 500g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 500
+   }
+  },
+  {
+   "id": "item:lava_eel",
+   "kind": "item",
+   "name": "Lava Eel",
+   "page": "Lava_Eel",
+   "summary": "Fish from the Mines (all seasons), sells for 700g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 700
+   }
+  },
+  {
+   "id": "item:sandfish",
+   "kind": "item",
+   "name": "Sandfish",
+   "page": "Sandfish",
+   "summary": "Fish from the Calico Desert pond (all seasons, 6am-8pm), sells for 75g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:scorpion_carp",
+   "kind": "item",
+   "name": "Scorpion Carp",
+   "page": "Scorpion_Carp",
+   "summary": "Fish from the Calico Desert pond (all seasons, 6am-8pm), sells for 150g.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 150,
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  },
+  {
+   "id": "item:quartz",
+   "kind": "item",
+   "name": "Quartz",
+   "page": "Quartz",
+   "summary": "Mineral found in the Mines, sells for 25g.",
+   "ext": {
+    "category": "mineral",
+    "sell_price": 25
+   }
+  },
+  {
+   "id": "item:earth_crystal",
+   "kind": "item",
+   "name": "Earth Crystal",
+   "page": "Earth_Crystal",
+   "summary": "Mineral found in the Mines, sells for 50g.",
+   "ext": {
+    "category": "mineral",
+    "sell_price": 50
+   }
+  },
+  {
+   "id": "item:frozen_tear",
+   "kind": "item",
+   "name": "Frozen Tear",
+   "page": "Frozen_Tear",
+   "summary": "Mineral found in the Mines, sells for 75g.",
+   "ext": {
+    "category": "mineral",
+    "sell_price": 75
+   }
+  },
+  {
+   "id": "item:fire_quartz",
+   "kind": "item",
+   "name": "Fire Quartz",
+   "page": "Fire_Quartz",
+   "summary": "Mineral found in the Mines, sells for 100g.",
+   "ext": {
+    "category": "mineral",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:amethyst",
+   "kind": "item",
+   "name": "Amethyst",
+   "page": "Amethyst",
+   "summary": "Gem found in the Mines, sells for 100g.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:topaz",
+   "kind": "item",
+   "name": "Topaz",
+   "page": "Topaz",
+   "summary": "Gem found in the Mines, sells for 80g.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 80
+   }
+  },
+  {
+   "id": "item:aquamarine",
+   "kind": "item",
+   "name": "Aquamarine",
+   "page": "Aquamarine",
+   "summary": "Gem found in the Mines, sells for 180g.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 180
+   }
+  },
+  {
+   "id": "item:jade",
+   "kind": "item",
+   "name": "Jade",
+   "page": "Jade",
+   "summary": "Gem found in the Mines, sells for 200g.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:ruby",
+   "kind": "item",
+   "name": "Ruby",
+   "page": "Ruby",
+   "summary": "Gem found in the Mines, sells for 250g.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:emerald",
+   "kind": "item",
+   "name": "Emerald",
+   "page": "Emerald",
+   "summary": "Gem found in the Mines, sells for 250g.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:diamond",
+   "kind": "item",
+   "name": "Diamond",
+   "page": "Diamond",
+   "summary": "Gem found in the Mines, sells for 750g.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 750
+   }
+  },
+  {
+   "id": "item:prismatic_shard",
+   "kind": "item",
+   "name": "Prismatic Shard",
+   "page": "Prismatic_Shard",
+   "aliases": [
+    "Prismatic"
+   ],
+   "summary": "Gem found in the Mines, sells for 2000g.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 2000,
+    "universal_taste": "love"
+   }
+  },
+  {
+   "id": "item:copper_ore",
+   "kind": "item",
+   "name": "Copper Ore",
+   "page": "Copper_Ore",
+   "summary": "Ore found in the Mines, sells for 5g.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 5
+   }
+  },
+  {
+   "id": "item:iron_ore",
+   "kind": "item",
+   "name": "Iron Ore",
+   "page": "Iron_Ore",
+   "summary": "Ore found in the Mines, sells for 10g.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 10
+   }
+  },
+  {
+   "id": "item:gold_ore",
+   "kind": "item",
+   "name": "Gold Ore",
+   "page": "Gold_Ore",
+   "summary": "Ore found in the Mines, sells for 25g.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 25
+   }
+  },
+  {
+   "id": "item:coal",
+   "kind": "item",
+   "name": "Coal",
+   "page": "Coal",
+   "summary": "Resource found in the Mines, sells for 15g.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 15
+   }
+  },
+  {
+   "id": "item:iridium_ore",
+   "kind": "item",
+   "name": "Iridium Ore",
+   "page": "Iridium_Ore",
+   "summary": "Rare ore mostly found in the Skull Cavern (Calico Desert), sells for 100g.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "recipe:salad",
+   "kind": "recipe",
+   "name": "Salad",
+   "page": "Salad",
+   "summary": "Cooking recipe: Leek + Dandelion + Vinegar."
+  },
+  {
+   "id": "recipe:bread",
+   "kind": "recipe",
+   "name": "Bread",
+   "page": "Bread",
+   "summary": "Cooking recipe: 1 Wheat Flour."
+  },
+  {
+   "id": "recipe:spaghetti",
+   "kind": "recipe",
+   "name": "Spaghetti",
+   "page": "Spaghetti",
+   "summary": "Cooking recipe: Wheat Flour + Tomato."
+  }
+ ],
+ "relations": [
+  {
+   "subject": "item:parsnip_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 20,
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:bean_starter",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 60,
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:cauliflower_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 80,
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:potato_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 50,
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:kale_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 70,
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:garlic_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 40,
+    "seasons": [
+     "spring"
+    ],
+    "condition": "Year 2+"
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:rice_shoot",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 40,
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:tulip_bulb",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 20,
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:jazz_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 30,
+    "seasons": [
+     "spring"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:melon_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 80,
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:tomato_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 50,
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:blueberry_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 80,
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:pepper_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 40,
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:radish_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 40,
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:red_cabbage_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 100,
+    "seasons": [
+     "summer"
+    ],
+    "condition": "Year 2+"
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:poppy_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 100,
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:spangle_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 50,
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:hops_starter",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 60,
+    "seasons": [
+     "summer"
+    ]
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:wheat_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 10,
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:corn_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 150,
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:sunflower_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 200,
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:pumpkin_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 100,
+    "seasons": [
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:cranberry_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 240,
+    "seasons": [
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:eggplant_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 20,
+    "seasons": [
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:yam_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 60,
+    "seasons": [
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:bok_choy_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 50,
+    "seasons": [
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:amaranth_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 70,
+    "seasons": [
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:artichoke_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 30,
+    "seasons": [
+     "fall"
+    ],
+    "condition": "Year 2+"
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:grape_starter",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 60,
+    "seasons": [
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:fairy_seeds",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 200,
+    "seasons": [
+     "fall"
+    ]
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:cherry_sapling",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 3400
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:apricot_sapling",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 2000
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:orange_sapling",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 4000
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:peach_sapling",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 6000
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:pomegranate_sapling",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 6000
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:apple_sapling",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 4000
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:sugar",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 100
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:wheat_flour",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 100
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:rice",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 200
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:oil",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 200
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:vinegar",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 200
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:basic_fertilizer",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 100
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:quality_fertilizer",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 150,
+    "condition": "Year 2+"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:basic_retaining_soil",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 100
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:quality_retaining_soil",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 150,
+    "condition": "Year 2+"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:speed_gro",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 100
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:deluxe_speed_gro",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 150,
+    "condition": "Year 2+"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:bouquet",
+   "predicate": "sold_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre's_General_Store",
+   "data": {
+    "price": 200,
+    "condition": "Only after reaching 8 hearts with a marriage candidate"
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:wood",
+   "predicate": "sold_at",
+   "object": "location:carpenters_shop",
+   "page": "Carpenter's_Shop",
+   "data": {
+    "price": 10
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:stone",
+   "predicate": "sold_at",
+   "object": "location:carpenters_shop",
+   "page": "Carpenter's_Shop",
+   "data": {
+    "price": 20
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:hardwood",
+   "predicate": "sold_at",
+   "object": "location:carpenters_shop",
+   "page": "Carpenter's_Shop",
+   "data": {
+    "price": 50,
+    "condition": "Unsure: only after a later farmhouse upgrade"
+   },
+   "confidence": 0.4
+  },
+  {
+   "subject": "item:beer",
+   "predicate": "sold_at",
+   "object": "location:stardrop_saloon",
+   "page": "Stardrop_Saloon",
+   "data": {
+    "price": 400
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:pizza",
+   "predicate": "sold_at",
+   "object": "location:stardrop_saloon",
+   "page": "Stardrop_Saloon",
+   "data": {
+    "price": 600
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:salad",
+   "predicate": "sold_at",
+   "object": "location:stardrop_saloon",
+   "page": "Stardrop_Saloon",
+   "data": {
+    "price": 220
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:coffee",
+   "predicate": "sold_at",
+   "object": "location:stardrop_saloon",
+   "page": "Stardrop_Saloon",
+   "data": {
+    "price": 300
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:bread",
+   "predicate": "sold_at",
+   "object": "location:stardrop_saloon",
+   "page": "Stardrop_Saloon",
+   "data": {
+    "price": 120
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:spaghetti",
+   "predicate": "sold_at",
+   "object": "location:stardrop_saloon",
+   "page": "Stardrop_Saloon",
+   "data": {
+    "price": 240
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:joja_cola",
+   "predicate": "sold_at",
+   "object": "location:stardrop_saloon",
+   "page": "Stardrop_Saloon",
+   "data": {
+    "price": 75
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:training_rod",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 25
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:bamboo_pole",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 500
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "item:fiberglass_rod",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 1800,
+    "condition": "Fishing level 2"
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:iridium_rod",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 7500,
+    "condition": "Fishing level 6"
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:bait",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 5,
+    "condition": "Fishing level 2"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:trout_soup",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 250
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:crab_pot",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 1500,
+    "condition": "Fishing level 3"
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:spinner",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 500,
+    "condition": "Fishing level 6"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:trap_bobber",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 500,
+    "condition": "Fishing level 6"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:lead_bobber",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 200,
+    "condition": "Fishing level 6"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:cork_bobber",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 750,
+    "condition": "Fishing level 7"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:treasure_hunter",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 750,
+    "condition": "Fishing level 7"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:dressed_spinner",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 1000,
+    "condition": "Fishing level 8"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:barbed_hook",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 1000,
+    "condition": "Fishing level 8"
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:magnet",
+   "predicate": "sold_at",
+   "object": "location:fish_shop",
+   "page": "Fish_Shop",
+   "data": {
+    "price": 1000,
+    "condition": "Fishing level 9"
+   },
+   "confidence": 0.45
+  },
+  {
+   "subject": "item:wild_horseradish",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Wild_Horseradish",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:wild_horseradish",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Wild_Horseradish",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:wild_horseradish",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Wild_Horseradish",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:wild_horseradish",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Wild_Horseradish",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:wild_horseradish",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Wild_Horseradish",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:daffodil",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Daffodil",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:daffodil",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Daffodil",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:daffodil",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Daffodil",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:daffodil",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Daffodil",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:daffodil",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Daffodil",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:leek",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Leek",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:leek",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Leek",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:leek",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Leek",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:leek",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Leek",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:leek",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Leek",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:dandelion",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Dandelion",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:dandelion",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Dandelion",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:dandelion",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Dandelion",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:dandelion",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Dandelion",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:dandelion",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Dandelion",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:spring_onion",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Spring_Onion",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Grows in a patch south of Leah's cottage."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:salmonberry",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Salmonberry",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Picked from bushes during Spring 15-18 only."
+   }
+  },
+  {
+   "subject": "item:salmonberry",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Salmonberry",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Picked from bushes during Spring 15-18 only."
+   }
+  },
+  {
+   "subject": "item:salmonberry",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Salmonberry",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Picked from bushes during Spring 15-18 only."
+   }
+  },
+  {
+   "subject": "item:salmonberry",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Salmonberry",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Picked from bushes during Spring 15-18 only."
+   }
+  },
+  {
+   "subject": "item:salmonberry",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Salmonberry",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Picked from bushes during Spring 15-18 only. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:morel",
+   "predicate": "found_in",
+   "object": "location:secret_woods",
+   "page": "Morel",
+   "data": {
+    "seasons": [
+     "spring"
+    ],
+    "note": "Spawns in the Secret Woods."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:common_mushroom",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Common_Mushroom",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:common_mushroom",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Common_Mushroom",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:common_mushroom",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Common_Mushroom",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:common_mushroom",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Common_Mushroom",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:common_mushroom",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Common_Mushroom",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:common_mushroom",
+   "predicate": "found_in",
+   "object": "location:secret_woods",
+   "page": "Common_Mushroom",
+   "data": {
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "note": "Spawns in the Secret Woods."
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:grape",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Grape",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Wild grapes are a random summer forage spawn."
+   }
+  },
+  {
+   "subject": "item:grape",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Grape",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Wild grapes are a random summer forage spawn."
+   }
+  },
+  {
+   "subject": "item:grape",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Grape",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Wild grapes are a random summer forage spawn."
+   }
+  },
+  {
+   "subject": "item:grape",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Grape",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Wild grapes are a random summer forage spawn."
+   }
+  },
+  {
+   "subject": "item:grape",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Grape",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Wild grapes are a random summer forage spawn."
+   }
+  },
+  {
+   "subject": "item:spice_berry",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Spice_Berry",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:spice_berry",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Spice_Berry",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:spice_berry",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Spice_Berry",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:spice_berry",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Spice_Berry",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:spice_berry",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Spice_Berry",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:sweet_pea",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Sweet_Pea",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:sweet_pea",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Sweet_Pea",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:sweet_pea",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Sweet_Pea",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:sweet_pea",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Sweet_Pea",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:sweet_pea",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Sweet_Pea",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:fiddlehead_fern",
+   "predicate": "found_in",
+   "object": "location:secret_woods",
+   "page": "Fiddlehead_Fern",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Spawns in the Secret Woods."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:red_mushroom",
+   "predicate": "found_in",
+   "object": "location:secret_woods",
+   "page": "Red_Mushroom",
+   "data": {
+    "seasons": [
+     "summer",
+     "fall"
+    ]
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:red_mushroom",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Red_Mushroom",
+   "data": {
+    "note": "Found on Mines floors; floor range uncertain (mid levels)."
+   },
+   "confidence": 0.45
+  },
+  {
+   "subject": "item:wild_plum",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Wild_Plum",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:wild_plum",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Wild_Plum",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:wild_plum",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Wild_Plum",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:wild_plum",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Wild_Plum",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:wild_plum",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Wild_Plum",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:hazelnut",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Hazelnut",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:hazelnut",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Hazelnut",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:hazelnut",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Hazelnut",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:hazelnut",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Hazelnut",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:hazelnut",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Hazelnut",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:blackberry",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Blackberry",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Picked from bushes during Fall 8-11 only."
+   }
+  },
+  {
+   "subject": "item:blackberry",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Blackberry",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Picked from bushes during Fall 8-11 only."
+   }
+  },
+  {
+   "subject": "item:blackberry",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Blackberry",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Picked from bushes during Fall 8-11 only."
+   }
+  },
+  {
+   "subject": "item:blackberry",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Blackberry",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Picked from bushes during Fall 8-11 only."
+   }
+  },
+  {
+   "subject": "item:blackberry",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Blackberry",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Picked from bushes during Fall 8-11 only. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:chanterelle",
+   "predicate": "found_in",
+   "object": "location:secret_woods",
+   "page": "Chanterelle",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "note": "Spawns in the Secret Woods."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:purple_mushroom",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Purple_Mushroom",
+   "data": {
+    "note": "Found on deeper Mines floors (roughly 81-119); exact range uncertain."
+   },
+   "confidence": 0.45
+  },
+  {
+   "subject": "item:crystal_fruit",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Crystal_Fruit",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:crystal_fruit",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Crystal_Fruit",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:crystal_fruit",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Crystal_Fruit",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:crystal_fruit",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Crystal_Fruit",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:crystal_fruit",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Crystal_Fruit",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:crocus",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Crocus",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:crocus",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Crocus",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:crocus",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Crocus",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:crocus",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Crocus",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:crocus",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Crocus",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:holly",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Holly",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:holly",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Holly",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:holly",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Holly",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:holly",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Holly",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn."
+   }
+  },
+  {
+   "subject": "item:holly",
+   "predicate": "found_in",
+   "object": "location:railroad",
+   "page": "Holly",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Random forage spawn. Railroad opens from Summer 3, year 1."
+   }
+  },
+  {
+   "subject": "item:winter_root",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Winter_Root",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Dug up by tilling soil or from artifact spots in winter."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:winter_root",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Winter_Root",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Dug up by tilling soil or from artifact spots in winter."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:winter_root",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Winter_Root",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Dug up by tilling soil or from artifact spots in winter."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:winter_root",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Winter_Root",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Dug up by tilling soil or from artifact spots in winter."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:snow_yam",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Snow_Yam",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Dug up by tilling soil or from artifact spots in winter."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:snow_yam",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Snow_Yam",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Dug up by tilling soil or from artifact spots in winter."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:snow_yam",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Snow_Yam",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Dug up by tilling soil or from artifact spots in winter."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:snow_yam",
+   "predicate": "found_in",
+   "object": "location:bus_stop",
+   "page": "Snow_Yam",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Dug up by tilling soil or from artifact spots in winter."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:clam",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Clam",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "note": "Washes up on the beach."
+   }
+  },
+  {
+   "subject": "item:cockle",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Cockle",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "note": "Washes up on the beach."
+   }
+  },
+  {
+   "subject": "item:mussel",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Mussel",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "note": "Washes up on the beach."
+   }
+  },
+  {
+   "subject": "item:oyster",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Oyster",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "note": "Washes up on the beach."
+   }
+  },
+  {
+   "subject": "item:coral",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Coral",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "note": "Mostly on the tide pools east of the repaired bridge."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:sea_urchin",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Sea_Urchin",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "note": "Mostly on the tide pools east of the repaired bridge."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:rainbow_shell",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Rainbow_Shell",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "note": "Washes up on the beach in summer."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:nautilus_shell",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Nautilus_Shell",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "note": "Washes up on the beach in winter."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:cave_carrot",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Cave_Carrot",
+   "data": {
+    "note": "Found on Mines floors and when tilling Mines dirt; most common on early floors."
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:cactus_fruit",
+   "predicate": "found_in",
+   "object": "location:calico_desert",
+   "page": "Cactus_Fruit",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "note": "Random forage spawn in the desert."
+   }
+  },
+  {
+   "subject": "item:coconut",
+   "predicate": "found_in",
+   "object": "location:calico_desert",
+   "page": "Coconut",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "note": "Random forage spawn in the desert."
+   }
+  },
+  {
+   "subject": "item:pufferfish",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Pufferfish",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "weather": [
+     "sun",
+     "wind"
+    ],
+    "from_time": 1200,
+    "to_time": 1600
+   }
+  },
+  {
+   "subject": "item:anchovy",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Anchovy",
+   "data": {
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:tuna",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Tuna",
+   "data": {
+    "seasons": [
+     "summer",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:sardine",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Sardine",
+   "data": {
+    "seasons": [
+     "spring",
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:herring",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Herring",
+   "data": {
+    "seasons": [
+     "spring",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:red_mullet",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Red_Mullet",
+   "data": {
+    "seasons": [
+     "summer",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:eel",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Eel",
+   "data": {
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 1600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:octopus",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Octopus",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "from_time": 600,
+    "to_time": 1300
+   }
+  },
+  {
+   "subject": "item:red_snapper",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Red_Snapper",
+   "data": {
+    "seasons": [
+     "summer",
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:squid",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Squid",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "from_time": 1800,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:sea_cucumber",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Sea_Cucumber",
+   "data": {
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:super_cucumber",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Super_Cucumber",
+   "data": {
+    "seasons": [
+     "summer",
+     "fall"
+    ],
+    "from_time": 1800,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:flounder",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Flounder",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "from_time": 600,
+    "to_time": 2000
+   }
+  },
+  {
+   "subject": "item:halibut",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Halibut",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600,
+    "note": "Bites only 6am-11am and 7pm-2am."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:albacore",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Albacore",
+   "data": {
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600,
+    "note": "Bites only 6am-11am and 6pm-2am."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:tilapia",
+   "predicate": "found_in",
+   "object": "location:beach",
+   "page": "Tilapia",
+   "data": {
+    "seasons": [
+     "summer",
+     "fall"
+    ],
+    "from_time": 600,
+    "to_time": 1400
+   }
+  },
+  {
+   "subject": "item:bream",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Bream",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "from_time": 1800,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:bream",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Bream",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "from_time": 1800,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:smallmouth_bass",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Smallmouth_Bass",
+   "data": {
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:smallmouth_bass",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Smallmouth_Bass",
+   "data": {
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:rainbow_trout",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Rainbow_Trout",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "weather": [
+     "sun",
+     "wind"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:rainbow_trout",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Rainbow_Trout",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "weather": [
+     "sun",
+     "wind"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:rainbow_trout",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Rainbow_Trout",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "weather": [
+     "sun",
+     "wind"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:salmon",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Salmon",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:salmon",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Salmon",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:sunfish",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Sunfish",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "weather": [
+     "sun",
+     "wind"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:sunfish",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Sunfish",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "weather": [
+     "sun",
+     "wind"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:shad",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Shad",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 900,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:shad",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Shad",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 900,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:tiger_trout",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Tiger_Trout",
+   "data": {
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:tiger_trout",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Tiger_Trout",
+   "data": {
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:pike",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Pike",
+   "data": {
+    "seasons": [
+     "summer",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600,
+    "note": "Rivers; also the Cindersap Forest pond."
+   }
+  },
+  {
+   "subject": "item:pike",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Pike",
+   "data": {
+    "seasons": [
+     "summer",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600,
+    "note": "Rivers; also the Cindersap Forest pond."
+   }
+  },
+  {
+   "subject": "item:catfish",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Catfish",
+   "data": {
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 600,
+    "to_time": 2400
+   }
+  },
+  {
+   "subject": "item:catfish",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Catfish",
+   "data": {
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 600,
+    "to_time": 2400
+   }
+  },
+  {
+   "subject": "item:catfish",
+   "predicate": "found_in",
+   "object": "location:secret_woods",
+   "page": "Catfish",
+   "data": {
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 600,
+    "to_time": 2400,
+    "note": "Secret Woods pond; may also bite there in summer rain (uncertain)."
+   }
+  },
+  {
+   "subject": "item:walleye",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Walleye",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 1200,
+    "to_time": 2600
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:walleye",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Walleye",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 1200,
+    "to_time": 2600
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:walleye",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Walleye",
+   "data": {
+    "seasons": [
+     "fall"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "from_time": 1200,
+    "to_time": 2600
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:perch",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Perch",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:perch",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Perch",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:perch",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Perch",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:chub",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Chub",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:chub",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Chub",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:dorado",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Dorado",
+   "data": {
+    "seasons": [
+     "summer"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:lingcod",
+   "predicate": "found_in",
+   "object": "location:pelican_town",
+   "page": "Lingcod",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:lingcod",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Lingcod",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:lingcod",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Lingcod",
+   "data": {
+    "seasons": [
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:largemouth_bass",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Largemouth_Bass",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:carp",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Carp",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall"
+    ],
+    "from_time": 600,
+    "to_time": 2600,
+    "note": "Also in the Sewers."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:carp",
+   "predicate": "found_in",
+   "object": "location:secret_woods",
+   "page": "Carp",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall"
+    ],
+    "from_time": 600,
+    "to_time": 2600,
+    "note": "Also in the Sewers."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:bullhead",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Bullhead",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:sturgeon",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Sturgeon",
+   "data": {
+    "seasons": [
+     "summer",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 1900
+   }
+  },
+  {
+   "subject": "item:midnight_carp",
+   "predicate": "found_in",
+   "object": "location:mountain",
+   "page": "Midnight_Carp",
+   "data": {
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "from_time": 2200,
+    "to_time": 2600,
+    "note": "Mountain lake; also the Cindersap Forest pond."
+   }
+  },
+  {
+   "subject": "item:midnight_carp",
+   "predicate": "found_in",
+   "object": "location:cindersap_forest",
+   "page": "Midnight_Carp",
+   "data": {
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "from_time": 2200,
+    "to_time": 2600,
+    "note": "Mountain lake; also the Cindersap Forest pond."
+   }
+  },
+  {
+   "subject": "item:woodskip",
+   "predicate": "found_in",
+   "object": "location:secret_woods",
+   "page": "Woodskip",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2600
+   }
+  },
+  {
+   "subject": "item:ghostfish",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Ghostfish",
+   "data": {
+    "note": "Lakes on Mines floors 20 and 60."
+   }
+  },
+  {
+   "subject": "item:stonefish",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Stonefish",
+   "data": {
+    "note": "Lake on Mines floor 20."
+   }
+  },
+  {
+   "subject": "item:ice_pip",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Ice_Pip",
+   "data": {
+    "note": "Lake on Mines floor 60."
+   }
+  },
+  {
+   "subject": "item:lava_eel",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Lava_Eel",
+   "data": {
+    "note": "Lava on Mines floor 100."
+   }
+  },
+  {
+   "subject": "item:sandfish",
+   "predicate": "found_in",
+   "object": "location:calico_desert",
+   "page": "Sandfish",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2000
+   }
+  },
+  {
+   "subject": "item:scorpion_carp",
+   "predicate": "found_in",
+   "object": "location:calico_desert",
+   "page": "Scorpion_Carp",
+   "data": {
+    "seasons": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ],
+    "from_time": 600,
+    "to_time": 2000
+   }
+  },
+  {
+   "subject": "item:quartz",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Quartz",
+   "data": {
+    "note": "Found on all Mines floors."
+   }
+  },
+  {
+   "subject": "item:earth_crystal",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Earth_Crystal",
+   "data": {
+    "note": "Mines floors 1-39 (geode rocks / forage)."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:frozen_tear",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Frozen_Tear",
+   "data": {
+    "note": "Mines floors 40-79 (frozen levels)."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:fire_quartz",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Fire_Quartz",
+   "data": {
+    "note": "Mines floors 80-119 (lava levels)."
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "item:amethyst",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Amethyst",
+   "data": {
+    "note": "Gem nodes from the early Mines floors onward."
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:topaz",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Topaz",
+   "data": {
+    "note": "Gem nodes from the early Mines floors onward."
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:aquamarine",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Aquamarine",
+   "data": {
+    "note": "Gem nodes on Mines floors 40-79."
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:jade",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Jade",
+   "data": {
+    "note": "Gem nodes on Mines floors 40-79."
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:ruby",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Ruby",
+   "data": {
+    "note": "Gem nodes on Mines floors 80-119."
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:emerald",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Emerald",
+   "data": {
+    "note": "Gem nodes on Mines floors 80-119."
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:diamond",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Diamond",
+   "data": {
+    "note": "Diamond nodes from about floor 50 downward; also from geodes."
+   },
+   "confidence": 0.45
+  },
+  {
+   "subject": "item:prismatic_shard",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Prismatic_Shard",
+   "data": {
+    "note": "Very rare: mostly from deep Mines monsters, mystic stones and Omni Geodes."
+   },
+   "confidence": 0.5
+  },
+  {
+   "subject": "item:copper_ore",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Copper_Ore",
+   "data": {
+    "note": "Copper nodes, most common on Mines floors 1-39."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:iron_ore",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Iron_Ore",
+   "data": {
+    "note": "Iron nodes, mostly from Mines floor 40 downward."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:gold_ore",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Gold_Ore",
+   "data": {
+    "note": "Gold nodes, mostly from Mines floor 80 downward."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:coal",
+   "predicate": "found_in",
+   "object": "location:the_mines",
+   "page": "Coal",
+   "data": {
+    "note": "Dropped by some rocks, Dust Sprites and crates in the Mines."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "item:iridium_ore",
+   "predicate": "found_in",
+   "object": "location:calico_desert",
+   "page": "Iridium_Ore",
+   "data": {
+    "note": "Iridium nodes in the Skull Cavern."
+   },
+   "confidence": 0.6
+  },
+  {
+   "subject": "recipe:salad",
+   "predicate": "crafted_from",
+   "object": "item:leek",
+   "page": "Salad",
+   "data": {
+    "quantity": 1
+   }
+  },
+  {
+   "subject": "recipe:salad",
+   "predicate": "crafted_from",
+   "object": "item:dandelion",
+   "page": "Salad",
+   "data": {
+    "quantity": 1
+   }
+  },
+  {
+   "subject": "recipe:salad",
+   "predicate": "crafted_from",
+   "object": "item:vinegar",
+   "page": "Salad",
+   "data": {
+    "quantity": 1
+   }
+  },
+  {
+   "subject": "recipe:salad",
+   "predicate": "produces",
+   "object": "item:salad",
+   "page": "Salad"
+  },
+  {
+   "subject": "recipe:bread",
+   "predicate": "crafted_from",
+   "object": "item:wheat_flour",
+   "page": "Bread",
+   "data": {
+    "quantity": 1
+   }
+  },
+  {
+   "subject": "recipe:bread",
+   "predicate": "produces",
+   "object": "item:bread",
+   "page": "Bread"
+  },
+  {
+   "subject": "recipe:spaghetti",
+   "predicate": "crafted_from",
+   "object": "item:wheat_flour",
+   "page": "Spaghetti",
+   "data": {
+    "quantity": 1
+   }
+  },
+  {
+   "subject": "recipe:spaghetti",
+   "predicate": "crafted_from",
+   "object": "item:tomato",
+   "page": "Spaghetti",
+   "data": {
+    "quantity": 1
+   }
+  },
+  {
+   "subject": "recipe:spaghetti",
+   "predicate": "produces",
+   "object": "item:spaghetti",
+   "page": "Spaghetti"
+  }
+ ]
+}

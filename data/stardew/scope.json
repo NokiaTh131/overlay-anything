@@ -1,0 +1,38 @@
+{
+  "description": "Stardew Valley Wiki pages in scope for oa-pipeline. `fetch` downloads every title below into cache/wiki/; `build` runs the deterministic extractors on npcs (infobox, gifts, structured schedules) and items (infobox). Shop and festival pages are fetched for reviewers but have no extractor yet.",
+  "wiki_api": "https://stardewvalleywiki.com/mediawiki/api.php",
+  "wiki_base": "https://stardewvalleywiki.com/",
+  "pack": {
+    "game": "stardew_valley",
+    "game_name": "Stardew Valley",
+    "pack_version": "0.1.0",
+    "data_license": "CC-BY-NC-SA-3.0",
+    "attribution": "Contains data from the Stardew Valley Wiki (https://stardewvalleywiki.com), licensed CC BY-NC-SA 3.0. Stardew Valley is a trademark of ConcernedApe LLC; this project is not affiliated with ConcernedApe."
+  },
+  "npcs": [
+    "Alex", "Elliott", "Harvey", "Sam", "Sebastian", "Shane",
+    "Abigail", "Emily", "Haley", "Leah", "Maru", "Penny",
+    "Pierre", "Robin", "Gus", "Linus", "Willy"
+  ],
+  "items": [
+    "Parsnip", "Cauliflower", "Potato", "Kale", "Green Bean", "Garlic", "Rhubarb", "Strawberry",
+    "Blueberry", "Melon", "Tomato", "Hot Pepper", "Corn", "Hops", "Wheat", "Radish", "Red Cabbage", "Starfruit", "Sunflower", "Poppy",
+    "Pumpkin", "Cranberries", "Eggplant", "Yam", "Bok Choy", "Amaranth", "Artichoke", "Beet", "Grape", "Fairy Rose",
+    "Ancient Fruit", "Tulip", "Blue Jazz", "Summer Spangle",
+    "Leek", "Daffodil", "Dandelion", "Wild Horseradish", "Spice Berry", "Sweet Pea", "Blackberry", "Hazelnut", "Common Mushroom", "Crystal Fruit", "Holly",
+    "Amethyst", "Diamond", "Emerald", "Ruby", "Topaz", "Jade", "Aquamarine", "Prismatic Shard", "Quartz", "Earth Crystal", "Frozen Tear", "Fire Quartz",
+    "Coffee", "Wine", "Pale Ale", "Cheese", "Goat Cheese", "Truffle Oil", "Maple Syrup", "Honey",
+    "Pizza", "Pink Cake", "Chocolate Cake", "Spaghetti", "Sashimi", "Salad", "Pumpkin Soup", "Fried Egg",
+    "Egg", "Milk", "Wool", "Truffle",
+    "Sardine", "Tuna", "Pufferfish", "Lava Eel", "Void Egg",
+    "Parsnip Seeds", "Cauliflower Seeds", "Potato Seeds", "Strawberry Seeds", "Blueberry Seeds", "Melon Seeds", "Pumpkin Seeds", "Cranberry Seeds"
+  ],
+  "shops": [
+    "Pierre's General Store", "Carpenter's Shop", "Stardrop Saloon", "Fish Shop",
+    "Marnie's Ranch", "Blacksmith", "JojaMart", "Harvey's Clinic", "Oasis", "Traveling Cart"
+  ],
+  "festivals": [
+    "Egg Festival", "Flower Dance", "Luau", "Dance of the Moonlight Jellies",
+    "Stardew Valley Fair", "Spirit's Eve", "Festival of Ice", "Feast of the Winter Star"
+  ]
+}

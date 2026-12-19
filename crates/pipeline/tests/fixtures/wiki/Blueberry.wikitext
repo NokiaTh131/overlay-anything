@@ -1,0 +1,9 @@
+{{Infobox
+|name      = Blueberry
+|category  = Fruit
+|season    = {{Season|Summer}}
+|seed      = [[Blueberry Seeds]]
+|growth    = 13 days
+|regrowth  = 4 days
+|sellprice = 50g
+}}

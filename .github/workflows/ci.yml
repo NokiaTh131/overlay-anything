@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests (includes schema validation, golden where_is, real-pack search)
+        run: cargo test --workspace
+      - name: Validate the committed pack against the JSON Schema
+        run: cargo run --release -p oa-pipeline -- validate data/stardew/pack.json
+      - name: Benchmarks (short run)
+        run: cargo bench -p oa-core --bench search -- --warm-up-time 1 --measurement-time 3
+      - name: Release build + binary sizes
+        shell: bash
+        run: |
+          cargo build --release --workspace
+          ls -l target/release/ | grep -E 'overlay-anything|oa(-pipeline)?(\.exe)?$' || true

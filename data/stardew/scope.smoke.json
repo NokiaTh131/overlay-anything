@@ -1,0 +1,20 @@
+{
+  "description": "Smoke-test scope: one villager page and one item page. Run `oa-pipeline fetch --game stardew --smoke` then `oa-pipeline build --game stardew --smoke --wiki-only` to check the parsers against the live wiki before a full run.",
+  "wiki_api": "https://stardewvalleywiki.com/mediawiki/api.php",
+  "wiki_base": "https://stardewvalleywiki.com/",
+  "pack": {
+    "game": "stardew_valley",
+    "game_name": "Stardew Valley",
+    "pack_version": "0.1.0",
+    "data_license": "CC-BY-NC-SA-3.0",
+    "attribution": "Contains data from the Stardew Valley Wiki (https://stardewvalleywiki.com), licensed CC BY-NC-SA 3.0. Stardew Valley is a trademark of ConcernedApe LLC; this project is not affiliated with ConcernedApe."
+  },
+  "npcs": [
+    "Abigail"
+  ],
+  "items": [
+    "Parsnip"
+  ],
+  "shops": [],
+  "festivals": []
+}

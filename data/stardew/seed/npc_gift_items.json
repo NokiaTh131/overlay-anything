@@ -1,0 +1,1609 @@
+{
+ "defaults": {
+  "source_type": "llm_extracted",
+  "retrieved_at": "2026-12-19T00:00:00Z",
+  "confidence": 0.7,
+  "wiki_base": "https://stardewvalleywiki.com/"
+ },
+ "entities": [
+  {
+   "id": "item:amaranth",
+   "kind": "item",
+   "name": "Amaranth",
+   "page": "Amaranth",
+   "summary": "Fall grain crop.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 150
+   }
+  },
+  {
+   "id": "item:amethyst",
+   "kind": "item",
+   "name": "Amethyst",
+   "page": "Amethyst",
+   "summary": "Purple gem found in the Mines.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:aquamarine",
+   "kind": "item",
+   "name": "Aquamarine",
+   "page": "Aquamarine",
+   "summary": "Blue-green gem found in the Mines.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 180
+   }
+  },
+  {
+   "id": "item:banana_pudding",
+   "kind": "item",
+   "name": "Banana Pudding",
+   "page": "Banana Pudding",
+   "summary": "Cooked dish made with bananas.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 260
+   }
+  },
+  {
+   "id": "item:battery_pack",
+   "kind": "item",
+   "name": "Battery Pack",
+   "page": "Battery Pack",
+   "summary": "Produced by a lightning rod during storms.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 500
+   }
+  },
+  {
+   "id": "item:beer",
+   "kind": "item",
+   "name": "Beer",
+   "page": "Beer",
+   "summary": "Brewed from wheat in a keg.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:blackberry_cobbler",
+   "kind": "item",
+   "name": "Blackberry Cobbler",
+   "page": "Blackberry Cobbler",
+   "summary": "Cooked dessert made with blackberries.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 260
+   }
+  },
+  {
+   "id": "item:blueberry_tart",
+   "kind": "item",
+   "name": "Blueberry Tart",
+   "page": "Blueberry Tart",
+   "summary": "Tart made with blueberries.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 150
+   }
+  },
+  {
+   "id": "item:bread",
+   "kind": "item",
+   "name": "Bread",
+   "page": "Bread",
+   "summary": "Basic baked bread.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 60
+   }
+  },
+  {
+   "id": "item:cactus_fruit",
+   "kind": "item",
+   "name": "Cactus Fruit",
+   "page": "Cactus Fruit",
+   "summary": "Fruit foraged in the Calico Desert or grown from cactus seeds.",
+   "ext": {
+    "category": "fruit",
+    "sell_price": 75
+   }
+  },
+  {
+   "id": "item:catfish",
+   "kind": "item",
+   "name": "Catfish",
+   "page": "Catfish",
+   "summary": "River fish caught on rainy days.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:cauliflower",
+   "kind": "item",
+   "name": "Cauliflower",
+   "page": "Cauliflower",
+   "summary": "Spring crop.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 175
+   }
+  },
+  {
+   "id": "item:chanterelle",
+   "kind": "item",
+   "name": "Chanterelle",
+   "page": "Chanterelle",
+   "summary": "Fall forage mushroom.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 160
+   }
+  },
+  {
+   "id": "item:cheese_cauliflower",
+   "kind": "item",
+   "name": "Cheese Cauliflower",
+   "page": "Cheese Cauliflower",
+   "summary": "Cauliflower baked with cheese.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:chocolate_cake",
+   "kind": "item",
+   "name": "Chocolate Cake",
+   "page": "Chocolate Cake",
+   "summary": "Cooked dessert.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:clay",
+   "kind": "item",
+   "name": "Clay",
+   "page": "Clay",
+   "summary": "Basic resource dug up from soil with a hoe.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 20
+   }
+  },
+  {
+   "id": "item:cloth",
+   "kind": "item",
+   "name": "Cloth",
+   "page": "Cloth",
+   "summary": "Woven from wool in a loom.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 470
+   }
+  },
+  {
+   "id": "item:coal",
+   "kind": "item",
+   "name": "Coal",
+   "page": "Coal",
+   "summary": "Fuel for furnaces, found in the Mines.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 15
+   }
+  },
+  {
+   "id": "item:coconut",
+   "kind": "item",
+   "name": "Coconut",
+   "page": "Coconut",
+   "summary": "Fruit foraged in the Calico Desert and on Ginger Island.",
+   "ext": {
+    "category": "fruit",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:coffee",
+   "kind": "item",
+   "name": "Coffee",
+   "page": "Coffee",
+   "summary": "Brewed from coffee beans in a keg.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 150
+   }
+  },
+  {
+   "id": "item:coleslaw",
+   "kind": "item",
+   "name": "Coleslaw",
+   "page": "Coleslaw",
+   "summary": "Salad of red cabbage, vinegar and mayonnaise.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 345
+   }
+  },
+  {
+   "id": "item:common_mushroom",
+   "kind": "item",
+   "name": "Common Mushroom",
+   "page": "Common Mushroom",
+   "summary": "Mushroom foraged in fall and the Secret Woods.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 40
+   }
+  },
+  {
+   "id": "item:complete_breakfast",
+   "kind": "item",
+   "name": "Complete Breakfast",
+   "page": "Complete Breakfast",
+   "summary": "Cooked breakfast of eggs, pancakes, milk and hashbrowns.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 350
+   }
+  },
+  {
+   "id": "item:copper_bar",
+   "kind": "item",
+   "name": "Copper Bar",
+   "page": "Copper Bar",
+   "summary": "Bar smelted from copper ore.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 60
+   }
+  },
+  {
+   "id": "item:coral",
+   "kind": "item",
+   "name": "Coral",
+   "page": "Coral",
+   "summary": "Beach forage.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 80
+   }
+  },
+  {
+   "id": "item:crab_cakes",
+   "kind": "item",
+   "name": "Crab Cakes",
+   "page": "Crab Cakes",
+   "summary": "Cooked dish made with crab.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 275
+   }
+  },
+  {
+   "id": "item:daffodil",
+   "kind": "item",
+   "name": "Daffodil",
+   "page": "Daffodil",
+   "summary": "Spring forage flower.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 30
+   }
+  },
+  {
+   "id": "item:dandelion",
+   "kind": "item",
+   "name": "Dandelion",
+   "page": "Dandelion",
+   "summary": "Spring forage flower.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 40
+   }
+  },
+  {
+   "id": "item:diamond",
+   "kind": "item",
+   "name": "Diamond",
+   "page": "Diamond",
+   "summary": "Rare, valuable gem found in the deeper Mines.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 750
+   }
+  },
+  {
+   "id": "item:dish_o_the_sea",
+   "kind": "item",
+   "name": "Dish O' The Sea",
+   "page": "Dish O' The Sea",
+   "summary": "Dish of sardines and hashbrowns that boosts fishing.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 220
+   }
+  },
+  {
+   "id": "item:driftwood",
+   "kind": "item",
+   "name": "Driftwood",
+   "page": "Driftwood",
+   "summary": "Junk item caught while fishing or found on the beach.",
+   "ext": {
+    "category": "other"
+   },
+   "confidence": 0.55
+  },
+  {
+   "id": "item:duck_egg",
+   "kind": "item",
+   "name": "Duck Egg",
+   "page": "Duck Egg",
+   "summary": "Laid by ducks.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 95
+   }
+  },
+  {
+   "id": "item:duck_feather",
+   "kind": "item",
+   "name": "Duck Feather",
+   "page": "Duck Feather",
+   "summary": "Dropped by happy ducks.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:duck_mayonnaise",
+   "kind": "item",
+   "name": "Duck Mayonnaise",
+   "page": "Duck Mayonnaise",
+   "summary": "Made from a duck egg in a mayonnaise machine.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 375
+   }
+  },
+  {
+   "id": "item:egg",
+   "kind": "item",
+   "name": "Egg",
+   "page": "Egg",
+   "summary": "Laid by chickens.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 50
+   }
+  },
+  {
+   "id": "item:emerald",
+   "kind": "item",
+   "name": "Emerald",
+   "page": "Emerald",
+   "summary": "Green gem found in the Mines.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:escargot",
+   "kind": "item",
+   "name": "Escargot",
+   "page": "Escargot",
+   "summary": "Snail dish.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 125
+   }
+  },
+  {
+   "id": "item:farmers_lunch",
+   "kind": "item",
+   "name": "Farmer's Lunch",
+   "page": "Farmer's Lunch",
+   "summary": "Dish of omelet and parsnip.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 150
+   }
+  },
+  {
+   "id": "item:fish_taco",
+   "kind": "item",
+   "name": "Fish Taco",
+   "page": "Fish Taco",
+   "summary": "Cooked taco with tuna.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 500
+   }
+  },
+  {
+   "id": "item:flounder",
+   "kind": "item",
+   "name": "Flounder",
+   "page": "Flounder",
+   "summary": "Ocean fish caught in spring and summer.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:fried_calamari",
+   "kind": "item",
+   "name": "Fried Calamari",
+   "page": "Fried Calamari",
+   "summary": "Fried squid dish.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 150
+   }
+  },
+  {
+   "id": "item:fried_eel",
+   "kind": "item",
+   "name": "Fried Eel",
+   "page": "Fried Eel",
+   "summary": "Cooked eel dish.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:frozen_tear",
+   "kind": "item",
+   "name": "Frozen Tear",
+   "page": "Frozen Tear",
+   "summary": "Mineral found in the icy middle floors of the Mines.",
+   "ext": {
+    "category": "mineral",
+    "sell_price": 75
+   }
+  },
+  {
+   "id": "item:fruit_salad",
+   "kind": "item",
+   "name": "Fruit Salad",
+   "page": "Fruit Salad",
+   "summary": "Salad of blueberry, melon and apricot.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 450
+   }
+  },
+  {
+   "id": "item:garlic",
+   "kind": "item",
+   "name": "Garlic",
+   "page": "Garlic",
+   "summary": "Spring crop.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 60
+   }
+  },
+  {
+   "id": "item:ginger",
+   "kind": "item",
+   "name": "Ginger",
+   "page": "Ginger",
+   "summary": "Root dug up on Ginger Island.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 60
+   }
+  },
+  {
+   "id": "item:goat_cheese",
+   "kind": "item",
+   "name": "Goat Cheese",
+   "page": "Goat Cheese",
+   "summary": "Made from goat milk in a cheese press.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 400
+   }
+  },
+  {
+   "id": "item:goat_milk",
+   "kind": "item",
+   "name": "Goat Milk",
+   "page": "Goat Milk",
+   "summary": "Milked from goats.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 225
+   }
+  },
+  {
+   "id": "item:gold_bar",
+   "kind": "item",
+   "name": "Gold Bar",
+   "page": "Gold Bar",
+   "summary": "Bar smelted from gold ore.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:gold_ore",
+   "kind": "item",
+   "name": "Gold Ore",
+   "page": "Gold Ore",
+   "summary": "Ore mined on the deeper Mines floors.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 25
+   }
+  },
+  {
+   "id": "item:golden_pumpkin",
+   "kind": "item",
+   "name": "Golden Pumpkin",
+   "page": "Golden Pumpkin",
+   "summary": "Rare prize found in the haunted maze at the Spirit's Eve festival; a universal love.",
+   "ext": {
+    "category": "other",
+    "sell_price": 2500,
+    "universal_taste": "love"
+   }
+  },
+  {
+   "id": "item:grape",
+   "kind": "item",
+   "name": "Grape",
+   "page": "Grape",
+   "summary": "Fall trellis crop, also summer forage.",
+   "ext": {
+    "category": "fruit",
+    "sell_price": 80
+   }
+  },
+  {
+   "id": "item:hardwood",
+   "kind": "item",
+   "name": "Hardwood",
+   "page": "Hardwood",
+   "summary": "Sturdy wood from large stumps, logs and mahogany trees.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 15
+   }
+  },
+  {
+   "id": "item:hashbrowns",
+   "kind": "item",
+   "name": "Hashbrowns",
+   "page": "Hashbrowns",
+   "summary": "Fried potato dish.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:hazelnut",
+   "kind": "item",
+   "name": "Hazelnut",
+   "page": "Hazelnut",
+   "summary": "Fall forage nut.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 90
+   }
+  },
+  {
+   "id": "item:holly",
+   "kind": "item",
+   "name": "Holly",
+   "page": "Holly",
+   "summary": "Winter forage with red berries.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 80
+   }
+  },
+  {
+   "id": "item:honey",
+   "kind": "item",
+   "name": "Honey",
+   "page": "Honey",
+   "summary": "Produced by bee houses.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:hops",
+   "kind": "item",
+   "name": "Hops",
+   "page": "Hops",
+   "summary": "Summer trellis crop used to brew pale ale.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 25
+   }
+  },
+  {
+   "id": "item:hot_pepper",
+   "kind": "item",
+   "name": "Hot Pepper",
+   "page": "Hot Pepper",
+   "summary": "Summer crop; regrows.",
+   "ext": {
+    "category": "fruit",
+    "sell_price": 40
+   }
+  },
+  {
+   "id": "item:ice_cream",
+   "kind": "item",
+   "name": "Ice Cream",
+   "page": "Ice Cream",
+   "summary": "Frozen dessert.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:iridium_bar",
+   "kind": "item",
+   "name": "Iridium Bar",
+   "page": "Iridium Bar",
+   "summary": "Bar smelted from iridium ore.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 1000
+   }
+  },
+  {
+   "id": "item:iridium_ore",
+   "kind": "item",
+   "name": "Iridium Ore",
+   "page": "Iridium Ore",
+   "summary": "Rare ore from Skull Cavern and other late-game sources.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:iron_bar",
+   "kind": "item",
+   "name": "Iron Bar",
+   "page": "Iron Bar",
+   "summary": "Bar smelted from iron ore.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:jade",
+   "kind": "item",
+   "name": "Jade",
+   "page": "Jade",
+   "summary": "Pale green gem found in the Mines.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:joja_cola",
+   "kind": "item",
+   "name": "Joja Cola",
+   "page": "Joja Cola",
+   "summary": "Joja's soft drink, sold at JojaMart and caught as fishing trash.",
+   "ext": {
+    "category": "other",
+    "sell_price": 25
+   }
+  },
+  {
+   "id": "item:large_goat_milk",
+   "kind": "item",
+   "name": "Large Goat Milk",
+   "page": "Large Goat Milk",
+   "summary": "Large milk from a happy goat.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 345
+   }
+  },
+  {
+   "id": "item:leek",
+   "kind": "item",
+   "name": "Leek",
+   "page": "Leek",
+   "summary": "Spring forage vegetable.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 60
+   }
+  },
+  {
+   "id": "item:lobster",
+   "kind": "item",
+   "name": "Lobster",
+   "page": "Lobster",
+   "summary": "Crab pot catch from the ocean.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:magic_rock_candy",
+   "kind": "item",
+   "name": "Magic Rock Candy",
+   "page": "Magic Rock Candy",
+   "summary": "Rare consumable that boosts several stats; a universal love.",
+   "ext": {
+    "category": "other",
+    "sell_price": 5000,
+    "universal_taste": "love"
+   }
+  },
+  {
+   "id": "item:magma_cap",
+   "kind": "item",
+   "name": "Magma Cap",
+   "page": "Magma Cap",
+   "summary": "Rare mushroom from the Ginger Island volcano.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 400
+   }
+  },
+  {
+   "id": "item:maki_roll",
+   "kind": "item",
+   "name": "Maki Roll",
+   "page": "Maki Roll",
+   "summary": "Sushi roll made with fish, seaweed and rice.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 220
+   }
+  },
+  {
+   "id": "item:maple_bar",
+   "kind": "item",
+   "name": "Maple Bar",
+   "page": "Maple Bar",
+   "summary": "Pastry made with maple syrup.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:mayonnaise",
+   "kind": "item",
+   "name": "Mayonnaise",
+   "page": "Mayonnaise",
+   "summary": "Made from an egg in a mayonnaise machine.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 190
+   }
+  },
+  {
+   "id": "item:mead",
+   "kind": "item",
+   "name": "Mead",
+   "page": "Mead",
+   "summary": "Brewed from honey in a keg.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:melon",
+   "kind": "item",
+   "name": "Melon",
+   "page": "Melon",
+   "summary": "Summer crop.",
+   "ext": {
+    "category": "fruit",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:milk",
+   "kind": "item",
+   "name": "Milk",
+   "page": "Milk",
+   "summary": "Milked from cows.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 125
+   }
+  },
+  {
+   "id": "item:miners_treat",
+   "kind": "item",
+   "name": "Miner's Treat",
+   "page": "Miner's Treat",
+   "summary": "Snack made with cave carrot, sugar and milk.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:morel",
+   "kind": "item",
+   "name": "Morel",
+   "page": "Morel",
+   "summary": "Spring forage mushroom, also from the Secret Woods.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 150
+   }
+  },
+  {
+   "id": "item:nautilus_shell",
+   "kind": "item",
+   "name": "Nautilus Shell",
+   "page": "Nautilus Shell",
+   "summary": "Beach forage found in winter.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:oak_resin",
+   "kind": "item",
+   "name": "Oak Resin",
+   "page": "Oak Resin",
+   "summary": "Collected by a tapper on an oak tree.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 150
+   }
+  },
+  {
+   "id": "item:obsidian",
+   "kind": "item",
+   "name": "Obsidian",
+   "page": "Obsidian",
+   "summary": "Volcanic glass found in magma geodes and the lower Mines.",
+   "ext": {
+    "category": "mineral",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:octopus",
+   "kind": "item",
+   "name": "Octopus",
+   "page": "Octopus",
+   "summary": "Difficult ocean fish caught in summer mornings.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 150
+   }
+  },
+  {
+   "id": "item:omelet",
+   "kind": "item",
+   "name": "Omelet",
+   "page": "Omelet",
+   "summary": "Egg and milk dish.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 125
+   }
+  },
+  {
+   "id": "item:orange",
+   "kind": "item",
+   "name": "Orange",
+   "page": "Orange",
+   "summary": "Fruit from an orange tree in summer.",
+   "ext": {
+    "category": "fruit",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:pale_ale",
+   "kind": "item",
+   "name": "Pale Ale",
+   "page": "Pale Ale",
+   "summary": "Brewed from hops in a keg.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:pancakes",
+   "kind": "item",
+   "name": "Pancakes",
+   "page": "Pancakes",
+   "summary": "Breakfast pancakes.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 80
+   }
+  },
+  {
+   "id": "item:peach",
+   "kind": "item",
+   "name": "Peach",
+   "page": "Peach",
+   "summary": "Fruit from a peach tree in summer.",
+   "ext": {
+    "category": "fruit",
+    "sell_price": 140
+   }
+  },
+  {
+   "id": "item:pearl",
+   "kind": "item",
+   "name": "Pearl",
+   "page": "Pearl",
+   "summary": "Rare valuable found in fishing treasure chests and Ginger Island; a universal love.",
+   "ext": {
+    "category": "other",
+    "sell_price": 2500,
+    "universal_taste": "love"
+   }
+  },
+  {
+   "id": "item:pepper_poppers",
+   "kind": "item",
+   "name": "Pepper Poppers",
+   "page": "Pepper Poppers",
+   "summary": "Hot peppers stuffed with cheese.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:pickles",
+   "kind": "item",
+   "name": "Pickles",
+   "page": "Pickles",
+   "summary": "Vegetables preserved in a preserves jar; price depends on the vegetable.",
+   "ext": {
+    "category": "artisan"
+   }
+  },
+  {
+   "id": "item:pina_colada",
+   "kind": "item",
+   "name": "Piña Colada",
+   "page": "Piña Colada",
+   "summary": "Drink sold at the Ginger Island resort bar.",
+   "ext": {
+    "category": "cooking"
+   },
+   "confidence": 0.55
+  },
+  {
+   "id": "item:pine_tar",
+   "kind": "item",
+   "name": "Pine Tar",
+   "page": "Pine Tar",
+   "summary": "Collected by a tapper on a pine tree.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:pink_cake",
+   "kind": "item",
+   "name": "Pink Cake",
+   "page": "Pink Cake",
+   "summary": "Cake made with melon.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 480
+   }
+  },
+  {
+   "id": "item:pizza",
+   "kind": "item",
+   "name": "Pizza",
+   "page": "Pizza",
+   "summary": "Pizza; also sold at the Stardrop Saloon.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:pomegranate",
+   "kind": "item",
+   "name": "Pomegranate",
+   "page": "Pomegranate",
+   "summary": "Fruit from a pomegranate tree in fall.",
+   "ext": {
+    "category": "fruit",
+    "sell_price": 140
+   }
+  },
+  {
+   "id": "item:poppy",
+   "kind": "item",
+   "name": "Poppy",
+   "page": "Poppy",
+   "summary": "Red summer flower.",
+   "ext": {
+    "category": "flower",
+    "sell_price": 140
+   }
+  },
+  {
+   "id": "item:poppyseed_muffin",
+   "kind": "item",
+   "name": "Poppyseed Muffin",
+   "page": "Poppyseed Muffin",
+   "summary": "Muffin made with poppy.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:prismatic_shard",
+   "kind": "item",
+   "name": "Prismatic Shard",
+   "page": "Prismatic Shard",
+   "summary": "Very rare multicoloured gem; loved by nearly everyone but hated by Haley.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 2000,
+    "universal_taste": "love"
+   }
+  },
+  {
+   "id": "item:pufferfish",
+   "kind": "item",
+   "name": "Pufferfish",
+   "page": "Pufferfish",
+   "summary": "Ocean fish caught on sunny summer afternoons.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:pumpkin",
+   "kind": "item",
+   "name": "Pumpkin",
+   "page": "Pumpkin",
+   "summary": "Fall crop.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 320
+   }
+  },
+  {
+   "id": "item:pumpkin_soup",
+   "kind": "item",
+   "name": "Pumpkin Soup",
+   "page": "Pumpkin Soup",
+   "summary": "Soup made with pumpkin and milk.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:purple_mushroom",
+   "kind": "item",
+   "name": "Purple Mushroom",
+   "page": "Purple Mushroom",
+   "summary": "Mushroom found in the Mines and mushroom caves.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:quartz",
+   "kind": "item",
+   "name": "Quartz",
+   "page": "Quartz",
+   "summary": "Common clear crystal found in the Mines.",
+   "ext": {
+    "category": "mineral",
+    "sell_price": 25
+   }
+  },
+  {
+   "id": "item:rabbits_foot",
+   "kind": "item",
+   "name": "Rabbit's Foot",
+   "page": "Rabbit's Foot",
+   "summary": "Rare product from rabbits with high friendship; a universal love except for Penny.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 565,
+    "universal_taste": "love"
+   }
+  },
+  {
+   "id": "item:radioactive_bar",
+   "kind": "item",
+   "name": "Radioactive Bar",
+   "page": "Radioactive Bar",
+   "summary": "Bar smelted from radioactive ore.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 3000
+   }
+  },
+  {
+   "id": "item:rainbow_shell",
+   "kind": "item",
+   "name": "Rainbow Shell",
+   "page": "Rainbow Shell",
+   "summary": "Beach forage found in summer.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:red_plate",
+   "kind": "item",
+   "name": "Red Plate",
+   "page": "Red Plate",
+   "summary": "Dish of red cabbage and radish.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 400
+   }
+  },
+  {
+   "id": "item:refined_quartz",
+   "kind": "item",
+   "name": "Refined Quartz",
+   "page": "Refined Quartz",
+   "summary": "Quartz refined in a furnace.",
+   "ext": {
+    "category": "resource",
+    "sell_price": 50
+   }
+  },
+  {
+   "id": "item:rhubarb_pie",
+   "kind": "item",
+   "name": "Rhubarb Pie",
+   "page": "Rhubarb Pie",
+   "summary": "Pie made with rhubarb.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 400
+   }
+  },
+  {
+   "id": "item:rice_pudding",
+   "kind": "item",
+   "name": "Rice Pudding",
+   "page": "Rice Pudding",
+   "summary": "Dessert made with rice and milk.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 260
+   }
+  },
+  {
+   "id": "item:roots_platter",
+   "kind": "item",
+   "name": "Roots Platter",
+   "page": "Roots Platter",
+   "summary": "Dish of cave carrot and winter root.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:ruby",
+   "kind": "item",
+   "name": "Ruby",
+   "page": "Ruby",
+   "summary": "Red gem found in the Mines.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:salad",
+   "kind": "item",
+   "name": "Salad",
+   "page": "Salad",
+   "summary": "Simple salad of leek, dandelion and vinegar.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 110
+   }
+  },
+  {
+   "id": "item:salmon_dinner",
+   "kind": "item",
+   "name": "Salmon Dinner",
+   "page": "Salmon Dinner",
+   "summary": "Cooked salmon dish.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 300
+   }
+  },
+  {
+   "id": "item:salmonberry",
+   "kind": "item",
+   "name": "Salmonberry",
+   "page": "Salmonberry",
+   "summary": "Berry foraged from bushes during the Salmonberry season in spring.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 5
+   }
+  },
+  {
+   "id": "item:sandfish",
+   "kind": "item",
+   "name": "Sandfish",
+   "page": "Sandfish",
+   "summary": "Fish caught in the Calico Desert pond.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75
+   }
+  },
+  {
+   "id": "item:sashimi",
+   "kind": "item",
+   "name": "Sashimi",
+   "page": "Sashimi",
+   "summary": "Raw fish dish.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 75
+   }
+  },
+  {
+   "id": "item:sea_cucumber",
+   "kind": "item",
+   "name": "Sea Cucumber",
+   "page": "Sea Cucumber",
+   "summary": "Ocean fish caught in fall and winter.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 75
+   }
+  },
+  {
+   "id": "item:snow_yam",
+   "kind": "item",
+   "name": "Snow Yam",
+   "page": "Snow Yam",
+   "summary": "Winter forage dug up from artifact spots.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 100
+   }
+  },
+  {
+   "id": "item:spaghetti",
+   "kind": "item",
+   "name": "Spaghetti",
+   "page": "Spaghetti",
+   "summary": "Pasta with tomato; also sold at the Stardrop Saloon.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:spice_berry",
+   "kind": "item",
+   "name": "Spice Berry",
+   "page": "Spice Berry",
+   "summary": "Summer forage berry.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 80
+   }
+  },
+  {
+   "id": "item:spicy_eel",
+   "kind": "item",
+   "name": "Spicy Eel",
+   "page": "Spicy Eel",
+   "summary": "Cooked dish of eel and hot pepper.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 175
+   }
+  },
+  {
+   "id": "item:spring_onion",
+   "kind": "item",
+   "name": "Spring Onion",
+   "page": "Spring Onion",
+   "summary": "Spring forage found in Cindersap Forest.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 8
+   }
+  },
+  {
+   "id": "item:squid",
+   "kind": "item",
+   "name": "Squid",
+   "page": "Squid",
+   "summary": "Ocean fish caught on winter nights.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 80
+   }
+  },
+  {
+   "id": "item:squid_ink",
+   "kind": "item",
+   "name": "Squid Ink",
+   "page": "Squid Ink",
+   "summary": "Produced by squid in fish ponds or dropped by squid kids.",
+   "ext": {
+    "category": "other",
+    "sell_price": 110
+   }
+  },
+  {
+   "id": "item:stardrop_tea",
+   "kind": "item",
+   "name": "Stardrop Tea",
+   "page": "Stardrop Tea",
+   "summary": "Rare drink added in 1.6, found in Golden Mystery Boxes and similar sources; a universal love.",
+   "ext": {
+    "category": "other",
+    "universal_taste": "love"
+   },
+   "confidence": 0.55
+  },
+  {
+   "id": "item:stir_fry",
+   "kind": "item",
+   "name": "Stir Fry",
+   "page": "Stir Fry",
+   "summary": "Cooked dish with cave carrot and mushrooms.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 335
+   }
+  },
+  {
+   "id": "item:strawberry",
+   "kind": "item",
+   "name": "Strawberry",
+   "page": "Strawberry",
+   "summary": "Spring crop bought at the Egg Festival; regrows.",
+   "ext": {
+    "category": "fruit",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:sturgeon",
+   "kind": "item",
+   "name": "Sturgeon",
+   "page": "Sturgeon",
+   "summary": "Mountain lake fish caught in summer and winter.",
+   "ext": {
+    "category": "fish",
+    "sell_price": 200
+   }
+  },
+  {
+   "id": "item:sunflower",
+   "kind": "item",
+   "name": "Sunflower",
+   "page": "Sunflower",
+   "summary": "Tall flower grown in summer and fall.",
+   "ext": {
+    "category": "flower",
+    "sell_price": 80
+   }
+  },
+  {
+   "id": "item:super_meal",
+   "kind": "item",
+   "name": "Super Meal",
+   "page": "Super Meal",
+   "summary": "Cooked dish of bok choy, cranberries and artichoke.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 220
+   }
+  },
+  {
+   "id": "item:survival_burger",
+   "kind": "item",
+   "name": "Survival Burger",
+   "page": "Survival Burger",
+   "summary": "Cooked burger with forage ingredients.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 180
+   }
+  },
+  {
+   "id": "item:tigerseye",
+   "kind": "item",
+   "name": "Tigerseye",
+   "page": "Tigerseye",
+   "summary": "Striped mineral found in magma geodes.",
+   "ext": {
+    "category": "mineral",
+    "sell_price": 275
+   }
+  },
+  {
+   "id": "item:tom_kha_soup",
+   "kind": "item",
+   "name": "Tom Kha Soup",
+   "page": "Tom Kha Soup",
+   "summary": "Cooked coconut soup.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 250
+   }
+  },
+  {
+   "id": "item:topaz",
+   "kind": "item",
+   "name": "Topaz",
+   "page": "Topaz",
+   "summary": "Yellow gem found in the Mines.",
+   "ext": {
+    "category": "gem",
+    "sell_price": 80
+   }
+  },
+  {
+   "id": "item:tropical_curry",
+   "kind": "item",
+   "name": "Tropical Curry",
+   "page": "Tropical Curry",
+   "summary": "Curry with coconut and pineapple.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 500
+   }
+  },
+  {
+   "id": "item:truffle",
+   "kind": "item",
+   "name": "Truffle",
+   "page": "Truffle",
+   "summary": "Mushroom dug up by pigs.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 625
+   }
+  },
+  {
+   "id": "item:truffle_oil",
+   "kind": "item",
+   "name": "Truffle Oil",
+   "page": "Truffle Oil",
+   "summary": "Made from a truffle in an oil maker.",
+   "ext": {
+    "category": "artisan",
+    "sell_price": 1065
+   }
+  },
+  {
+   "id": "item:vegetable_medley",
+   "kind": "item",
+   "name": "Vegetable Medley",
+   "page": "Vegetable Medley",
+   "summary": "Cooked dish of tomato and beet.",
+   "ext": {
+    "category": "cooking",
+    "sell_price": 120
+   }
+  },
+  {
+   "id": "item:void_egg",
+   "kind": "item",
+   "name": "Void Egg",
+   "page": "Void Egg",
+   "summary": "Dark egg laid by void chickens.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 65
+   }
+  },
+  {
+   "id": "item:wild_horseradish",
+   "kind": "item",
+   "name": "Wild Horseradish",
+   "page": "Wild Horseradish",
+   "summary": "Spring forage root.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 50
+   }
+  },
+  {
+   "id": "item:wine",
+   "kind": "item",
+   "name": "Wine",
+   "page": "Wine",
+   "summary": "Fruit fermented in a keg; price depends on the fruit.",
+   "ext": {
+    "category": "artisan"
+   }
+  },
+  {
+   "id": "item:winter_root",
+   "kind": "item",
+   "name": "Winter Root",
+   "page": "Winter Root",
+   "summary": "Winter forage dug up from artifact spots.",
+   "ext": {
+    "category": "forage",
+    "sell_price": 70
+   }
+  },
+  {
+   "id": "item:wool",
+   "kind": "item",
+   "name": "Wool",
+   "page": "Wool",
+   "summary": "Sheared from sheep or dropped by rabbits.",
+   "ext": {
+    "category": "animal_product",
+    "sell_price": 340
+   }
+  },
+  {
+   "id": "item:yam",
+   "kind": "item",
+   "name": "Yam",
+   "page": "Yam",
+   "summary": "Fall crop.",
+   "ext": {
+    "category": "crop",
+    "sell_price": 160
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "npc:abigail/marriage_mon",
+    "npc": "npc:abigail",
+    "priority": 70,
+    "label": "marriage_Mon",
+    "conditions": { "weekday": ["mon"] },
+    "entries": [
+      { "time": 900, "location": "location:pierres_general_store", "note": "Visits her parents." }
+    ],
+    "confidence": 0.95
+  }
+]

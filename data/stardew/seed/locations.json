@@ -1,0 +1,504 @@
+{
+ "defaults": {
+  "source_type": "llm_extracted",
+  "retrieved_at": "2026-12-19T00:00:00Z",
+  "confidence": 0.7,
+  "wiki_base": "https://stardewvalleywiki.com/"
+ },
+ "entities": [
+  {
+   "id": "location:pelican_town",
+   "kind": "location",
+   "name": "Pelican Town",
+   "page": "Pelican_Town",
+   "aliases": [
+    "Town"
+   ],
+   "summary": "The town east of the farm: town square, shops, houses, graveyard, river.",
+   "ext": {
+    "region": "Pelican Town"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:pierres_general_store",
+   "kind": "location",
+   "name": "Pierre's General Store",
+   "page": "Pierre's_General_Store",
+   "aliases": [
+    "Pierre's",
+    "General Store"
+   ],
+   "summary": "Shop for seeds, saplings, fertilizer and cooking basics. Pierre, Caroline and Abigail live behind it.",
+   "ext": {
+    "region": "Pelican Town",
+    "owner": "npc:pierre",
+    "open_time": 900,
+    "close_time": 1700,
+    "closed_days": [
+     "wed"
+    ],
+    "hours_note": "Closed Wednesdays (open Wednesdays once the Community Center is restored)."
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:carpenters_shop",
+   "kind": "location",
+   "name": "Carpenter's Shop",
+   "page": "Carpenter's_Shop",
+   "aliases": [
+    "24 Mountain Road",
+    "Robin's"
+   ],
+   "summary": "Robin's shop and home at 24 Mountain Road: building materials, farm buildings and house upgrades. Home of Robin, Demetrius, Maru and Sebastian.",
+   "ext": {
+    "region": "The Mountain",
+    "owner": "npc:robin",
+    "open_time": 900,
+    "close_time": 1700,
+    "hours_note": "Robin's counter is closed on Tuesdays (aerobics) and while she is building on the farm."
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:stardrop_saloon",
+   "kind": "location",
+   "name": "Stardrop Saloon",
+   "page": "Stardrop_Saloon",
+   "aliases": [
+    "Saloon",
+    "Gus's"
+   ],
+   "summary": "Gus's saloon in the town centre: food and drinks, the evening hangout for many villagers.",
+   "ext": {
+    "region": "Pelican Town",
+    "owner": "npc:gus",
+    "open_time": 1200,
+    "close_time": 2400
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:fish_shop",
+   "kind": "location",
+   "name": "Fish Shop",
+   "page": "Fish_Shop",
+   "aliases": [
+    "Willy's Fish Shop",
+    "Willy's"
+   ],
+   "summary": "Willy's shop on the beach pier: rods, bait, tackle and crab pots.",
+   "ext": {
+    "region": "The Beach",
+    "owner": "npc:willy",
+    "open_time": 900,
+    "close_time": 1700,
+    "closed_days": [
+     "sat"
+    ],
+    "hours_note": "Closed Saturdays; Willy is usually fishing then."
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:linus_tent",
+   "kind": "location",
+   "name": "Linus' Tent",
+   "page": "Linus'_Tent",
+   "aliases": [
+    "Linus's Tent",
+    "Tent"
+   ],
+   "summary": "Linus's tent on the mountain, north of the Carpenter's Shop.",
+   "ext": {
+    "region": "The Mountain"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:1_willow_lane",
+   "kind": "location",
+   "name": "1 Willow Lane",
+   "page": "1_Willow_Lane",
+   "aliases": [
+    "Sam's house"
+   ],
+   "summary": "Home of Jodi, Kent, Sam and Vincent.",
+   "ext": {
+    "region": "Pelican Town"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:2_willow_lane",
+   "kind": "location",
+   "name": "2 Willow Lane",
+   "page": "2_Willow_Lane",
+   "aliases": [
+    "Haley's house",
+    "Emily's house"
+   ],
+   "summary": "Home of Haley and Emily.",
+   "ext": {
+    "region": "Pelican Town"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:1_river_road",
+   "kind": "location",
+   "name": "1 River Road",
+   "page": "1_River_Road",
+   "aliases": [
+    "Alex's house",
+    "George's house"
+   ],
+   "summary": "Home of George, Evelyn and Alex.",
+   "ext": {
+    "region": "Pelican Town"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:trailer",
+   "kind": "location",
+   "name": "Trailer",
+   "page": "Trailer",
+   "aliases": [
+    "Penny's trailer",
+    "Pam's trailer"
+   ],
+   "summary": "Home of Pam and Penny, by the river.",
+   "ext": {
+    "region": "Pelican Town"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:harveys_clinic",
+   "kind": "location",
+   "name": "Harvey's Clinic",
+   "page": "Harvey's_Clinic",
+   "aliases": [
+    "Clinic",
+    "Medical Clinic"
+   ],
+   "summary": "Harvey's medical clinic; Harvey's apartment is upstairs.",
+   "ext": {
+    "region": "Pelican Town",
+    "owner": "npc:harvey",
+    "open_time": 900,
+    "close_time": 1500,
+    "hours_note": "Open 9am-3pm on Tue/Thu; 9am-12pm on Sun/Mon/Wed/Fri/Sat (varies)."
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:harveys_room",
+   "kind": "location",
+   "name": "Harvey's Room",
+   "page": "Harvey's_Clinic",
+   "aliases": [
+    "Harvey's apartment"
+   ],
+   "summary": "Harvey's apartment above the clinic.",
+   "ext": {
+    "region": "Pelican Town"
+   },
+   "confidence": 0.6
+  },
+  {
+   "id": "location:elliotts_cabin",
+   "kind": "location",
+   "name": "Elliott's Cabin",
+   "page": "Elliott's_Cabin",
+   "summary": "Elliott's cabin on the beach.",
+   "ext": {
+    "region": "The Beach"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:leahs_cottage",
+   "kind": "location",
+   "name": "Leah's Cottage",
+   "page": "Leah's_Cottage",
+   "summary": "Leah's cottage in Cindersap Forest, south of the farm.",
+   "ext": {
+    "region": "Cindersap Forest"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:marnies_ranch",
+   "kind": "location",
+   "name": "Marnie's Ranch",
+   "page": "Marnie's_Ranch",
+   "aliases": [
+    "Ranch"
+   ],
+   "summary": "Marnie's animal shop and home of Marnie, Jas and Shane.",
+   "ext": {
+    "region": "Cindersap Forest",
+    "open_time": 900,
+    "close_time": 1600,
+    "closed_days": [
+     "mon",
+     "tue"
+    ]
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:museum",
+   "kind": "location",
+   "name": "Museum",
+   "page": "Museum",
+   "aliases": [
+    "Library",
+    "Archaeology Office"
+   ],
+   "summary": "The library and museum run by Gunther; donate artifacts and minerals here.",
+   "ext": {
+    "region": "Pelican Town",
+    "open_time": 800,
+    "close_time": 1800
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:jojamart",
+   "kind": "location",
+   "name": "JojaMart",
+   "page": "JojaMart",
+   "aliases": [
+    "Joja"
+   ],
+   "summary": "The Joja Corporation supermarket where Shane and Sam work.",
+   "ext": {
+    "region": "Pelican Town",
+    "open_time": 900,
+    "close_time": 2300
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:community_center",
+   "kind": "location",
+   "name": "Community Center",
+   "page": "Community_Center",
+   "summary": "The old community center in the north of town.",
+   "ext": {
+    "region": "Pelican Town"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:blacksmith",
+   "kind": "location",
+   "name": "Blacksmith",
+   "page": "Blacksmith",
+   "aliases": [
+    "Clint's"
+   ],
+   "summary": "Clint's shop: ore, tool upgrades and geode cracking.",
+   "ext": {
+    "region": "Pelican Town",
+    "open_time": 900,
+    "close_time": 1600
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:mayors_manor",
+   "kind": "location",
+   "name": "Mayor's Manor",
+   "page": "Mayor's_Manor",
+   "aliases": [
+    "Lewis's house"
+   ],
+   "summary": "Mayor Lewis's house.",
+   "ext": {
+    "region": "Pelican Town"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:beach",
+   "kind": "location",
+   "name": "The Beach",
+   "page": "The_Beach",
+   "aliases": [
+    "Beach"
+   ],
+   "summary": "The beach south of Pelican Town.",
+   "ext": {
+    "region": "The Beach"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:mountain",
+   "kind": "location",
+   "name": "The Mountain",
+   "page": "The_Mountain",
+   "aliases": [
+    "Mountain",
+    "Mountain Lake"
+   ],
+   "summary": "The mountain area north of town with the lake, the mines entrance and the Carpenter's Shop.",
+   "ext": {
+    "region": "The Mountain"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:cindersap_forest",
+   "kind": "location",
+   "name": "Cindersap Forest",
+   "page": "Cindersap_Forest",
+   "aliases": [
+    "Forest"
+   ],
+   "summary": "The forest south-west of the farm with the river, pond and Marnie's ranch.",
+   "ext": {
+    "region": "Cindersap Forest"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:railroad",
+   "kind": "location",
+   "name": "The Railroad",
+   "page": "Railroad",
+   "aliases": [
+    "Railroad"
+   ],
+   "summary": "The railroad north of the mountain; the spa and the Witch's Swamp path start here.",
+   "ext": {
+    "region": "The Railroad"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:bathhouse",
+   "kind": "location",
+   "name": "Spa",
+   "page": "Spa",
+   "aliases": [
+    "Bathhouse"
+   ],
+   "summary": "The bath house by the railroad.",
+   "ext": {
+    "region": "The Railroad",
+    "open_time": 600,
+    "close_time": 2600
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:bus_stop",
+   "kind": "location",
+   "name": "Bus Stop",
+   "page": "Bus_Stop",
+   "summary": "The bus stop between the farm and town.",
+   "ext": {
+    "region": "Bus Stop"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:secret_woods",
+   "kind": "location",
+   "name": "Secret Woods",
+   "page": "Secret_Woods",
+   "summary": "Hidden woods north-west of Cindersap Forest.",
+   "ext": {
+    "region": "Cindersap Forest"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:the_mines",
+   "kind": "location",
+   "name": "The Mines",
+   "page": "The_Mines",
+   "aliases": [
+    "Mines"
+   ],
+   "summary": "120 floors of mines reached from the mountain.",
+   "ext": {
+    "region": "The Mountain"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:quarry",
+   "kind": "location",
+   "name": "Quarry",
+   "page": "Quarry",
+   "summary": "The quarry east of the mountain lake (after the bridge is repaired).",
+   "ext": {
+    "region": "The Mountain"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:calico_desert",
+   "kind": "location",
+   "name": "Calico Desert",
+   "page": "The_Desert",
+   "aliases": [
+    "The Desert",
+    "Desert"
+   ],
+   "summary": "The desert reached by bus once it is repaired.",
+   "ext": {
+    "region": "Calico Desert"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:wizards_tower",
+   "kind": "location",
+   "name": "Wizard's Tower",
+   "page": "Wizard's_Tower",
+   "aliases": [
+    "Wizard's Tower"
+   ],
+   "summary": "The Wizard's tower in Cindersap Forest.",
+   "ext": {
+    "region": "Cindersap Forest"
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:adventurers_guild",
+   "kind": "location",
+   "name": "Adventurer's Guild",
+   "page": "Adventurer's_Guild",
+   "summary": "Marlon's guild by the mines entrance.",
+   "ext": {
+    "region": "The Mountain",
+    "open_time": 1400,
+    "close_time": 2600
+   },
+   "confidence": 0.75
+  },
+  {
+   "id": "location:farm",
+   "kind": "location",
+   "name": "The Farm",
+   "page": "The_Farm",
+   "aliases": [
+    "Farm"
+   ],
+   "summary": "The player's farm.",
+   "ext": {
+    "region": "The Farm"
+   },
+   "confidence": 0.75
+  }
+ ]
+}

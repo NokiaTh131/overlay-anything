@@ -1,0 +1,9 @@
+{
+  "defaults": {
+    "source_type": "llm_extracted",
+    "retrieved_at": "2026-12-19T00:00:00Z",
+    "confidence": 0.4,
+    "wiki_base": "https://stardewvalleywiki.com/"
+  },
+  "entities": []
+}

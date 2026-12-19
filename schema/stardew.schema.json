@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://overlay-anything.local/schema/stardew.schema.json",
+  "title": "Stardew Valley pack",
+  "description": "Base pack + Stardew Valley typed extensions. Mirrors crates/pipeline/src/stardew.rs.",
+  "allOf": [{ "$ref": "base.schema.json" }],
+  "properties": {
+    "game": { "const": "stardew_valley" },
+    "entities": { "items": { "$ref": "#/$defs/entity" } },
+    "relations": { "items": { "$ref": "#/$defs/relation" } }
+  },
+  "$defs": {
+    "entity": {
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "npc" } } }, "then": { "properties": { "ext": { "$ref": "#/$defs/npc_ext" } }, "required": ["ext"] } },
+        { "if": { "properties": { "kind": { "const": "item" } } }, "then": { "properties": { "ext": { "$ref": "#/$defs/item_ext" } }, "required": ["ext"] } },
+        { "if": { "properties": { "kind": { "const": "location" } } }, "then": { "properties": { "ext": { "$ref": "#/$defs/location_ext" } } } }
+      ]
+    },
+    "npc_ext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["marriageable"],
+      "properties": {
+        "birthday": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["season", "day"],
+          "properties": {
+            "season": { "$ref": "base.schema.json#/$defs/season" },
+            "day": { "type": "integer", "minimum": 1, "maximum": 28 }
+          }
+        },
+        "marriageable": { "type": "boolean" },
+        "home": { "$ref": "base.schema.json#/$defs/id" },
+        "address": { "type": "string" },
+        "occupation": { "type": "string" },
+        "family": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "item_category": {
+      "enum": ["crop", "seed", "forage", "fish", "mineral", "gem", "cooking", "artisan", "resource", "animal_product", "tool", "fertilizer", "flower", "fruit", "other"]
+    },
+    "item_ext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category"],
+      "properties": {
+        "category": { "$ref": "#/$defs/item_category" },
+        "sell_price": { "type": "integer", "minimum": 0 },
+        "seasons": { "type": "array", "uniqueItems": true, "items": { "$ref": "base.schema.json#/$defs/season" } },
+        "grow_days": { "type": "integer", "minimum": 1 },
+        "regrows": { "type": "boolean" },
+        "energy": { "type": "integer" },
+        "universal_taste": { "enum": ["love", "like", "neutral", "dislike", "hate"] }
+      }
+    },
+    "location_ext": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "region": { "type": "string" },
+        "owner": { "$ref": "base.schema.json#/$defs/id" },
+        "open_time": { "$ref": "base.schema.json#/$defs/time" },
+        "close_time": { "$ref": "base.schema.json#/$defs/time" },
+        "closed_days": { "type": "array", "uniqueItems": true, "items": { "$ref": "base.schema.json#/$defs/weekday" } },
+        "hours_note": { "type": "string" }
+      }
+    },
+    "relation": {
+      "allOf": [
+        { "if": { "properties": { "predicate": { "const": "sold_at" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/sold_at_data" } } } },
+        { "if": { "properties": { "predicate": { "const": "found_in" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/found_in_data" } } } },
+        { "if": { "properties": { "predicate": { "const": "crafted_from" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/crafted_from_data" } }, "required": ["data"] } }
+      ]
+    },
+    "sold_at_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["price"],
+      "properties": {
+        "price": { "type": "integer", "minimum": 0 },
+        "seasons": { "type": "array", "uniqueItems": true, "items": { "$ref": "base.schema.json#/$defs/season" } },
+        "condition": { "type": "string" }
+      }
+    },
+    "found_in_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seasons": { "type": "array", "uniqueItems": true, "items": { "$ref": "base.schema.json#/$defs/season" } },
+        "weather": { "type": "array", "uniqueItems": true, "items": { "$ref": "base.schema.json#/$defs/weather" } },
+        "from_time": { "$ref": "base.schema.json#/$defs/time" },
+        "to_time": { "$ref": "base.schema.json#/$defs/time" },
+        "note": { "type": "string" }
+      }
+    },
+    "crafted_from_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quantity"],
+      "properties": { "quantity": { "type": "integer", "minimum": 1 } }
+    }
+  }
+}

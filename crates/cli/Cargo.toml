@@ -1,0 +1,15 @@
+[package]
+name = "oa-cli"
+description = "Command-line front end for overlay-anything packs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "oa"
+path = "src/main.rs"
+
+[dependencies]
+oa-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true

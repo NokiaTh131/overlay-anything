@@ -1,0 +1,28 @@
+[package]
+name = "oa-overlay"
+description = "Transparent always-on-top egui overlay for overlay-anything"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "overlay-anything"
+path = "src/main.rs"
+
+[features]
+default = ["glow"]
+glow = ["eframe/glow"]
+wgpu = ["eframe/wgpu"]
+
+[dependencies]
+oa-core = { path = "../core" }
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "x11", "wayland"] }
+serde_json.workspace = true
+
+# Linux: our own blocking X11 key grab (global-hotkey 0.11 polls every 50 ms there).
+# winit already links x11rb 0.13, so this adds no new crate.
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = { version = "0.13", features = ["xkb"] }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+global-hotkey = "0.11"

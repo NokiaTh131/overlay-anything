@@ -1,0 +1,2946 @@
+{
+ "defaults": {
+  "source_type": "llm_extracted",
+  "retrieved_at": "2026-12-19T00:00:00Z",
+  "confidence": 0.7,
+  "wiki_base": "https://stardewvalleywiki.com/"
+ },
+ "entities": [
+  {
+   "id": "npc:abigail",
+   "kind": "npc",
+   "name": "Abigail",
+   "page": "Abigail",
+   "summary": "Adventurous marriage candidate who loves video games and exploring; lives with her parents at Pierre's General Store. Birthday: Fall 13.",
+   "ext": {
+    "birthday": {
+     "season": "fall",
+     "day": 13
+    },
+    "marriageable": true,
+    "home": "location:pierres_general_store",
+    "address": "Pierre's General Store, Pelican Town",
+    "family": [
+     "Pierre (father)",
+     "Caroline (mother)"
+    ]
+   }
+  },
+  {
+   "id": "npc:alex",
+   "kind": "npc",
+   "name": "Alex",
+   "page": "Alex",
+   "summary": "Sporty marriage candidate who dreams of playing gridball; lives with his grandparents at 1 River Road. Birthday: Summer 13.",
+   "ext": {
+    "birthday": {
+     "season": "summer",
+     "day": 13
+    },
+    "marriageable": true,
+    "home": "location:1_river_road",
+    "address": "1 River Road",
+    "family": [
+     "George (grandfather)",
+     "Evelyn (grandmother)"
+    ]
+   }
+  },
+  {
+   "id": "npc:elliott",
+   "kind": "npc",
+   "name": "Elliott",
+   "page": "Elliott",
+   "summary": "Romantic writer and marriage candidate living in a cabin on the beach while working on his novel. Birthday: Fall 5.",
+   "ext": {
+    "birthday": {
+     "season": "fall",
+     "day": 5
+    },
+    "marriageable": true,
+    "home": "location:elliotts_cabin",
+    "address": "Elliott's Cabin, The Beach",
+    "occupation": "Writer",
+    "family": []
+   }
+  },
+  {
+   "id": "npc:emily",
+   "kind": "npc",
+   "name": "Emily",
+   "page": "Emily",
+   "summary": "Cheerful, spiritual marriage candidate who sews her own clothes and works at the Stardrop Saloon; lives at 2 Willow Lane. Birthday: Spring 27.",
+   "ext": {
+    "birthday": {
+     "season": "spring",
+     "day": 27
+    },
+    "marriageable": true,
+    "home": "location:2_willow_lane",
+    "address": "2 Willow Lane",
+    "occupation": "Barmaid at the Stardrop Saloon",
+    "family": [
+     "Haley (sister)"
+    ]
+   }
+  },
+  {
+   "id": "npc:haley",
+   "kind": "npc",
+   "name": "Haley",
+   "page": "Haley",
+   "summary": "Marriage candidate who starts out vain but warms up; enjoys photography and lives with her sister at 2 Willow Lane. Birthday: Spring 14.",
+   "ext": {
+    "birthday": {
+     "season": "spring",
+     "day": 14
+    },
+    "marriageable": true,
+    "home": "location:2_willow_lane",
+    "address": "2 Willow Lane",
+    "family": [
+     "Emily (sister)"
+    ]
+   }
+  },
+  {
+   "id": "npc:harvey",
+   "kind": "npc",
+   "name": "Harvey",
+   "page": "Harvey",
+   "summary": "Pelican Town's doctor and a marriage candidate; runs Harvey's Clinic and lives in the apartment above it. Birthday: Winter 14.",
+   "ext": {
+    "birthday": {
+     "season": "winter",
+     "day": 14
+    },
+    "marriageable": true,
+    "home": "location:harveys_room",
+    "address": "Harvey's Clinic (apartment upstairs)",
+    "occupation": "Doctor",
+    "family": []
+   }
+  },
+  {
+   "id": "npc:leah",
+   "kind": "npc",
+   "name": "Leah",
+   "page": "Leah",
+   "summary": "Artist and marriage candidate who sculpts and forages; lives in a cottage in Cindersap Forest. Birthday: Winter 23.",
+   "ext": {
+    "birthday": {
+     "season": "winter",
+     "day": 23
+    },
+    "marriageable": true,
+    "home": "location:leahs_cottage",
+    "address": "Leah's Cottage, Cindersap Forest",
+    "occupation": "Artist",
+    "family": []
+   }
+  },
+  {
+   "id": "npc:maru",
+   "kind": "npc",
+   "name": "Maru",
+   "page": "Maru",
+   "summary": "Inventive marriage candidate who builds gadgets and works part-time at the clinic; lives at the Carpenter's Shop on the mountain. Birthday: Summer 10.",
+   "ext": {
+    "birthday": {
+     "season": "summer",
+     "day": 10
+    },
+    "marriageable": true,
+    "home": "location:carpenters_shop",
+    "address": "24 Mountain Road (Carpenter's Shop)",
+    "occupation": "Nurse at Harvey's Clinic",
+    "family": [
+     "Robin (mother)",
+     "Demetrius (father)",
+     "Sebastian (half-brother)"
+    ]
+   }
+  },
+  {
+   "id": "npc:penny",
+   "kind": "npc",
+   "name": "Penny",
+   "page": "Penny",
+   "summary": "Shy, kind marriage candidate who teaches the town's children and loves books; lives with her mother Pam in the trailer. Birthday: Fall 2.",
+   "ext": {
+    "birthday": {
+     "season": "fall",
+     "day": 2
+    },
+    "marriageable": true,
+    "home": "location:trailer",
+    "address": "Trailer, near 1 River Road",
+    "occupation": "Tutor/teacher for Jas and Vincent",
+    "family": [
+     "Pam (mother)"
+    ]
+   }
+  },
+  {
+   "id": "npc:sam",
+   "kind": "npc",
+   "name": "Sam",
+   "page": "Sam",
+   "summary": "Easy-going marriage candidate who skateboards and plays in a band; works at JojaMart and lives at 1 Willow Lane. Birthday: Summer 17.",
+   "ext": {
+    "birthday": {
+     "season": "summer",
+     "day": 17
+    },
+    "marriageable": true,
+    "home": "location:1_willow_lane",
+    "address": "1 Willow Lane",
+    "occupation": "JojaMart employee",
+    "family": [
+     "Jodi (mother)",
+     "Kent (father)",
+     "Vincent (brother)"
+    ]
+   }
+  },
+  {
+   "id": "npc:sebastian",
+   "kind": "npc",
+   "name": "Sebastian",
+   "page": "Sebastian",
+   "summary": "Introverted programmer and marriage candidate who lives in the basement of the Carpenter's Shop. Birthday: Winter 10.",
+   "ext": {
+    "birthday": {
+     "season": "winter",
+     "day": 10
+    },
+    "marriageable": true,
+    "home": "location:carpenters_shop",
+    "address": "24 Mountain Road (Carpenter's Shop)",
+    "occupation": "Freelance programmer",
+    "family": [
+     "Robin (mother)",
+     "Demetrius (stepfather)",
+     "Maru (half-sister)"
+    ]
+   }
+  },
+  {
+   "id": "npc:shane",
+   "kind": "npc",
+   "name": "Shane",
+   "page": "Shane",
+   "summary": "Gruff marriage candidate struggling with depression who works at JojaMart and raises chickens; lives at Marnie's Ranch. Birthday: Spring 20.",
+   "ext": {
+    "birthday": {
+     "season": "spring",
+     "day": 20
+    },
+    "marriageable": true,
+    "home": "location:marnies_ranch",
+    "address": "Marnie's Ranch",
+    "occupation": "JojaMart employee",
+    "family": [
+     "Marnie (aunt)",
+     "Jas (goddaughter)"
+    ]
+   }
+  },
+  {
+   "id": "npc:pierre",
+   "kind": "npc",
+   "name": "Pierre",
+   "page": "Pierre",
+   "summary": "Owner of Pierre's General Store, where he sells seeds and groceries and lives with his family. Birthday: Spring 26.",
+   "ext": {
+    "birthday": {
+     "season": "spring",
+     "day": 26
+    },
+    "marriageable": false,
+    "home": "location:pierres_general_store",
+    "address": "Pierre's General Store, Pelican Town",
+    "occupation": "Shopkeeper",
+    "family": [
+     "Caroline (wife)",
+     "Abigail (daughter)"
+    ]
+   }
+  },
+  {
+   "id": "npc:robin",
+   "kind": "npc",
+   "name": "Robin",
+   "page": "Robin",
+   "summary": "Town carpenter who builds and upgrades farm buildings from her Carpenter's Shop on the mountain. Birthday: Fall 21.",
+   "ext": {
+    "birthday": {
+     "season": "fall",
+     "day": 21
+    },
+    "marriageable": false,
+    "home": "location:carpenters_shop",
+    "address": "24 Mountain Road (Carpenter's Shop)",
+    "occupation": "Carpenter",
+    "family": [
+     "Demetrius (husband)",
+     "Sebastian (son)",
+     "Maru (daughter)"
+    ]
+   }
+  },
+  {
+   "id": "npc:gus",
+   "kind": "npc",
+   "name": "Gus",
+   "page": "Gus",
+   "summary": "Friendly owner and cook of the Stardrop Saloon, where he also lives. Birthday: Summer 8.",
+   "ext": {
+    "birthday": {
+     "season": "summer",
+     "day": 8
+    },
+    "marriageable": false,
+    "home": "location:stardrop_saloon",
+    "address": "Stardrop Saloon, Pelican Town",
+    "occupation": "Saloon owner and cook",
+    "family": []
+   }
+  },
+  {
+   "id": "npc:linus",
+   "kind": "npc",
+   "name": "Linus",
+   "page": "Linus",
+   "summary": "Gentle forager who lives in a tent near the mountain and lives off the land. Birthday: Winter 3.",
+   "ext": {
+    "birthday": {
+     "season": "winter",
+     "day": 3
+    },
+    "marriageable": false,
+    "home": "location:linus_tent",
+    "address": "Tent, The Mountain",
+    "family": []
+   }
+  },
+  {
+   "id": "npc:willy",
+   "kind": "npc",
+   "name": "Willy",
+   "page": "Willy",
+   "summary": "Old fisherman who runs the Fish Shop on the beach and gives the player their first fishing rod. Birthday: Summer 24.",
+   "ext": {
+    "birthday": {
+     "season": "summer",
+     "day": 24
+    },
+    "marriageable": false,
+    "home": "location:fish_shop",
+    "address": "Fish Shop, The Beach",
+    "occupation": "Fisherman",
+    "family": []
+   }
+  }
+ ],
+ "relations": [
+  {
+   "subject": "npc:abigail",
+   "predicate": "lives_at",
+   "object": "location:pierres_general_store",
+   "page": "Abigail"
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "lives_at",
+   "object": "location:1_river_road",
+   "page": "Alex"
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "lives_at",
+   "object": "location:elliotts_cabin",
+   "page": "Elliott"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "lives_at",
+   "object": "location:2_willow_lane",
+   "page": "Emily"
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "lives_at",
+   "object": "location:2_willow_lane",
+   "page": "Haley"
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "lives_at",
+   "object": "location:harveys_room",
+   "page": "Harvey"
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "lives_at",
+   "object": "location:leahs_cottage",
+   "page": "Leah"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "lives_at",
+   "object": "location:carpenters_shop",
+   "page": "Maru"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "lives_at",
+   "object": "location:trailer",
+   "page": "Penny"
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "lives_at",
+   "object": "location:1_willow_lane",
+   "page": "Sam"
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "lives_at",
+   "object": "location:carpenters_shop",
+   "page": "Sebastian"
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "lives_at",
+   "object": "location:marnies_ranch",
+   "page": "Shane"
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "lives_at",
+   "object": "location:pierres_general_store",
+   "page": "Pierre"
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "lives_at",
+   "object": "location:carpenters_shop",
+   "page": "Robin"
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "lives_at",
+   "object": "location:stardrop_saloon",
+   "page": "Gus"
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "lives_at",
+   "object": "location:linus_tent",
+   "page": "Linus"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "lives_at",
+   "object": "location:fish_shop",
+   "page": "Willy"
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "runs",
+   "object": "location:pierres_general_store",
+   "page": "Pierre"
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "runs",
+   "object": "location:carpenters_shop",
+   "page": "Robin"
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "runs",
+   "object": "location:stardrop_saloon",
+   "page": "Gus"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "runs",
+   "object": "location:fish_shop",
+   "page": "Willy"
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "runs",
+   "object": "location:harveys_clinic",
+   "page": "Harvey"
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:amethyst",
+   "page": "Abigail#Gifts"
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:banana_pudding",
+   "page": "Abigail#Gifts"
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:blackberry_cobbler",
+   "page": "Abigail#Gifts"
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:chocolate_cake",
+   "page": "Abigail#Gifts"
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:pufferfish",
+   "page": "Abigail#Gifts"
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:pumpkin",
+   "page": "Abigail#Gifts"
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:spicy_eel",
+   "page": "Abigail#Gifts"
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_likes",
+   "object": "item:quartz",
+   "page": "Abigail#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_hates",
+   "object": "item:clay",
+   "page": "Abigail#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_hates",
+   "object": "item:holly",
+   "page": "Abigail#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Abigail#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Abigail#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Abigail#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Abigail#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Abigail#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:abigail",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Abigail#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_loves",
+   "object": "item:complete_breakfast",
+   "page": "Alex#Gifts"
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_loves",
+   "object": "item:salmon_dinner",
+   "page": "Alex#Gifts"
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_likes",
+   "object": "item:egg",
+   "page": "Alex#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_hates",
+   "object": "item:holly",
+   "page": "Alex#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_hates",
+   "object": "item:quartz",
+   "page": "Alex#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Alex#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Alex#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Alex#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Alex#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Alex#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:alex",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Alex#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:crab_cakes",
+   "page": "Elliott#Gifts"
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:duck_feather",
+   "page": "Elliott#Gifts"
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:lobster",
+   "page": "Elliott#Gifts"
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:pomegranate",
+   "page": "Elliott#Gifts"
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:squid_ink",
+   "page": "Elliott#Gifts"
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:tom_kha_soup",
+   "page": "Elliott#Gifts"
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_likes",
+   "object": "item:octopus",
+   "page": "Elliott#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_likes",
+   "object": "item:squid",
+   "page": "Elliott#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_hates",
+   "object": "item:amaranth",
+   "page": "Elliott#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_hates",
+   "object": "item:quartz",
+   "page": "Elliott#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_hates",
+   "object": "item:salmonberry",
+   "page": "Elliott#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_hates",
+   "object": "item:sea_cucumber",
+   "page": "Elliott#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Elliott#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Elliott#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Elliott#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Elliott#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Elliott#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:elliott",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Elliott#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:amethyst",
+   "page": "Emily#Gifts"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:aquamarine",
+   "page": "Emily#Gifts"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:cloth",
+   "page": "Emily#Gifts"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:emerald",
+   "page": "Emily#Gifts"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:jade",
+   "page": "Emily#Gifts"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:ruby",
+   "page": "Emily#Gifts"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:survival_burger",
+   "page": "Emily#Gifts"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:topaz",
+   "page": "Emily#Gifts"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:wool",
+   "page": "Emily#Gifts"
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_likes",
+   "object": "item:daffodil",
+   "page": "Emily#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_likes",
+   "object": "item:quartz",
+   "page": "Emily#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_dislikes",
+   "object": "item:fried_eel",
+   "page": "Emily#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_dislikes",
+   "object": "item:ice_cream",
+   "page": "Emily#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_dislikes",
+   "object": "item:rice_pudding",
+   "page": "Emily#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_dislikes",
+   "object": "item:salmonberry",
+   "page": "Emily#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_dislikes",
+   "object": "item:spicy_eel",
+   "page": "Emily#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_hates",
+   "object": "item:fish_taco",
+   "page": "Emily#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_hates",
+   "object": "item:holly",
+   "page": "Emily#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_hates",
+   "object": "item:maki_roll",
+   "page": "Emily#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_hates",
+   "object": "item:salmon_dinner",
+   "page": "Emily#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_hates",
+   "object": "item:sashimi",
+   "page": "Emily#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Emily#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Emily#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Emily#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Emily#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Emily#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:emily",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Emily#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_loves",
+   "object": "item:coconut",
+   "page": "Haley#Gifts"
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_loves",
+   "object": "item:fruit_salad",
+   "page": "Haley#Gifts"
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_loves",
+   "object": "item:pink_cake",
+   "page": "Haley#Gifts"
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_loves",
+   "object": "item:sunflower",
+   "page": "Haley#Gifts"
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_likes",
+   "object": "item:daffodil",
+   "page": "Haley#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:chanterelle",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:common_mushroom",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:dandelion",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:hazelnut",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:leek",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:magma_cap",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:morel",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:purple_mushroom",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:snow_yam",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_dislikes",
+   "object": "item:winter_root",
+   "page": "Haley#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_hates",
+   "object": "item:clay",
+   "page": "Haley#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_hates",
+   "object": "item:prismatic_shard",
+   "page": "Haley#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_hates",
+   "object": "item:wild_horseradish",
+   "page": "Haley#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Haley#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Haley#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Haley#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Haley#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:haley",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Haley#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:coffee",
+   "page": "Harvey#Gifts"
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:pickles",
+   "page": "Harvey#Gifts"
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:super_meal",
+   "page": "Harvey#Gifts"
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:truffle_oil",
+   "page": "Harvey#Gifts"
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:wine",
+   "page": "Harvey#Gifts"
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:chanterelle",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:common_mushroom",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:daffodil",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:dandelion",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:duck_egg",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:duck_feather",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:ginger",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:goat_milk",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:hazelnut",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:holly",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:large_goat_milk",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:leek",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:magma_cap",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:morel",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:purple_mushroom",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:quartz",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:snow_yam",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:spring_onion",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:wild_horseradish",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_likes",
+   "object": "item:winter_root",
+   "page": "Harvey#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_hates",
+   "object": "item:coral",
+   "page": "Harvey#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_hates",
+   "object": "item:nautilus_shell",
+   "page": "Harvey#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_hates",
+   "object": "item:rainbow_shell",
+   "page": "Harvey#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_hates",
+   "object": "item:salmonberry",
+   "page": "Harvey#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_hates",
+   "object": "item:spice_berry",
+   "page": "Harvey#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Harvey#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Harvey#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Harvey#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Harvey#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Harvey#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:harvey",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Harvey#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:goat_cheese",
+   "page": "Leah#Gifts"
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:poppyseed_muffin",
+   "page": "Leah#Gifts"
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:salad",
+   "page": "Leah#Gifts"
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:stir_fry",
+   "page": "Leah#Gifts"
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:truffle",
+   "page": "Leah#Gifts"
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:vegetable_medley",
+   "page": "Leah#Gifts"
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:wine",
+   "page": "Leah#Gifts"
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:chanterelle",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:common_mushroom",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:daffodil",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:dandelion",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:driftwood",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:hazelnut",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:holly",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:leek",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:morel",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:purple_mushroom",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:snow_yam",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:spring_onion",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:wild_horseradish",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_likes",
+   "object": "item:winter_root",
+   "page": "Leah#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_hates",
+   "object": "item:bread",
+   "page": "Leah#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_hates",
+   "object": "item:hashbrowns",
+   "page": "Leah#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_hates",
+   "object": "item:pancakes",
+   "page": "Leah#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_hates",
+   "object": "item:pizza",
+   "page": "Leah#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_hates",
+   "object": "item:void_egg",
+   "page": "Leah#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Leah#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Leah#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Leah#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Leah#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Leah#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:leah",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Leah#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:battery_pack",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:cauliflower",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:cheese_cauliflower",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:diamond",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:gold_bar",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:iridium_bar",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:miners_treat",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:pepper_poppers",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:radioactive_bar",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:rhubarb_pie",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:strawberry",
+   "page": "Maru#Gifts"
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_likes",
+   "object": "item:copper_bar",
+   "page": "Maru#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_likes",
+   "object": "item:iron_bar",
+   "page": "Maru#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_likes",
+   "object": "item:oak_resin",
+   "page": "Maru#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_likes",
+   "object": "item:pine_tar",
+   "page": "Maru#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_hates",
+   "object": "item:holly",
+   "page": "Maru#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_hates",
+   "object": "item:honey",
+   "page": "Maru#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_hates",
+   "object": "item:pickles",
+   "page": "Maru#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_hates",
+   "object": "item:snow_yam",
+   "page": "Maru#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_hates",
+   "object": "item:truffle",
+   "page": "Maru#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Maru#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Maru#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Maru#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Maru#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Maru#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:maru",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Maru#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:diamond",
+   "page": "Penny#Gifts"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:emerald",
+   "page": "Penny#Gifts"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:melon",
+   "page": "Penny#Gifts"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:poppy",
+   "page": "Penny#Gifts"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:poppyseed_muffin",
+   "page": "Penny#Gifts"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:red_plate",
+   "page": "Penny#Gifts"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:roots_platter",
+   "page": "Penny#Gifts"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:sandfish",
+   "page": "Penny#Gifts"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:tom_kha_soup",
+   "page": "Penny#Gifts"
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_likes",
+   "object": "item:dandelion",
+   "page": "Penny#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_likes",
+   "object": "item:leek",
+   "page": "Penny#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_likes",
+   "object": "item:milk",
+   "page": "Penny#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_hates",
+   "object": "item:beer",
+   "page": "Penny#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_hates",
+   "object": "item:grape",
+   "page": "Penny#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_hates",
+   "object": "item:holly",
+   "page": "Penny#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_hates",
+   "object": "item:hops",
+   "page": "Penny#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_hates",
+   "object": "item:mead",
+   "page": "Penny#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_hates",
+   "object": "item:pale_ale",
+   "page": "Penny#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_hates",
+   "object": "item:wine",
+   "page": "Penny#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_hates",
+   "object": "item:pina_colada",
+   "page": "Penny#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_hates",
+   "object": "item:rabbits_foot",
+   "page": "Penny#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Penny#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Penny#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Penny#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Penny#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:penny",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Penny#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:cactus_fruit",
+   "page": "Sam#Gifts"
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:maple_bar",
+   "page": "Sam#Gifts"
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:pizza",
+   "page": "Sam#Gifts"
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:tigerseye",
+   "page": "Sam#Gifts"
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_likes",
+   "object": "item:egg",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_likes",
+   "object": "item:joja_cola",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:coal",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:copper_bar",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:duck_mayonnaise",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:gold_bar",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:gold_ore",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:iridium_bar",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:iridium_ore",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:iron_bar",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:mayonnaise",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:pickles",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_hates",
+   "object": "item:refined_quartz",
+   "page": "Sam#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Sam#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Sam#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Sam#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Sam#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Sam#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sam",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Sam#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:frozen_tear",
+   "page": "Sebastian#Gifts"
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:obsidian",
+   "page": "Sebastian#Gifts"
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:pumpkin_soup",
+   "page": "Sebastian#Gifts"
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:sashimi",
+   "page": "Sebastian#Gifts"
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:void_egg",
+   "page": "Sebastian#Gifts"
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_likes",
+   "object": "item:flounder",
+   "page": "Sebastian#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_likes",
+   "object": "item:quartz",
+   "page": "Sebastian#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_hates",
+   "object": "item:clay",
+   "page": "Sebastian#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_hates",
+   "object": "item:complete_breakfast",
+   "page": "Sebastian#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_hates",
+   "object": "item:farmers_lunch",
+   "page": "Sebastian#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_hates",
+   "object": "item:omelet",
+   "page": "Sebastian#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Sebastian#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Sebastian#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Sebastian#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Sebastian#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Sebastian#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:sebastian",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Sebastian#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:beer",
+   "page": "Shane#Gifts"
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:hot_pepper",
+   "page": "Shane#Gifts"
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:pepper_poppers",
+   "page": "Shane#Gifts"
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:pizza",
+   "page": "Shane#Gifts"
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_hates",
+   "object": "item:pickles",
+   "page": "Shane#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_hates",
+   "object": "item:quartz",
+   "page": "Shane#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Shane#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Shane#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Shane#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Shane#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Shane#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:shane",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Shane#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "gift_loves",
+   "object": "item:fried_calamari",
+   "page": "Pierre#Gifts"
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "gift_hates",
+   "object": "item:garlic",
+   "page": "Pierre#Gifts",
+   "confidence": 0.6
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Pierre#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Pierre#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Pierre#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Pierre#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Pierre#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:pierre",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Pierre#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_loves",
+   "object": "item:goat_cheese",
+   "page": "Robin#Gifts"
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_loves",
+   "object": "item:peach",
+   "page": "Robin#Gifts"
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_loves",
+   "object": "item:spaghetti",
+   "page": "Robin#Gifts"
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_likes",
+   "object": "item:hardwood",
+   "page": "Robin#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_hates",
+   "object": "item:holly",
+   "page": "Robin#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Robin#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Robin#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Robin#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Robin#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Robin#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:robin",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Robin#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:diamond",
+   "page": "Gus#Gifts"
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:escargot",
+   "page": "Gus#Gifts"
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:fish_taco",
+   "page": "Gus#Gifts"
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:orange",
+   "page": "Gus#Gifts"
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:tropical_curry",
+   "page": "Gus#Gifts"
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_hates",
+   "object": "item:coleslaw",
+   "page": "Gus#Gifts",
+   "confidence": 0.45
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Gus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Gus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Gus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Gus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Gus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:gus",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Gus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:blueberry_tart",
+   "page": "Linus#Gifts"
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:cactus_fruit",
+   "page": "Linus#Gifts"
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:coconut",
+   "page": "Linus#Gifts"
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:dish_o_the_sea",
+   "page": "Linus#Gifts"
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:yam",
+   "page": "Linus#Gifts"
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Linus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Linus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Linus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Linus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Linus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:linus",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Linus#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:catfish",
+   "page": "Willy#Gifts"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:diamond",
+   "page": "Willy#Gifts"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:iridium_bar",
+   "page": "Willy#Gifts"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:mead",
+   "page": "Willy#Gifts"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:octopus",
+   "page": "Willy#Gifts"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:pumpkin",
+   "page": "Willy#Gifts"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:sea_cucumber",
+   "page": "Willy#Gifts"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:sturgeon",
+   "page": "Willy#Gifts"
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:golden_pumpkin",
+   "page": "Willy#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:magic_rock_candy",
+   "page": "Willy#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:pearl",
+   "page": "Willy#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:prismatic_shard",
+   "page": "Willy#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:rabbits_foot",
+   "page": "Willy#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.65
+  },
+  {
+   "subject": "npc:willy",
+   "predicate": "gift_loves",
+   "object": "item:stardrop_tea",
+   "page": "Willy#Gifts",
+   "data": {
+    "universal": true
+   },
+   "confidence": 0.55
+  }
+ ]
+}

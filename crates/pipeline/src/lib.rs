@@ -17,4 +17,5 @@ pub mod seed;
 pub mod stardew;
 pub mod util;
 pub mod validate;
+pub mod vits;
 pub mod wiki;

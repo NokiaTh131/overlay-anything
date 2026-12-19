@@ -164,6 +164,20 @@ Each entry: the decision, the alternatives considered, and why. Grouped by area.
     replaces egui's thin default face, which had no bold; egui's defaults stay as
     fallback. A unit test checks every text/background pair is >= 4.5:1.
 
+21c. **v0.3: several games.** The overlay lists every `data/<game>/*.pack.sqlite`
+    (exe dir first, then the current dir) and shows "Choose a game" when there is
+    more than one; the last choice is deliberately not remembered (owner's call).
+    Switching starts a fresh search. "Where now?" shows only for packs with
+    schedules (`schedule_rule_count` meta). CJK aliases are searchable but hidden
+    on cards (no CJK font bundled).
+
+21d. **Village in the Shade data comes from KrisCris's open-source guide**, not a
+    wiki: no MediaWiki wiki exists for the game, and the other fan sites have no
+    open licence. `oa-pipeline import-vits` reads the repo's generated JSON at a
+    pinned commit (curation CC BY-NC-SA 4.0; game data owned by Nippon Ichi), so
+    the pack is personal-use only, git-ignored, and every fact links its page.
+    Gifts map to Likes/Dislikes (the game has two levels).
+
 21. **Starts visible by default** (`--start-hidden` to start asleep) so a first-time user
     sees the window and learns the hotkey.
 

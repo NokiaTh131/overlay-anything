@@ -90,6 +90,10 @@ pub enum NavKey {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Action {
     None,
+    /// Show the "Choose a game" screen (game name clicked in the bar).
+    ChooseGame,
+    /// Switch to game `n` of the discovered packs.
+    PickGame(usize),
     /// Fold to the compact bar (Esc on the list screen, fold button, local shortcut).
     Fold,
     /// Unfold to the full panel (unfold button, local shortcut while folded).
@@ -448,7 +452,16 @@ pub struct AppState {
     where_for: Option<(String, WhereNowInputs)>,
     /// From pack meta `review_status`.
     pub unreviewed: bool,
+    /// Game name from pack meta (shown in the bar).
     pub pack_label: Option<String>,
+    /// Pack meta `attribution` (shown under each card's source).
+    pub attribution: Option<String>,
+    /// The pack has NPC schedules, so NPC cards get the "Where now?" panel.
+    pub has_schedules: bool,
+    /// The "Choose a game" screen is showing.
+    pub picking: bool,
+    /// Highlighted row on the "Choose a game" screen.
+    pub game_sel: usize,
     pub fold: Fold,
     /// The search box should take keyboard focus on the next frame.
     pub focus_search: bool,
@@ -472,6 +485,10 @@ impl AppState {
             where_for: None,
             unreviewed: false,
             pack_label: None,
+            attribution: None,
+            has_schedules: false,
+            picking: false,
+            game_sel: 0,
             fold: Fold::from_bool(unfolded),
             focus_search: unfolded,
             scroll_to_selected: false,
@@ -482,13 +499,9 @@ impl AppState {
     /// Read pack metadata once at startup.
     pub fn load_meta(&mut self, backend: &dyn Backend) {
         self.unreviewed = matches!(backend.meta("review_status"), Ok(Some(s)) if s == "unreviewed");
-        let name = backend.meta("game_name").ok().flatten();
-        let version = backend.meta("pack_version").ok().flatten();
-        self.pack_label = match (name, version) {
-            (Some(n), Some(v)) => Some(format!("{n} · pack {v}")),
-            (Some(n), None) => Some(n),
-            _ => None,
-        };
+        self.pack_label = backend.meta("game_name").ok().flatten();
+        self.attribution = backend.meta("attribution").ok().flatten();
+        self.has_schedules = matches!(backend.meta("schedule_rule_count"), Ok(Some(n)) if n.parse().is_ok_and(|n: u64| n > 0));
     }
 
     pub fn in_detail(&self) -> bool {
@@ -905,7 +918,9 @@ mod tests {
         let mut s = AppState::new(true);
         s.load_meta(&b);
         assert!(s.unreviewed);
-        assert_eq!(s.pack_label.as_deref(), Some("Stardew Valley · pack 0.1.0"));
+        assert_eq!(s.pack_label.as_deref(), Some("Stardew Valley"));
+        assert!(s.has_schedules);
+        assert!(s.attribution.is_some());
     }
 
     #[test]

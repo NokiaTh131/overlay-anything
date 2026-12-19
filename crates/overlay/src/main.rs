@@ -15,8 +15,7 @@ mod state;
 mod synth;
 mod ui;
 
-use app::{OverlayApp, WINDOW_SIZE};
-use backend::Backend;
+use app::{Game, OverlayApp, WINDOW_SIZE};
 use eframe::egui;
 use hotkey::SharedFold;
 use std::path::Path;
@@ -44,18 +43,29 @@ fn main() {
         .ok()
         .and_then(|p| p.parent().map(Path::to_path_buf));
     let cwd = std::env::current_dir().ok();
-    let env_pack = std::env::var("OA_PACK").ok();
-    let pack_path = args::resolve_pack(
-        args.pack.as_deref(),
-        env_pack.as_deref(),
-        exe_dir.as_deref(),
-        cwd.as_deref(),
-        Path::exists,
-    );
-    let backend = open_pack(&pack_path);
-    if let Err(e) = &backend {
-        eprintln!("overlay-anything: {e}");
-    }
+    let env_pack = std::env::var("OA_PACK").ok().filter(|e| !e.is_empty());
+    let bases: Vec<&Path> = [exe_dir.as_deref(), cwd.as_deref()]
+        .into_iter()
+        .flatten()
+        .collect();
+    // An explicit pack means one game; otherwise every data/<game>/ pack found.
+    let found = if args.pack.is_some() || env_pack.is_some() {
+        Vec::new()
+    } else {
+        args::discover_packs(&bases)
+    };
+    let packs = if found.is_empty() {
+        vec![args::resolve_pack(
+            args.pack.as_deref(),
+            env_pack.as_deref(),
+            exe_dir.as_deref(),
+            cwd.as_deref(),
+            Path::exists,
+        )]
+    } else {
+        found
+    };
+    let games: Vec<Game> = packs.into_iter().map(Game::at).collect();
 
     let exit_after_first_frame =
         std::env::var_os("OA_EXIT_AFTER_FIRST_FRAME").is_some_and(|v| v != "0");
@@ -94,7 +104,7 @@ fn main() {
         options,
         Box::new(move |cc| {
             app::configure_context(&cc.egui_ctx);
-            let mut app = OverlayApp::new(backend, vis.clone());
+            let mut app = OverlayApp::new(games, vis.clone());
             if let Some(h) = hotkey.as_mut() {
                 h.spawn_listener(cc.egui_ctx.clone(), vis.clone());
             }
@@ -114,15 +124,6 @@ fn main() {
         eprintln!("overlay-anything: could not start the window: {e}");
         std::process::exit(1);
     }
-}
-
-fn open_pack(path: &Path) -> Result<Box<dyn Backend>, String> {
-    if !path.exists() {
-        return Err(format!("No pack file at {}", path.display()));
-    }
-    oa_core::Pack::open(path)
-        .map(|p| Box::new(p) as Box<dyn Backend>)
-        .map_err(|e| format!("Could not open pack {}: {e}", path.display()))
 }
 
 fn native_options() -> eframe::NativeOptions {

@@ -15,8 +15,43 @@ pub const MIN_UNFOLDED: [f32; 2] = [360.0, 240.0];
 pub const BAR_HEIGHT: f32 = 44.0;
 const EDGE_MARGIN: f32 = 16.0;
 
+/// One discovered game pack.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Game {
+    pub name: String,
+    pub path: std::path::PathBuf,
+}
+
+impl Game {
+    /// Name from the pack's own meta, else the folder name.
+    pub fn at(path: std::path::PathBuf) -> Game {
+        let name = oa_core::Pack::open(&path)
+            .ok()
+            .and_then(|p| p.meta("game_name").ok().flatten())
+            .or_else(|| {
+                path.parent()
+                    .and_then(|d| d.file_name())
+                    .map(|n| n.to_string_lossy().replace('_', " "))
+            })
+            .unwrap_or_else(|| path.display().to_string());
+        Game { name, path }
+    }
+}
+
+pub fn open_pack(path: &std::path::Path) -> Result<Box<dyn Backend>, String> {
+    if !path.exists() {
+        return Err(format!("No pack file at {}", path.display()));
+    }
+    oa_core::Pack::open(path)
+        .map(|p| Box::new(p) as Box<dyn Backend>)
+        .map_err(|e| format!("Could not open pack {}: {e}", path.display()))
+}
+
 pub struct OverlayApp {
     state: AppState,
+    /// Every game pack found at startup (one entry with `--pack`).
+    games: Vec<Game>,
+    game_names: Vec<String>,
     backend: Option<Box<dyn Backend>>,
     /// Friendly message shown when the pack could not be opened.
     missing: Option<String>,
@@ -33,19 +68,14 @@ pub struct OverlayApp {
 }
 
 impl OverlayApp {
-    pub fn new(backend: Result<Box<dyn Backend>, String>, vis: SharedFold) -> Self {
-        let mut state = AppState::new(vis.get());
-        let (backend, missing) = match backend {
-            Ok(b) => {
-                state.load_meta(b.as_ref());
-                (Some(b), None)
-            }
-            Err(msg) => (None, Some(msg)),
-        };
-        Self {
-            state,
-            backend,
-            missing,
+    /// One game opens directly; several start on the "Choose a game" screen.
+    pub fn new(games: Vec<Game>, vis: SharedFold) -> Self {
+        let mut app = Self {
+            state: AppState::new(vis.get()),
+            game_names: games.iter().map(|g| g.name.clone()).collect(),
+            games,
+            backend: None,
+            missing: None,
             vis,
             first_pass: true,
             applied: None,
@@ -53,6 +83,34 @@ impl OverlayApp {
             focus: Default::default(),
             measure: None,
             hotkey: None,
+        };
+        match app.games.len() {
+            0 => app.missing = Some("No game packs found".into()),
+            1 => app.pick(0),
+            _ => app.state.picking = true,
+        }
+        app
+    }
+
+    /// Switch to game `i`: fresh search and cards, same fold state.
+    fn pick(&mut self, i: usize) {
+        let Some(game) = self.games.get(i) else {
+            return;
+        };
+        self.state = AppState::new(self.state.fold.is_unfolded());
+        self.state.game_sel = i;
+        self.state.focus_search = true;
+        match open_pack(&game.path) {
+            Ok(b) => {
+                self.state.load_meta(b.as_ref());
+                self.backend = Some(b);
+                self.missing = None;
+            }
+            Err(msg) => {
+                eprintln!("overlay-anything: {msg}");
+                self.backend = None;
+                self.missing = Some(msg);
+            }
         }
     }
 
@@ -241,9 +299,15 @@ impl eframe::App for OverlayApp {
             &mut self.state,
             self.backend.as_deref(),
             self.missing.as_deref(),
+            &self.game_names,
         );
         match action {
             Action::None => {}
+            Action::ChooseGame => self.state.picking = true,
+            Action::PickGame(i) => {
+                self.pick(i);
+                ctx.request_repaint();
+            }
             Action::Fold => self.set_unfolded(&ctx, false),
             Action::Unfold => self.set_unfolded(&ctx, true),
         }

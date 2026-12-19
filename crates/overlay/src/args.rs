@@ -85,6 +85,32 @@ pub fn resolve_pack(
         .unwrap_or_else(|| PathBuf::from(DEFAULT_PACK_REL))
 }
 
+/// Every `data/<game>/*.pack.sqlite` under the base dirs (exe dir first, then
+/// the current directory), one per game folder, sorted by folder name.
+pub fn discover_packs(bases: &[&Path]) -> Vec<PathBuf> {
+    let mut found: std::collections::BTreeMap<std::ffi::OsString, PathBuf> = Default::default();
+    for base in bases {
+        let Ok(games) = std::fs::read_dir(base.join("data")) else {
+            continue;
+        };
+        for game in games.flatten() {
+            let Ok(files) = std::fs::read_dir(game.path()) else {
+                continue;
+            };
+            let mut packs: Vec<PathBuf> = files
+                .flatten()
+                .map(|f| f.path())
+                .filter(|p| p.to_string_lossy().ends_with(".pack.sqlite"))
+                .collect();
+            packs.sort();
+            if let Some(p) = packs.into_iter().next() {
+                found.entry(game.file_name()).or_insert(p);
+            }
+        }
+    }
+    found.into_values().collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -158,6 +184,32 @@ mod tests {
         assert_eq!(
             resolve_pack(None, None, None, None, none),
             PathBuf::from(DEFAULT_PACK_REL)
+        );
+    }
+
+    #[test]
+    fn discovers_one_pack_per_game_folder() {
+        let root = std::env::temp_dir().join(format!("oa-discover-{}", std::process::id()));
+        let (exe, cwd) = (root.join("exe"), root.join("cwd"));
+        for (dir, file) in [
+            (exe.join("data/stardew"), "stardew.pack.sqlite"),
+            (exe.join("data/stardew"), "notes.txt"),
+            (exe.join("data/empty"), "readme.txt"),
+            (cwd.join("data/stardew"), "other.pack.sqlite"),
+            (cwd.join("data/village_in_the_shade"), "vits.pack.sqlite"),
+        ] {
+            std::fs::create_dir_all(&dir).unwrap();
+            std::fs::write(dir.join(file), b"").unwrap();
+        }
+        let got = discover_packs(&[&exe, &cwd, &root.join("missing")]);
+        let _ = std::fs::remove_dir_all(&root);
+        assert_eq!(
+            got,
+            vec![
+                exe.join("data/stardew/stardew.pack.sqlite"),
+                cwd.join("data/village_in_the_shade/vits.pack.sqlite"),
+            ],
+            "exe dir wins per game; folders without a pack are ignored"
         );
     }
 }

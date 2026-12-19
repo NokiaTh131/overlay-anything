@@ -200,6 +200,8 @@ pub mod fake {
                 "review_status" => Some("unreviewed".into()),
                 "game_name" => Some("Stardew Valley".into()),
                 "pack_version" => Some("0.1.0".into()),
+                "schedule_rule_count" => Some("3".into()),
+                "attribution" => Some("Example attribution".into()),
                 _ => None,
             })
         }

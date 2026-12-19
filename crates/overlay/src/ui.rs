@@ -151,6 +151,7 @@ pub fn draw(
     st: &mut AppState,
     backend: Option<&dyn Backend>,
     missing: Option<&str>,
+    games: &[String],
 ) -> Action {
     let unfolded = st.fold.is_unfolded();
     let mut action = Action::None;
@@ -162,7 +163,7 @@ pub fn draw(
 
     if !unfolded {
         // Folded: the bar is the whole window. Keys typed into it do nothing.
-        if bar(ui, full, st, false) {
+        if bar(ui, full, st, false, false) != Action::None {
             action = Action::Unfold;
         }
         return action;
@@ -177,8 +178,9 @@ pub fn draw(
         egui::StrokeKind::Inside,
     );
     let bar_rect = Rect::from_min_size(full.min, Vec2::new(full.width(), crate::app::BAR_HEIGHT));
-    if bar(ui, bar_rect, st, true) {
-        action = Action::Fold;
+    match bar(ui, bar_rect, st, true, games.len() > 1) {
+        Action::None => {}
+        a => action = a,
     }
     let body = Rect::from_min_max(egui::pos2(full.min.x, bar_rect.max.y), full.max);
     ui.scope_builder(UiBuilder::new().max_rect(body), |ui| {
@@ -191,6 +193,13 @@ pub fn draw(
             })
             .show(ui, |ui| {
                 ui.set_min_size(ui.available_size());
+                if st.picking {
+                    match game_picker(ui, st, games, &keys, backend.is_some()) {
+                        Action::None => {}
+                        a => action = a,
+                    }
+                    return;
+                }
                 let Some(backend) = backend else {
                     if keys.contains(&NavKey::Esc) {
                         action = Action::Fold;
@@ -213,9 +222,10 @@ pub fn draw(
     action
 }
 
-/// The cork bar: drag handle, name, context and the fold toggle.
-/// Returns true when the user asked to toggle (button, or a click on the folded bar).
-fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool) -> bool {
+/// The cork bar: drag handle, name, game switch, context and the fold toggle.
+/// Returns `Fold`/`Unfold` for the toggle (button, or a click on the folded
+/// bar) and `ChooseGame` when the game name is clicked.
+fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool, switchable: bool) -> Action {
     let radius = if unfolded {
         CornerRadius {
             nw: RADIUS,
@@ -239,6 +249,7 @@ fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool) -> bool {
     ui.painter().rect_filled(rect, radius, fill);
 
     let mut toggle = !unfolded && handle.clicked();
+    let mut choose = false;
     let inner = rect.shrink2(Vec2::new(PAD as f32 - 2.0, 0.0));
     ui.scope_builder(
         UiBuilder::new()
@@ -269,7 +280,17 @@ fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool) -> bool {
                     egui::Label::new(text("Ctrl+Shift+Space", META, ON_CORK_SOFT))
                         .selectable(false),
                 );
-                if let Some(c) = context {
+                if unfolded && switchable {
+                    let label = context.unwrap_or("Choose a game");
+                    ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                        if chevron_button(ui, Chevron::Down, Some(label), ON_CORK_SOFT, CORK_HOVER)
+                            .on_hover_text("Switch game")
+                            .clicked()
+                        {
+                            choose = true;
+                        }
+                    });
+                } else if let Some(c) = context {
                     let w = ui.available_width();
                     let job = truncated(c, FontId::proportional(META), ON_CORK_SOFT, w);
                     ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
@@ -279,7 +300,89 @@ fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool) -> bool {
             });
         },
     );
-    toggle
+    if toggle {
+        toggle_action(unfolded)
+    } else if choose {
+        Action::ChooseGame
+    } else {
+        Action::None
+    }
+}
+
+/// Selected/hover tint, pushpin and ruled line of a list row.
+fn row_background(p: &egui::Painter, rect: Rect, selected: bool, hovered: bool) {
+    if selected || hovered {
+        p.rect_filled(
+            rect.shrink2(Vec2::new(0.0, 1.0)),
+            CornerRadius::same(6),
+            if selected { PIN_TINT } else { HOVER },
+        );
+    }
+    if selected {
+        p.circle_filled(
+            egui::pos2(rect.min.x + 10.0, rect.center().y),
+            4.0,
+            RED_RULE,
+        );
+    }
+    p.hline(
+        rect.x_range(),
+        p.round_to_pixel_center(rect.max.y - 1.0),
+        Stroke::new(1.0, RULE),
+    );
+}
+
+/// "Choose a game": shown at startup with several packs, or from the bar.
+fn game_picker(
+    ui: &mut egui::Ui,
+    st: &mut AppState,
+    games: &[String],
+    keys: &[NavKey],
+    can_cancel: bool,
+) -> Action {
+    let mut action = Action::None;
+    for k in keys {
+        match k {
+            NavKey::Up => st.game_sel = st.game_sel.saturating_sub(1),
+            NavKey::Down => st.game_sel = (st.game_sel + 1).min(games.len().saturating_sub(1)),
+            NavKey::Enter if !games.is_empty() => action = Action::PickGame(st.game_sel),
+            NavKey::Esc if can_cancel => {
+                st.picking = false;
+                st.focus_search = true;
+            }
+            NavKey::Esc => action = Action::Fold,
+            NavKey::Enter => {}
+        }
+    }
+    ui.add_space(4.0);
+    ui.label(strong("Choose a game", TITLE, INK));
+    red_rule(ui);
+    ui.add_space(4.0);
+    let width = ui.available_width();
+    ui.spacing_mut().item_spacing.y = 0.0;
+    for (i, name) in games.iter().enumerate() {
+        let (rect, row) = ui.allocate_exact_size(Vec2::new(width, 44.0), Sense::click());
+        let p = ui.painter();
+        row_background(p, rect, i == st.game_sel, row.hovered());
+        let job = truncated(name, FontId::proportional(ROW), INK, width - 34.0);
+        let g = p.layout_job(job);
+        p.galley(
+            egui::pos2(rect.min.x + 24.0, rect.center().y - g.size().y / 2.0),
+            g,
+            INK,
+        );
+        if row.clicked() {
+            action = Action::PickGame(i);
+        }
+    }
+    ui.add_space(10.0);
+    let hint = if can_cancel {
+        "Up/Down to move · Enter to choose · Esc to go back"
+    } else {
+        "Up/Down to move · Enter to choose"
+    };
+    ui.label(text(hint, META, INK_SOFT));
+    action
 }
 
 #[derive(Clone, Copy)]
@@ -438,26 +541,7 @@ fn list(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
                 let selected = i == st.selected;
                 if ui.is_rect_visible(rect) {
                     let p = ui.painter();
-                    if selected || row.hovered() {
-                        p.rect_filled(
-                            rect.shrink2(Vec2::new(0.0, 1.0)),
-                            CornerRadius::same(6),
-                            if selected { PIN_TINT } else { HOVER },
-                        );
-                    }
-                    if selected {
-                        // The pushpin.
-                        p.circle_filled(
-                            egui::pos2(rect.min.x + 10.0, rect.center().y),
-                            4.0,
-                            RED_RULE,
-                        );
-                    }
-                    p.hline(
-                        rect.x_range(),
-                        p.round_to_pixel_center(rect.max.y - 1.0),
-                        Stroke::new(1.0, RULE),
-                    );
+                    row_background(p, rect, selected, row.hovered());
                     let chip_w = chip(p, rect.right_center() - Vec2::new(6.0, 0.0), hit.kind);
                     let text_w = (width - 24.0 - chip_w - 14.0).max(40.0);
                     let name = truncated(&hit.name, FontId::proportional(ROW), INK, text_w);
@@ -537,6 +621,8 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
     let mut open: Option<String> = None;
     let mut where_changed = false;
     let unreviewed = st.unreviewed;
+    let has_schedules = st.has_schedules;
+    let attribution = st.attribution.clone();
     // Split borrows: the detail is read-only, the where-now inputs are edited.
     let AppState {
         stack,
@@ -563,9 +649,17 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
     ui.add_space(4.0);
     ui.add(egui::Label::new(strong(&d.entity.name, TITLE, INK)).wrap());
     red_rule(ui);
-    if !d.entity.aliases.is_empty() {
+    // CJK aliases stay searchable but the bundled fonts can't draw them.
+    let aliases: Vec<&str> = d
+        .entity
+        .aliases
+        .iter()
+        .map(String::as_str)
+        .filter(|a| a.chars().all(|c| (c as u32) < 0x2E80))
+        .collect();
+    if !aliases.is_empty() {
         ui.label(text(
-            format!("Also called {}", d.entity.aliases.join(", ")),
+            format!("Also called {}", aliases.join(", ")),
             META,
             INK_SOFT,
         ));
@@ -578,7 +672,7 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
                 ui.add_space(2.0);
                 ui.add(egui::Label::new(text(s, BODY, INK)).wrap());
             }
-            if d.is_npc() {
+            if d.is_npc() && has_schedules {
                 ui.add_space(10.0);
                 where_changed = where_now_panel(ui, where_now, where_result);
             }
@@ -650,6 +744,9 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
                 INK_SOFT,
             ));
             ui.add(egui::Label::new(text(&p.source_url, META, INK_SOFT)).wrap());
+            if let Some(a) = &attribution {
+                ui.add(egui::Label::new(text(a, META, INK_SOFT)).wrap());
+            }
             if unreviewed {
                 ui.add_space(8.0);
                 warn_strip(

@@ -148,6 +148,14 @@ cargo build --release -p oa-overlay
   exclusive fullscreen draws over every other window.
 * To ship it, copy `overlay-anything.exe` and `data\stardew\stardew.pack.sqlite`
   into one folder (the overlay also looks for the pack next to the exe).
+* **Several games:** every `data\<game>\*.pack.sqlite` next to the exe (or in the
+  current folder) is a game. With more than one, the overlay opens on a
+  "Choose a game" list; click the game name in the bar to switch. `--pack` or
+  `OA_PACK` still opens exactly one pack.
+* **Village in the Shade** (personal use only): `oa-pipeline import-vits --repo
+  <checkout of github.com/KrisCris/village-in-the-shade-guide>` then `compile` it
+  into `data\village_in_the_shade\`. See `crates/pipeline/src/vits.rs` for the
+  pinned commit and the licence. The generated pack is git-ignored.
 
 Cross-compiling the Windows exe from Linux also works:
 `rustup target add x86_64-pc-windows-gnu`, install `mingw-w64`, then

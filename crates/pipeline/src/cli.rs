@@ -6,6 +6,7 @@
 //! oa-pipeline [--root DIR] approve  --game stardew --reviewer NAME
 //! oa-pipeline [--root DIR] compile  --input pack.json --out pack.sqlite [--allow-unreviewed]
 //! oa-pipeline [--root DIR] validate pack.json
+//! oa-pipeline [--root DIR] import-vits --repo DIR [--out pack.json]
 //! ```
 
 use crate::build::{build, BuildConfig, Layout, Scope};
@@ -26,6 +27,9 @@ USAGE:
   oa-pipeline [--root DIR] approve  --game <game> --reviewer <name>
   oa-pipeline [--root DIR] compile  --input <pack.json> --out <file.sqlite> [--allow-unreviewed]
   oa-pipeline [--root DIR] validate <pack.json>
+  oa-pipeline [--root DIR] import-vits --repo <guide checkout> [--out <pack.json>]
+      Village in the Shade: convert a checkout of github.com/KrisCris/village-in-the-shade-guide
+      (pinned commit, see src/vits.rs) into data/village_in_the_shade/pack.json; then compile it.
 
 --root defaults to the current directory (data/, staging/, cache/, schema/ live under it).
 ";
@@ -101,6 +105,7 @@ pub fn run(argv: &[String]) -> i32 {
         "approve" => cmd_approve(&root, &args),
         "compile" => cmd_compile(&root, &args),
         "validate" => cmd_validate(&root, &args),
+        "import-vits" => cmd_import_vits(&root, &args),
         other => Err(CliError::Usage(format!("unknown command `{other}`"))),
     };
     match result {
@@ -311,6 +316,35 @@ fn cmd_compile(root: &Path, args: &Args) -> Result<(), CliError> {
         input.display(),
         doc.entities.len(),
         doc.review_status,
+        out.display()
+    );
+    Ok(())
+}
+
+fn cmd_import_vits(root: &Path, args: &Args) -> Result<(), CliError> {
+    let repo = PathBuf::from(args.require("repo")?);
+    let out = args.get("out").map(PathBuf::from).unwrap_or_else(|| {
+        root.join("data")
+            .join(crate::vits::GAME_ID)
+            .join("pack.json")
+    });
+    let (doc, report) = crate::vits::import(&repo).map_err(failed)?;
+    oa_core::pack::check_integrity(&doc).map_err(failed)?;
+    let schemas = schemas_for(root, crate::vits::GAME_ID)?;
+    let value = serde_json::to_value(&doc).map_err(failed)?;
+    validate_pack_value(&schemas, &value)
+        .map_err(|e| failed(format!("invalid pack:\n  {}", e.join("\n  "))))?;
+    let text = serde_json::to_string_pretty(&value).map_err(failed)?;
+    write_file(&out, &text).map_err(failed)?;
+    for s in &report.skipped {
+        println!("[skip] {s}");
+    }
+    println!(
+        "imported {} entities, {} relations ({} skipped) from commit {} -> {}",
+        doc.entities.len(),
+        doc.relations.len(),
+        report.skipped.len(),
+        crate::vits::PINNED_COMMIT,
         out.display()
     );
     Ok(())

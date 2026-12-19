@@ -6,6 +6,7 @@
   "data_license": "CC-BY-NC-SA-3.0",
   "attribution": "Contains data from the Stardew Valley Wiki (https://stardewvalleywiki.com), licensed CC BY-NC-SA 3.0. Stardew Valley is a trademark of ConcernedApe LLC; this project is not affiliated with ConcernedApe.",
   "review_status": "unreviewed",
+  "accent": "#3D7A2A",
   "entities": [
     {
       "id": "location:pelican_town",

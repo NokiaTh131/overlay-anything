@@ -6,6 +6,8 @@ knowledge while you play: items, NPCs, locations, gift tastes, shops and
 data pack, and the overlay picks one at startup. The repo ships a
 **Stardew Valley** pack; [Add a game](#add-a-game) shows how to make more.
 
+![Searching with a typo, opening an item and a villager card, checking where she is, then folding the overlay to its bar](docs/media/demo.gif)
+
 * It always stays on screen. Press **Ctrl+Shift+Space** (or the chevron button)
   to fold it to a small always-on-top bar or unfold the full panel. Idle, it
   does no rendering and no polling, ~0% CPU.

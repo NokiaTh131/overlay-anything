@@ -7,7 +7,7 @@ default-members = ["crates/core", "crates/cli", "crates/overlay", "crates/pipeli
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-repository = "https://example.invalid/overlay-anything"
+repository = "https://github.com/NokiaTh131/overlay-anything"
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }

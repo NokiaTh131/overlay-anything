@@ -1,14 +1,18 @@
 //! The eframe `App`: glue between eframe, the pure state and the drawing code.
 
 use crate::backend::Backend;
-use crate::hotkey::{apply_visibility, SharedVisibility};
+use crate::hotkey::SharedFold;
 use crate::measure::{Cmd, Measure};
-use crate::state::{self, Action, AppState, Visibility};
+use crate::state::{self, Action, AppState, Fold};
 use crate::ui;
-use eframe::egui;
+use eframe::egui::{self, Vec2, ViewportCommand};
 
-/// Window size in points.
+/// Unfolded window size in points (the user can resize it; folding keeps the width).
 pub const WINDOW_SIZE: [f32; 2] = [520.0, 640.0];
+/// Smallest unfolded size.
+pub const MIN_UNFOLDED: [f32; 2] = [360.0, 240.0];
+/// Height of the folded bar; the same bar heads the unfolded panel.
+pub const BAR_HEIGHT: f32 = 44.0;
 const EDGE_MARGIN: f32 = 16.0;
 
 pub struct OverlayApp {
@@ -16,15 +20,20 @@ pub struct OverlayApp {
     backend: Option<Box<dyn Backend>>,
     /// Friendly message shown when the pack could not be opened.
     missing: Option<String>,
-    vis: SharedVisibility,
+    vis: SharedFold,
     first_pass: bool,
+    /// Fold state last applied to the window (None until the first pass).
+    applied: Option<bool>,
+    /// Size to restore on unfold (remembers user resizes).
+    unfolded_size: Vec2,
+    focus: focus::Restore,
     pub measure: Option<Measure>,
     /// Global hotkey registration; dropping it unregisters the hotkey.
     pub hotkey: Option<crate::hotkey::Hotkey>,
 }
 
 impl OverlayApp {
-    pub fn new(backend: Result<Box<dyn Backend>, String>, vis: SharedVisibility) -> Self {
+    pub fn new(backend: Result<Box<dyn Backend>, String>, vis: SharedFold) -> Self {
         let mut state = AppState::new(vis.get());
         let (backend, missing) = match backend {
             Ok(b) => {
@@ -39,23 +48,71 @@ impl OverlayApp {
             missing,
             vis,
             first_pass: true,
+            applied: None,
+            unfolded_size: WINDOW_SIZE.into(),
+            focus: Default::default(),
             measure: None,
             hotkey: None,
         }
     }
 
-    fn hide(&mut self, ctx: &egui::Context) {
-        if self.vis.set(false) {
-            apply_visibility(ctx, &self.vis, false);
+    /// Fold or unfold from the UI thread (button, Esc, local shortcut, `--measure`).
+    fn set_unfolded(&mut self, ctx: &egui::Context, unfolded: bool) {
+        self.vis.set(unfolded);
+        self.state.set_fold(Fold::from_bool(unfolded));
+        ctx.request_repaint(); // draw the new layout
+    }
+
+    /// Resize the window to match the fold state, once per change.
+    fn sync_window(&mut self, ctx: &egui::Context) {
+        let unfolded = self.state.fold.is_unfolded();
+        if self.applied == Some(unfolded) {
+            return;
         }
-        self.state.set_visibility(Visibility::Hidden);
+        let first = self.applied.is_none();
+        self.applied = Some(unfolded);
+        let current = ctx.input(|i| i.viewport().inner_rect).map(|r| r.size());
+        if unfolded {
+            ctx.send_viewport_cmd(ViewportCommand::InnerSize(self.unfolded_size));
+            ctx.send_viewport_cmd(ViewportCommand::MinInnerSize(MIN_UNFOLDED.into()));
+            ctx.send_viewport_cmd(ViewportCommand::Resizable(true));
+            if !first {
+                // Before taking focus: remember who had it (normally the game).
+                self.focus.remember();
+                ctx.send_viewport_cmd(ViewportCommand::Focus);
+            }
+        } else {
+            if let (false, Some(size)) = (first, current) {
+                self.unfolded_size = size;
+            }
+            let width = current.map_or(WINDOW_SIZE[0], |s| s.x);
+            ctx.send_viewport_cmd(ViewportCommand::Resizable(false));
+            ctx.send_viewport_cmd(ViewportCommand::MinInnerSize(Vec2::new(
+                MIN_UNFOLDED[0],
+                BAR_HEIGHT,
+            )));
+            ctx.send_viewport_cmd(ViewportCommand::InnerSize(Vec2::new(width, BAR_HEIGHT)));
+            if !first {
+                self.focus.restore();
+            }
+        }
     }
 }
 
 /// Tune egui for a small, quiet overlay. Called once at startup.
 pub fn configure_context(ctx: &egui::Context) {
-    ctx.set_visuals(egui::Visuals::dark());
+    ctx.set_fonts(fonts());
+    ctx.set_visuals(visuals());
     ctx.all_styles_mut(|s| {
+        s.spacing.item_spacing = Vec2::new(8.0, 6.0);
+        s.spacing.button_padding = Vec2::new(10.0, 4.0);
+        s.spacing.interact_size.y = 28.0;
+        s.text_styles
+            .insert(egui::TextStyle::Body, egui::FontId::proportional(14.5));
+        s.text_styles
+            .insert(egui::TextStyle::Button, egui::FontId::proportional(14.5));
+        s.text_styles
+            .insert(egui::TextStyle::Small, egui::FontId::proportional(12.5));
         // A blinking cursor would repaint twice a second while idle.
         s.visuals.text_cursor.blink = false;
         // No fades: every animation frame is a repaint.
@@ -66,17 +123,77 @@ pub fn configure_context(ctx: &egui::Context) {
     });
 }
 
+/// Atkinson Hyperlegible (regular + bold) first, egui's default fonts as fallback.
+fn fonts() -> egui::FontDefinitions {
+    use egui::{FontData, FontFamily};
+    use std::sync::Arc;
+    let mut f = egui::FontDefinitions::default();
+    f.font_data.insert(
+        "atkinson".into(),
+        Arc::new(FontData::from_static(include_bytes!(
+            "../assets/fonts/AtkinsonHyperlegible-Regular.ttf"
+        ))),
+    );
+    f.font_data.insert(
+        "atkinson-bold".into(),
+        Arc::new(FontData::from_static(include_bytes!(
+            "../assets/fonts/AtkinsonHyperlegible-Bold.ttf"
+        ))),
+    );
+    let fallback = f.families[&FontFamily::Proportional].clone();
+    let with = |first: &str| std::iter::once(first.to_owned()).chain(fallback.iter().cloned());
+    f.families
+        .insert(FontFamily::Proportional, with("atkinson").collect());
+    f.families.insert(
+        FontFamily::Name(ui::BOLD.into()),
+        with("atkinson-bold").collect(),
+    );
+    f
+}
+
+/// Light "index card" visuals: cream paper, warm ink, blue focus.
+fn visuals() -> egui::Visuals {
+    use egui::{CornerRadius, Stroke};
+    let mut v = egui::Visuals::light();
+    v.panel_fill = ui::PAPER;
+    v.window_fill = ui::PAPER;
+    v.extreme_bg_color = ui::PAPER; // text inputs
+    v.faint_bg_color = ui::PAPER_DEEP;
+    v.hyperlink_color = ui::LINK;
+    v.window_stroke = Stroke::new(1.0, ui::RULE_STRONG);
+    v.selection.bg_fill = egui::Color32::from_rgb(0xcf, 0xdf, 0xee);
+    v.selection.stroke = Stroke::new(1.5, ui::LINK);
+    v.text_cursor.stroke = Stroke::new(2.0, ui::INK);
+    let r = CornerRadius::same(6);
+    let w = &mut v.widgets;
+    w.noninteractive.fg_stroke = Stroke::new(1.0, ui::INK);
+    w.noninteractive.bg_stroke = Stroke::new(1.0, ui::RULE);
+    for (st, bg, border) in [
+        (&mut w.inactive, ui::PAPER, ui::RULE_STRONG),
+        (&mut w.hovered, ui::HOVER, ui::INK_SOFT),
+        (&mut w.active, ui::PAPER_DEEP, ui::INK),
+        (&mut w.open, ui::HOVER, ui::INK_SOFT),
+    ] {
+        st.bg_fill = bg;
+        st.weak_bg_fill = bg;
+        st.bg_stroke = Stroke::new(1.0, border);
+        st.fg_stroke = Stroke::new(1.0, ui::INK);
+        st.corner_radius = r;
+        st.expansion = 0.0;
+    }
+    v
+}
+
 impl eframe::App for OverlayApp {
-    /// Runs before every pass, and also while the window is hidden whenever
-    /// someone calls `request_repaint` (eframe 0.38 runs a logic-only pass then).
+    /// Runs before every pass.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // The hotkey thread may have flipped visibility (and already sent the
-        // viewport command); bring the UI state in line.
-        let want = Visibility::from_bool(self.vis.get());
-        if want != self.state.visibility {
-            self.state.set_visibility(want);
+        // The hotkey thread may have flipped the flag; bring the UI state in line
+        // (`ui()` then resizes the window).
+        let want = Fold::from_bool(self.vis.get());
+        if want != self.state.fold {
+            self.state.set_fold(want);
             if self.measure.is_some() {
-                println!("visibility={want:?}");
+                println!("fold={want:?}");
             }
         }
         let cmds = match self.measure.as_mut() {
@@ -93,8 +210,8 @@ impl eframe::App for OverlayApp {
                 }
                 Cmd::Key(k) => {
                     if let Some(b) = &self.backend {
-                        if self.state.handle_key(k, b.as_ref()) == Action::Hide {
-                            self.hide(ctx);
+                        if self.state.handle_key(k, b.as_ref()) == Action::Fold {
+                            self.set_unfolded(ctx, false);
                         }
                     }
                 }
@@ -110,40 +227,14 @@ impl eframe::App for OverlayApp {
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
-        let first = std::mem::take(&mut self.first_pass);
-        if first {
+        if std::mem::take(&mut self.first_pass) {
             if self.measure.is_some() {
                 println!("renderer={}", renderer_info(frame));
             }
-            // Let other threads map/unmap the window without waiting for eframe's
-            // 100 ms repaint throttle on invisible windows (see hotkey::apply_visibility).
-            // Weak: eframe must stay the owner, or closing the window would hang.
-            if let Some(w) = frame.winit_window().map(std::sync::Arc::downgrade) {
-                self.vis.set_direct(Box::new(move |v| {
-                    if let Some(w) = w.upgrade() {
-                        w.set_visible(v);
-                        if v {
-                            w.focus_window();
-                        }
-                    }
-                }));
-            }
             if let Some(mon) = ctx.input(|i| i.viewport().monitor_size) {
                 let pos = state::top_right_position([mon.x, mon.y], WINDOW_SIZE, EDGE_MARGIN);
-                ctx.send_viewport_cmd(egui::ViewportCommand::OuterPosition(pos.into()));
+                ctx.send_viewport_cmd(ViewportCommand::OuterPosition(pos.into()));
             }
-            if !self.state.visibility.is_visible() {
-                // eframe maps the window after the first paint; unmap it again
-                // (the command is processed right after that, in the same frame).
-                apply_visibility(&ctx, &self.vis, false);
-            }
-        }
-        // Hidden: draw nothing and request nothing, so the loop goes back to sleep.
-        if !self.state.visibility.is_visible() {
-            if let (true, Some(m)) = (first, self.measure.as_mut()) {
-                m.on_ui(&ctx);
-            }
-            return;
         }
         let action = ui::draw(
             ui,
@@ -151,9 +242,12 @@ impl eframe::App for OverlayApp {
             self.backend.as_deref(),
             self.missing.as_deref(),
         );
-        if action == Action::Hide {
-            self.hide(&ctx);
+        match action {
+            Action::None => {}
+            Action::Fold => self.set_unfolded(&ctx, false),
+            Action::Unfold => self.set_unfolded(&ctx, true),
         }
+        self.sync_window(&ctx);
         if let Some(m) = self.measure.as_mut() {
             m.on_ui(&ctx);
         }
@@ -200,4 +294,44 @@ fn renderer_info(frame: &eframe::Frame) -> String {
     }
     let _ = frame;
     "unknown".into()
+}
+
+/// Folding no longer hides the window, so Windows would leave keyboard focus on
+/// the overlay. Hand it back to the window that had it before we unfolded
+/// (normally the game).
+#[cfg(windows)]
+mod focus {
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::GetActiveWindow;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, SetForegroundWindow};
+
+    #[derive(Default)]
+    pub struct Restore(isize);
+
+    impl Restore {
+        pub fn remember(&mut self) {
+            // SAFETY: no arguments; returns a window handle or 0.
+            self.0 = unsafe { GetForegroundWindow() };
+        }
+        pub fn restore(&mut self) {
+            let prev = std::mem::take(&mut self.0);
+            // Only while we are the active window: never take focus from a third app.
+            // SAFETY: plain Win32 calls on the UI thread; a stale handle just fails.
+            unsafe {
+                if prev != 0 && GetActiveWindow() != 0 {
+                    SetForegroundWindow(prev);
+                }
+            }
+        }
+    }
+}
+
+#[cfg(not(windows))]
+mod focus {
+    #[derive(Default)]
+    pub struct Restore;
+
+    impl Restore {
+        pub fn remember(&mut self) {}
+        pub fn restore(&mut self) {}
+    }
 }

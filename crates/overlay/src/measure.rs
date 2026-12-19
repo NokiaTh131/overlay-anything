@@ -1,6 +1,6 @@
-//! `--measure`: a scripted run that drives the real app (show, type searches,
-//! open a card, hide through the same cross-thread path as the hotkey, stay
-//! hidden, show again) and prints RSS/PSS/CPU and timings at each phase.
+//! `--measure`: a scripted run that drives the real app (unfold, type searches,
+//! open a card, fold through the same cross-thread path as the hotkey, stay
+//! folded, unfold again) and prints RSS/PSS/CPU and timings at each phase.
 //!
 //! Also `OA_EXIT_AFTER_FIRST_FRAME=1`: print the time to the first painted
 //! frame and exit (for cold-start loops).
@@ -8,7 +8,7 @@
 //! This module only costs anything when enabled: the driver thread exists only
 //! with `--measure`, and the app checks an `Option` per pass otherwise.
 
-use crate::hotkey::{self, SharedVisibility};
+use crate::hotkey::{self, SharedFold};
 use crate::state::NavKey;
 use eframe::egui;
 use std::sync::mpsc::{channel, Receiver, Sender};
@@ -53,12 +53,7 @@ impl Measure {
     }
 
     /// Start the scripted driver thread (`--measure`).
-    pub fn spawn_driver(
-        &mut self,
-        ctx: egui::Context,
-        vis: SharedVisibility,
-        queries: Vec<String>,
-    ) {
+    pub fn spawn_driver(&mut self, ctx: egui::Context, vis: SharedFold, queries: Vec<String>) {
         let (tx, rx) = channel();
         let (ff_tx, ff_rx) = channel();
         self.rx = Some(rx);
@@ -175,7 +170,7 @@ const TICKS_PER_SEC: f64 = 100.0;
 
 fn driver(
     ctx: egui::Context,
-    vis: SharedVisibility,
+    vis: SharedFold,
     tx: Sender<Cmd>,
     first_frame: Receiver<()>,
     show_at: Arc<Mutex<Option<Instant>>>,
@@ -190,7 +185,7 @@ fn driver(
     if first_frame.recv().is_err() {
         return;
     }
-    // Make sure we're visible for the first phases even with --start-hidden.
+    // Make sure we are unfolded for the first phases even with --start-folded.
     if !vis.get() {
         hotkey::toggle_from_any_thread(&ctx, &vis);
     }
@@ -219,20 +214,20 @@ fn driver(
     sleep(1500);
     report("searched", started);
 
-    // Hide through the same path the hotkey thread uses.
+    // Fold through the same path the hotkey thread uses.
     hotkey::toggle_from_any_thread(&ctx, &vis);
     sleep(1500);
-    let h0 = report("hidden", started);
+    let h0 = report("folded", started);
     sleep(10_000);
-    let h1 = report("hidden_end", started);
-    println!("cpu_hidden_pct={:.3}", cpu_pct(h0, h1, 10.0));
+    let h1 = report("folded_end", started);
+    println!("cpu_folded_pct={:.3}", cpu_pct(h0, h1, 10.0));
 
     if let Ok(mut g) = show_at.lock() {
         *g = Some(Instant::now());
     }
     hotkey::toggle_from_any_thread(&ctx, &vis);
     sleep(1500);
-    report("reshown", started);
+    report("unfolded_again", started);
     send(Cmd::Exit);
 }
 

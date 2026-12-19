@@ -1,92 +1,61 @@
-//! Global hotkey (Ctrl+Shift+Space) and the cross-thread show/hide path.
+//! Global hotkey (Ctrl+Shift+Space) and the cross-thread fold/unfold path.
 //!
-//! Wake-up path while hidden:
+//! Path:
 //!   OS hotkey -> global-hotkey's channel -> our helper thread (blocked in `recv()`)
-//!   -> `SharedVisibility::toggle()` -> `send_viewport_cmd_to(ROOT, Visible(..))`
-//!   -> `request_repaint()` (wakes winit's event loop through its proxy)
-//!   -> eframe processes the command (in a full pass, or in the logic-only pass it
-//!      runs for invisible windows) and maps/unmaps the window.
+//!   -> `SharedFold::toggle()` -> `request_repaint_of(ROOT)` (wakes winit's event
+//!   loop through its proxy) -> `App::logic` sees the new flag and resizes the
+//!   window (see `app.rs`).
 //!
+//! The window is always mapped (folded is just small), so eframe never throttles
+//! it the way it throttles invisible windows; no direct window handle is needed.
 //! Nothing here polls: the helper thread sleeps in `recv()` and the event loop
 //! sleeps in `ControlFlow::Wait` until the next OS event.
 
-use crate::state::Visibility;
-use eframe::egui::{self, ViewportCommand, ViewportId};
+use crate::state::Fold;
+use eframe::egui::{self, ViewportId};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, OnceLock};
+use std::sync::Arc;
 
-/// Direct window show/hide, callable from any thread (wraps winit's `Window`,
-/// which is `Send + Sync`; on Windows winit forwards the call to the UI thread).
-pub type DirectShow = Box<dyn Fn(bool) + Send + Sync>;
-
-/// The single source of truth for "should the window be shown", shared between
-/// the UI thread and the hotkey thread.
-#[derive(Clone)]
-pub struct SharedVisibility {
+/// The single source of truth for "should the window be unfolded", shared
+/// between the UI thread and the hotkey thread.
+#[derive(Clone, Debug)]
+pub struct SharedFold {
     flag: Arc<AtomicBool>,
-    direct: Arc<OnceLock<DirectShow>>,
 }
 
-impl std::fmt::Debug for SharedVisibility {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("SharedVisibility")
-            .field("visible", &self.get())
-            .field("direct", &self.direct.get().is_some())
-            .finish()
-    }
-}
-
-impl SharedVisibility {
-    pub fn new(visible: bool) -> Self {
+impl SharedFold {
+    pub fn new(unfolded: bool) -> Self {
         Self {
-            flag: Arc::new(AtomicBool::new(visible)),
-            direct: Arc::new(OnceLock::new()),
+            flag: Arc::new(AtomicBool::new(unfolded)),
         }
     }
     pub fn get(&self) -> bool {
         self.flag.load(Ordering::Acquire)
     }
     /// Set and return whether the value changed.
-    pub fn set(&self, visible: bool) -> bool {
-        self.flag.swap(visible, Ordering::AcqRel) != visible
+    pub fn set(&self, unfolded: bool) -> bool {
+        self.flag.swap(unfolded, Ordering::AcqRel) != unfolded
     }
     /// Flip and return the new value.
     pub fn toggle(&self) -> bool {
-        let flip = |v: bool| Some(Visibility::from_bool(v).toggle().0.is_visible());
+        let flip = |v: bool| Some(Fold::from_bool(v).toggle().0.is_unfolded());
         let prev = self
             .flag
-            .fetch_update(Ordering::AcqRel, Ordering::Acquire, flip)
+            .try_update(Ordering::AcqRel, Ordering::Acquire, flip)
             .unwrap_or_else(|v| v);
         !prev
     }
-    /// Install the direct window handle (once, from the first `ui()` pass).
-    pub fn set_direct(&self, f: DirectShow) {
-        let _ = self.direct.set(f);
-    }
 }
 
-/// Tell the window to show or hide. Thread-safe.
-///
-/// eframe 0.38 throttles repaints of an *invisible* window to one per 100 ms
-/// (`INVISIBLE_WINDOW_REPAINT_INTERVAL`), so a `Visible(true)` command alone
-/// takes ~100 ms to apply. When the direct handle is installed we map the
-/// window right away from the calling thread; the viewport command keeps
-/// eframe's own bookkeeping in sync and is the fallback before the first frame.
-pub fn apply_visibility(ctx: &egui::Context, vis: &SharedVisibility, visible: bool) {
-    if let Some(direct) = vis.direct.get() {
-        direct(visible);
-    }
-    ctx.send_viewport_cmd_to(ViewportId::ROOT, ViewportCommand::Visible(visible));
-    if visible {
-        ctx.send_viewport_cmd_to(ViewportId::ROOT, ViewportCommand::Focus);
-    }
+/// Wake the UI thread so `App::logic` applies the current fold state. Thread-safe.
+pub fn apply_fold(ctx: &egui::Context) {
     ctx.request_repaint_of(ViewportId::ROOT);
 }
 
 /// Toggle from any thread (hotkey thread, `--measure` driver).
-pub fn toggle_from_any_thread(ctx: &egui::Context, vis: &SharedVisibility) -> bool {
+pub fn toggle_from_any_thread(ctx: &egui::Context, vis: &SharedFold) -> bool {
     let now = vis.toggle();
-    apply_visibility(ctx, vis, now);
+    apply_fold(ctx);
     now
 }
 
@@ -119,8 +88,8 @@ mod platform {
     }
 
     impl Hotkey {
-        /// Spawn the helper thread that turns hotkey presses into show/hide.
-        pub fn spawn_listener(&mut self, ctx: egui::Context, vis: SharedVisibility) {
+        /// Spawn the helper thread that turns hotkey presses into fold/unfold.
+        pub fn spawn_listener(&mut self, ctx: egui::Context, vis: SharedFold) {
             let id = self.id;
             spawn("oa-hotkey", move || {
                 let rx = global_hotkey::GlobalHotKeyEvent::receiver();
@@ -139,8 +108,8 @@ mod platform {
 /// our own X connection, and a helper thread that blocks in `wait_for_event()`.
 ///
 /// `global-hotkey` 0.11's X11 backend runs a thread that wakes every 50 ms
-/// (`poll_for_event` + `sleep`), i.e. 20 wake-ups per second while hidden.
-/// Doing the grab ourselves keeps the hidden overlay at zero wake-ups.
+/// (`poll_for_event` + `sleep`), i.e. 20 wake-ups per second while idle.
+/// Doing the grab ourselves keeps the idle overlay at zero wake-ups.
 /// Same x11rb crate and features that winit/global-hotkey already pull in.
 #[cfg(target_os = "linux")]
 mod platform {
@@ -229,7 +198,7 @@ mod platform {
 
     impl Hotkey {
         /// Spawn the helper thread; it owns the X connection from now on.
-        pub fn spawn_listener(&mut self, ctx: egui::Context, vis: SharedVisibility) {
+        pub fn spawn_listener(&mut self, ctx: egui::Context, vis: SharedFold) {
             let Some(conn) = self.conn.take() else { return };
             let keycode = self.keycode;
             spawn("oa-hotkey", move || {
@@ -272,14 +241,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn shared_visibility() {
-        let v = SharedVisibility::new(true);
+    fn shared_fold() {
+        let v = SharedFold::new(true);
         assert!(v.get());
-        let calls = Arc::new(std::sync::Mutex::new(Vec::new()));
-        let c = calls.clone();
-        v.set_direct(Box::new(move |b| c.lock().unwrap().push(b)));
-        apply_visibility(&egui::Context::default(), &v, false);
-        assert_eq!(*calls.lock().unwrap(), vec![false], "direct handle is used");
         assert!(!v.toggle());
         assert!(!v.get());
         assert!(v.toggle());
@@ -293,7 +257,7 @@ mod tests {
     #[test]
     fn toggle_queues_commands_without_a_window() {
         let ctx = egui::Context::default();
-        let v = SharedVisibility::new(false);
+        let v = SharedFold::new(false);
         assert!(toggle_from_any_thread(&ctx, &v));
         assert!(v.get());
         // Works from another thread too (Context is Send + Sync).

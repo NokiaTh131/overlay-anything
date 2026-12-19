@@ -8,8 +8,8 @@ pub const DEFAULT_PACK_REL: &str = "data/stardew/stardew.pack.sqlite";
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Args {
     pub pack: Option<PathBuf>,
-    /// `Some(true)` = `--show`, `Some(false)` = `--start-hidden`, `None` = default (visible).
-    pub start_visible: Option<bool>,
+    /// `Some(true)` = `--show`, `Some(false)` = `--start-folded`, `None` = default (unfolded).
+    pub start_unfolded: Option<bool>,
     /// Scripted measurement run (see docs/overlay.md).
     pub measure: bool,
     pub help: bool,
@@ -17,25 +17,26 @@ pub struct Args {
 }
 
 impl Args {
-    pub fn visible_at_start(&self) -> bool {
-        self.start_visible.unwrap_or(true)
+    pub fn unfolded_at_start(&self) -> bool {
+        self.start_unfolded.unwrap_or(true)
     }
 }
 
 pub const USAGE: &str = "\
 overlay-anything - searchable game knowledge overlay
 
-USAGE: overlay-anything [--pack PATH] [--show | --start-hidden] [--measure]
+USAGE: overlay-anything [--pack PATH] [--show | --start-folded] [--measure]
 
   --pack PATH      pack file (default: $OA_PACK, else data/stardew/stardew.pack.sqlite
                    next to the executable, else in the current directory)
-  --show           start visible (default)
-  --start-hidden   start hidden; press Ctrl+Shift+Space to show
-  --measure        scripted show/search/hide run that prints timings, then exits
+  --show           start unfolded (default)
+  --start-folded   start folded to the compact bar (--start-hidden is an old alias)
+  --measure        scripted unfold/search/fold run that prints timings, then exits
   -h, --help       this help
   -V, --version    print version
 
-Hotkey: Ctrl+Shift+Space toggles the overlay. Esc goes back / hides.";
+Hotkey: Ctrl+Shift+Space folds/unfolds the overlay. Esc goes back / folds.
+The overlay never hides; it folds to a small always-on-top bar.";
 
 pub fn parse<I: IntoIterator<Item = String>>(args: I) -> Result<Args, String> {
     let mut out = Args::default();
@@ -44,8 +45,8 @@ pub fn parse<I: IntoIterator<Item = String>>(args: I) -> Result<Args, String> {
         match a.as_str() {
             "--pack" => out.pack = Some(PathBuf::from(it.next().ok_or("--pack needs a path")?)),
             s if s.starts_with("--pack=") => out.pack = Some(PathBuf::from(&s["--pack=".len()..])),
-            "--show" => out.start_visible = Some(true),
-            "--start-hidden" => out.start_visible = Some(false),
+            "--show" => out.start_unfolded = Some(true),
+            "--start-folded" | "--start-hidden" => out.start_unfolded = Some(false),
             "--measure" => out.measure = true,
             "-h" | "--help" => out.help = true,
             "-V" | "--version" => out.version = true,
@@ -95,10 +96,13 @@ mod tests {
     #[test]
     fn flags() {
         assert_eq!(p(&[]).unwrap(), Args::default());
-        assert!(p(&[]).unwrap().visible_at_start());
-        assert!(!p(&["--start-hidden"]).unwrap().visible_at_start());
+        assert!(p(&[]).unwrap().unfolded_at_start());
+        assert!(!p(&["--start-folded"]).unwrap().unfolded_at_start());
+        assert!(!p(&["--start-hidden"]).unwrap().unfolded_at_start());
         assert!(
-            p(&["--start-hidden", "--show"]).unwrap().visible_at_start(),
+            p(&["--start-folded", "--show"])
+                .unwrap()
+                .unfolded_at_start(),
             "last one wins"
         );
         assert_eq!(

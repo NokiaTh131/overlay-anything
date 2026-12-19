@@ -148,6 +148,22 @@ Each entry: the decision, the alternatives considered, and why. Grouped by area.
     session); font atlas capped at 2048 px; no clipboard (trade-off: no paste into the
     search box), no accesskit, no persistence.
 
+21a. **v0.2: fold instead of hide** (owner request). The window always stays on
+    screen: folded = a compact always-on-top bar, unfolded = the full panel; the
+    hotkey, a chevron button, a click on the folded bar and Esc (from the list)
+    toggle it. This supersedes 19 and the hiding half of 22: no direct
+    `set_visible` path is needed because a mapped window is never throttled.
+    Windows-only: on fold, focus goes back to the previously active window
+    (`windows-sys` 0.52, already linked by winit, so no new crate).
+
+21b. **v0.2: redesigned look** ("village notice board", via the impeccable skill,
+    Operate mode): cork-brown bar, cream index-card panel, blue ruled rows, red
+    pushpin on the selected row, season-coloured Where-now controls. Light, not
+    dark, because the overlay sits over a bright, colourful game. Atkinson
+    Hyperlegible Regular + Bold (OFL, 110 KB, `crates/overlay/assets/fonts/`)
+    replaces egui's thin default face, which had no bold; egui's defaults stay as
+    fallback. A unit test checks every text/background pair is >= 4.5:1.
+
 21. **Starts visible by default** (`--start-hidden` to start asleep) so a first-time user
     sees the window and learns the hotkey.
 

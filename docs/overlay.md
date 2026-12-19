@@ -5,17 +5,30 @@ corner) for searching game knowledge while playing. Pure Rust: eframe/egui
 with the `glow` (OpenGL) renderer by default, `wgpu` as an optional feature.
 No webview, no persistence, default fonts only.
 
+## Fold, not hide
+
+The window never hides. Folded, it is a 44 pt cork-brown bar (same width as the
+panel) that stays always on top; unfolded, the bar heads the full search and
+cards panel. The hotkey thread only flips `SharedFold` and wakes the event loop;
+`App::ui` resizes the window (`InnerSize`, `MinInnerSize`, `Resizable`) once per
+change and remembers a user-resized panel size for the next unfold. On Windows,
+folding hands keyboard focus back to the window that had it before the unfold
+(normally the game) via `SetForegroundWindow`, but only while the overlay is
+the active window. Sections below that describe hiding (the direct `set_visible`
+path, "hidden = asleep", hidden measurements) document v0.1 and are superseded.
+
 ## Controls
 
 | Key / action | Effect |
 |---|---|
-| **Ctrl+Shift+Space** (global) | Show / hide the overlay from anywhere |
+| **Ctrl+Shift+Space** (global) | Fold to the compact bar / unfold the full panel, from anywhere |
+| chevron button in the bar, or click the folded bar | Same toggle with the mouse |
 | typing | Search (runs only when the trimmed text changes) |
 | Up / Down | Move the selection in the result list |
 | Enter or click | Open the detail card of the selected result |
 | click a related entity | Open its card (cards stack) |
-| Esc | Back one card; on the result list, hide the overlay |
-| drag the header row | Move the window (it has no title bar) |
+| Esc | Back one card; on the result list, fold to the bar |
+| drag the bar | Move the window (it has no title bar) |
 
 The detail card shows name, kind, aliases, summary, every `ext` field as
 key/value rows (generic JSON rendering: nested objects become `Parent / Child`
@@ -40,8 +53,8 @@ off to save binary size and RAM); typing works normally.
 | | |
 |---|---|
 | `--pack PATH` | Pack file. Else `$OA_PACK`, else `data/stardew/stardew.pack.sqlite` next to the executable, else in the current directory. If none exists the window shows a friendly message instead of crashing. |
-| `--show` | Start visible (**default**, so a first-time user sees the window). |
-| `--start-hidden` | Start hidden; press Ctrl+Shift+Space to show. |
+| `--show` | Start unfolded (**default**, so a first-time user sees the panel). |
+| `--start-folded` | Start folded to the bar (`--start-hidden` is an old alias). |
 | `--measure` | Scripted run for measurements (see below), then exit. |
 | `OA_EXIT_AFTER_FIRST_FRAME=1` | Print `first_frame_ms=` (process start to first painted frame) and exit. |
 | `OA_TRACE=1` | Print `renderer=`, `first_frame_ms=` and visibility changes. |

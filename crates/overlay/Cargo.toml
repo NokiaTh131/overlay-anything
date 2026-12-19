@@ -26,3 +26,8 @@ x11rb = { version = "0.13", features = ["xkb"] }
 
 [target.'cfg(not(target_os = "linux"))'.dependencies]
 global-hotkey = "0.11"
+
+# Windows: give keyboard focus back to the game on fold. winit already links
+# windows-sys 0.52, so this adds no new crate.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse"] }

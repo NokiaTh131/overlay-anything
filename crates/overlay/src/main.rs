@@ -18,7 +18,7 @@ mod ui;
 use app::{OverlayApp, WINDOW_SIZE};
 use backend::Backend;
 use eframe::egui;
-use hotkey::SharedVisibility;
+use hotkey::SharedFold;
 use std::path::Path;
 use std::time::Instant;
 
@@ -59,8 +59,8 @@ fn main() {
 
     let exit_after_first_frame =
         std::env::var_os("OA_EXIT_AFTER_FIRST_FRAME").is_some_and(|v| v != "0");
-    let visible = args.visible_at_start();
-    let vis = SharedVisibility::new(visible);
+    let unfolded = args.unfolded_at_start();
+    let vis = SharedFold::new(unfolded);
 
     // The hotkey manager must be created on the main thread before the event
     // loop and kept alive until exit (dropping it unregisters the hotkey).
@@ -78,7 +78,7 @@ fn main() {
     };
 
     let options = native_options();
-    // OA_TRACE=1: print first-frame time and visibility changes (used by scripts/measure_overlay.sh).
+    // OA_TRACE=1: print first-frame time and fold changes (used by scripts/measure_overlay.sh).
     let trace = std::env::var_os("OA_TRACE").is_some_and(|v| v != "0");
     let measure_on = args.measure || exit_after_first_frame || trace;
     let measure_queries = vec![

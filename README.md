@@ -5,8 +5,9 @@ knowledge while you play: items, NPCs, locations, gift tastes, shops and
 "where is this NPC right now?". First game: **Stardew Valley**. The engine is
 game-agnostic; other games are added as data packs.
 
-* Press **Ctrl+Shift+Space** to show or hide it. When hidden it sleeps: no
-  rendering, no polling, ~0% CPU.
+* It always stays on screen. Press **Ctrl+Shift+Space** (or the chevron button)
+  to fold it to a small always-on-top bar or unfold the full panel. Idle, it
+  does no rendering and no polling, ~0% CPU.
 * Type to search (typo-tolerant: `parsnp` finds Parsnip). Enter opens a card.
 * Item cards show where to buy it, who loves it, what it is made from, each
   with its wiki source. NPC cards have a **Where now?** panel: set the in-game
@@ -139,9 +140,10 @@ cargo build --release -p oa-overlay
 .\target\release\overlay-anything.exe --pack data\stardew\stardew.pack.sqlite
 ```
 
-* It starts visible in the top-right corner; `--start-hidden` starts it asleep.
-* **Ctrl+Shift+Space** shows/hides it from anywhere; **Esc** goes back one card,
-  or hides it from the result list. Drag the header row to move it.
+* It starts unfolded in the top-right corner; `--start-folded` starts it as the bar.
+* **Ctrl+Shift+Space** folds/unfolds it from anywhere (so does the chevron button
+  in the bar, or a click on the folded bar); **Esc** goes back one card, or folds
+  it from the result list. Nothing hides it completely. Drag the bar to move it.
 * Run Stardew Valley in **Windowed** or **Windowed Borderless** mode;
   exclusive fullscreen draws over every other window.
 * To ship it, copy `overlay-anything.exe` and `data\stardew\stardew.pack.sqlite`

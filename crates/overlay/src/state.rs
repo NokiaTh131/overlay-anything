@@ -18,56 +18,57 @@ pub const DAYS_PER_SEASON: u8 = 28;
 pub const MAX_HEARTS: u8 = 14;
 
 // ---------------------------------------------------------------------------
-// Visibility state machine
+// Fold state machine
 // ---------------------------------------------------------------------------
 
-/// Window visibility. The state machine is trivial on purpose: the only
-/// interesting part is what each transition must *do* (see [`VisTransition`]).
+/// The window never hides: it is either the full panel (unfolded) or a compact
+/// always-on-top bar (folded). The state machine is trivial on purpose: the
+/// only interesting part is what each transition must *do* (see [`FoldTransition`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Visibility {
-    Visible,
-    Hidden,
+pub enum Fold {
+    Unfolded,
+    Folded,
 }
 
-/// What the shell must do after a visibility event.
+/// What the shell must do after a fold event.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum VisTransition {
+pub enum FoldTransition {
     /// Nothing changed.
     None,
-    /// Map the window, raise/focus it and focus the search box.
-    Show,
-    /// Unmap the window; stop rendering.
-    Hide,
+    /// Grow to the full panel, focus the window and the search box.
+    Unfold,
+    /// Shrink to the compact bar.
+    Fold,
 }
 
-impl Visibility {
-    pub fn from_bool(visible: bool) -> Self {
-        if visible {
-            Self::Visible
+impl Fold {
+    pub fn from_bool(unfolded: bool) -> Self {
+        if unfolded {
+            Self::Unfolded
         } else {
-            Self::Hidden
+            Self::Folded
         }
     }
-    pub fn is_visible(self) -> bool {
-        self == Self::Visible
+    pub fn is_unfolded(self) -> bool {
+        self == Self::Unfolded
     }
-    /// Hotkey press.
-    pub fn toggle(self) -> (Self, VisTransition) {
+    /// Hotkey press or fold button.
+    pub fn toggle(self) -> (Self, FoldTransition) {
         match self {
-            Self::Visible => (Self::Hidden, VisTransition::Hide),
-            Self::Hidden => (Self::Visible, VisTransition::Show),
+            Self::Unfolded => (Self::Folded, FoldTransition::Fold),
+            Self::Folded => (Self::Unfolded, FoldTransition::Unfold),
         }
     }
-    pub fn show(self) -> (Self, VisTransition) {
+    pub fn unfold(self) -> (Self, FoldTransition) {
         match self {
-            Self::Visible => (self, VisTransition::None),
-            Self::Hidden => (Self::Visible, VisTransition::Show),
+            Self::Unfolded => (self, FoldTransition::None),
+            Self::Folded => (Self::Unfolded, FoldTransition::Unfold),
         }
     }
-    pub fn hide(self) -> (Self, VisTransition) {
+    pub fn fold(self) -> (Self, FoldTransition) {
         match self {
-            Self::Hidden => (self, VisTransition::None),
-            Self::Visible => (Self::Hidden, VisTransition::Hide),
+            Self::Folded => (self, FoldTransition::None),
+            Self::Unfolded => (Self::Folded, FoldTransition::Fold),
         }
     }
 }
@@ -89,8 +90,10 @@ pub enum NavKey {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Action {
     None,
-    /// Hide the window (Esc on the list screen).
-    Hide,
+    /// Fold to the compact bar (Esc on the list screen, fold button, local shortcut).
+    Fold,
+    /// Unfold to the full panel (unfold button, local shortcut while folded).
+    Unfold,
 }
 
 // ---------------------------------------------------------------------------
@@ -446,7 +449,7 @@ pub struct AppState {
     /// From pack meta `review_status`.
     pub unreviewed: bool,
     pub pack_label: Option<String>,
-    pub visibility: Visibility,
+    pub fold: Fold,
     /// The search box should take keyboard focus on the next frame.
     pub focus_search: bool,
     /// The selected row should be scrolled into view on the next frame.
@@ -456,7 +459,7 @@ pub struct AppState {
 }
 
 impl AppState {
-    pub fn new(visible: bool) -> Self {
+    pub fn new(unfolded: bool) -> Self {
         Self {
             query: String::new(),
             last_query: String::new(),
@@ -469,8 +472,8 @@ impl AppState {
             where_for: None,
             unreviewed: false,
             pack_label: None,
-            visibility: Visibility::from_bool(visible),
-            focus_search: visible,
+            fold: Fold::from_bool(unfolded),
+            focus_search: unfolded,
             scroll_to_selected: false,
             searches_run: 0,
         }
@@ -539,7 +542,7 @@ impl AppState {
                     }
                     Action::None
                 } else {
-                    Action::Hide
+                    Action::Fold
                 }
             }
             _ if self.in_detail() => Action::None,
@@ -645,14 +648,14 @@ impl AppState {
         true
     }
 
-    /// Apply a visibility transition to the UI state (focus handling).
-    pub fn set_visibility(&mut self, v: Visibility) -> VisTransition {
+    /// Apply a fold transition to the UI state (focus handling).
+    pub fn set_fold(&mut self, v: Fold) -> FoldTransition {
         let (next, tr) = match v {
-            Visibility::Visible => self.visibility.show(),
-            Visibility::Hidden => self.visibility.hide(),
+            Fold::Unfolded => self.fold.unfold(),
+            Fold::Folded => self.fold.fold(),
         };
-        self.visibility = next;
-        if tr == VisTransition::Show {
+        self.fold = next;
+        if tr == FoldTransition::Unfold {
             self.focus_search = !self.in_detail();
         }
         tr
@@ -756,24 +759,21 @@ mod tests {
     }
 
     #[test]
-    fn visibility_machine() {
-        let v = Visibility::Visible;
-        assert_eq!(v.toggle(), (Visibility::Hidden, VisTransition::Hide));
+    fn fold_machine() {
+        let v = Fold::Unfolded;
+        assert_eq!(v.toggle(), (Fold::Folded, FoldTransition::Fold));
         assert_eq!(
-            Visibility::Hidden.toggle(),
-            (Visibility::Visible, VisTransition::Show)
+            Fold::Folded.toggle(),
+            (Fold::Unfolded, FoldTransition::Unfold)
         );
-        assert_eq!(v.show(), (Visibility::Visible, VisTransition::None));
-        assert_eq!(
-            Visibility::Hidden.hide(),
-            (Visibility::Hidden, VisTransition::None)
-        );
+        assert_eq!(v.unfold(), (Fold::Unfolded, FoldTransition::None));
+        assert_eq!(Fold::Folded.fold(), (Fold::Folded, FoldTransition::None));
         let mut s = AppState::new(false);
         assert!(!s.focus_search);
-        assert_eq!(s.set_visibility(Visibility::Visible), VisTransition::Show);
+        assert_eq!(s.set_fold(Fold::Unfolded), FoldTransition::Unfold);
         assert!(s.focus_search);
-        assert_eq!(s.set_visibility(Visibility::Visible), VisTransition::None);
-        assert_eq!(s.set_visibility(Visibility::Hidden), VisTransition::Hide);
+        assert_eq!(s.set_fold(Fold::Unfolded), FoldTransition::None);
+        assert_eq!(s.set_fold(Fold::Folded), FoldTransition::Fold);
     }
 
     #[test]
@@ -852,8 +852,8 @@ mod tests {
         assert!(s.focus_search);
         assert_eq!(
             s.handle_key(NavKey::Esc, &b),
-            Action::Hide,
-            "Esc on the list hides"
+            Action::Fold,
+            "Esc on the list folds"
         );
     }
 

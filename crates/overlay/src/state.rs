@@ -458,6 +458,8 @@ pub struct AppState {
     pub attribution: Option<String>,
     /// The pack has NPC schedules, so NPC cards get the "Where now?" panel.
     pub has_schedules: bool,
+    /// The pack has pictures: result rows leave room for them.
+    pub has_images: bool,
     /// The "Choose a game" screen is showing.
     pub picking: bool,
     /// Highlighted row on the "Choose a game" screen.
@@ -487,6 +489,7 @@ impl AppState {
             pack_label: None,
             attribution: None,
             has_schedules: false,
+            has_images: false,
             picking: false,
             game_sel: 0,
             fold: Fold::from_bool(unfolded),
@@ -501,7 +504,10 @@ impl AppState {
         self.unreviewed = matches!(backend.meta("review_status"), Ok(Some(s)) if s == "unreviewed");
         self.pack_label = backend.meta("game_name").ok().flatten();
         self.attribution = backend.meta("attribution").ok().flatten();
-        self.has_schedules = matches!(backend.meta("schedule_rule_count"), Ok(Some(n)) if n.parse().is_ok_and(|n: u64| n > 0));
+        let positive =
+            |key| matches!(backend.meta(key), Ok(Some(n)) if n.parse().is_ok_and(|n: u64| n > 0));
+        self.has_schedules = positive("schedule_rule_count");
+        self.has_images = positive("image_count");
     }
 
     pub fn in_detail(&self) -> bool {
@@ -920,6 +926,7 @@ mod tests {
         assert!(s.unreviewed);
         assert_eq!(s.pack_label.as_deref(), Some("Stardew Valley"));
         assert!(s.has_schedules);
+        assert!(s.has_images);
         assert!(s.attribution.is_some());
     }
 

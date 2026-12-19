@@ -494,6 +494,27 @@ pub fn build(cfg: &BuildConfig) -> Result<BuildOutcome, BuildError> {
     write_file(&report_md, &report.to_markdown()).map_err(|e| io(&report_md, e))?;
     write_file(&report_json, &pretty(&report)).map_err(|e| io(&report_json, e))?;
 
+    // 7. Pictures: a page's picture goes to the card named like the page.
+    let images = cfg.staging_dir.join("images");
+    if images.is_dir() {
+        std::fs::remove_dir_all(&images).map_err(|e| io(&images, e))?;
+    }
+    for page in cached_npcs.iter().chain(&cached_items) {
+        let Ok(bytes) = std::fs::read(crate::wiki::image_cache_path(&cfg.cache_dir, &page.title))
+        else {
+            continue;
+        };
+        let card = pack.entities.iter().find(|e| {
+            e.provenance.source_url == page.source_url
+                && e.name.eq_ignore_ascii_case(&page.resolved_title)
+        });
+        if let Some(e) = card {
+            std::fs::create_dir_all(&images).map_err(|e| io(&images, e))?;
+            let dest = images.join(oa_core::pack::image_file_name(&e.id));
+            std::fs::write(&dest, bytes).map_err(|e| io(&dest, e))?;
+        }
+    }
+
     Ok(BuildOutcome {
         pack,
         report,

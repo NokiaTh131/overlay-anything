@@ -149,3 +149,54 @@ mod tests {
         assert_eq!(sanitize_title("../x"), "~2E~2E~2Fx");
     }
 }
+
+/// Longest side of a picture stored in a pack, in pixels.
+pub const THUMB_SIZE: u32 = 64;
+
+/// Decode a PNG or WebP picture and re-encode it as a PNG no larger than
+/// [`THUMB_SIZE`] on its longest side (smaller pictures keep their size).
+pub fn thumbnail_png(bytes: &[u8]) -> Result<Vec<u8>, String> {
+    let img = image::load_from_memory(bytes).map_err(|e| e.to_string())?;
+    let img = if img.width().max(img.height()) > THUMB_SIZE {
+        img.resize(
+            THUMB_SIZE,
+            THUMB_SIZE,
+            image::imageops::FilterType::Lanczos3,
+        )
+    } else {
+        img
+    };
+    let mut out = std::io::Cursor::new(Vec::new());
+    img.write_to(&mut out, image::ImageFormat::Png)
+        .map_err(|e| e.to_string())?;
+    Ok(out.into_inner())
+}
+
+/// Write `bytes` as a thumbnail for entity `id` into `dir` (see
+/// `oa_core::pack::image_file_name`).
+pub fn save_thumbnail(dir: &std::path::Path, id: &str, bytes: &[u8]) -> Result<(), String> {
+    let png = thumbnail_png(bytes)?;
+    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    std::fs::write(dir.join(oa_core::pack::image_file_name(id)), png).map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod thumb_tests {
+    #[test]
+    fn shrinks_large_pictures_and_keeps_small_ones() {
+        let encode = |w, h| {
+            let mut out = std::io::Cursor::new(Vec::new());
+            image::RgbaImage::new(w, h)
+                .write_to(&mut out, image::ImageFormat::Png)
+                .unwrap();
+            out.into_inner()
+        };
+        let big =
+            image::load_from_memory(&super::thumbnail_png(&encode(128, 96)).unwrap()).unwrap();
+        assert_eq!((big.width(), big.height()), (64, 48));
+        let small =
+            image::load_from_memory(&super::thumbnail_png(&encode(48, 48)).unwrap()).unwrap();
+        assert_eq!((small.width(), small.height()), (48, 48));
+        assert!(super::thumbnail_png(b"not a picture").is_err());
+    }
+}

@@ -46,8 +46,11 @@ Each entry: the decision, the alternatives considered, and why. Grouped by area.
      hidden). winit already depends on x11rb, so no new crate enters the build.
    * `jsonschema` 0.66, default features off (pipeline): JSON Schema 2020-12 validation
      with an offline registry; the pipeline must reject schema-invalid facts.
-   * `ureq` 3 with rustls (pipeline): small blocking HTTP client for ~130 polite
-     requests; no async runtime.
+   * The pipeline downloads with the system `curl` (v0.3; was `ureq`): the Stardew
+     wiki's Cloudflare answers 403 to HTTP/1.1 clients and ureq has no HTTP/2.
+     curl ships with Windows 10+, Linux and macOS.
+   * `image` 0.25 (png + webp, pipeline; png, overlay): pictures. The overlay
+     already had it through eframe.
    * `criterion` 0.8, default features off (dev-only, core): the spec's benchmark tool.
    * Not used: `clap` (hand-rolled argument parsing in all three binaries: a few flags,
      faster build, smaller binary), `strsim`/`nucleo` (own ~40-line Damerau-Levenshtein),
@@ -177,6 +180,14 @@ Each entry: the decision, the alternatives considered, and why. Grouped by area.
     pinned commit (curation CC BY-NC-SA 4.0; game data owned by Nippon Ichi), so
     the pack is personal-use only, git-ignored, and every fact links its page.
     Gifts map to Likes/Dislikes (the game has two levels).
+
+21e. **Pictures (v0.3).** Packs carry small PNGs (longest side 64 px) in an
+    `images` table keyed by entity id; `image_count` meta tells the overlay to
+    leave a 32 px icon column. Stardew: each npc/item page's main picture from
+    the wiki (`prop=pageimages`), given to the entity named like the page.
+    Village in the Shade: the guide's item icons; recipes reuse their dish's
+    icon. Pictures are game art (ConcernedApe, Nippon Ichi): packs with them are
+    for personal use, and `data/*/images/` is git-ignored.
 
 21. **Starts visible by default** (`--start-hidden` to start asleep) so a first-time user
     sees the window and learns the hotkey.

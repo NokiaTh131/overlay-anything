@@ -10,6 +10,10 @@ pub trait Backend {
     fn relations(&self, id: &str) -> Result<Vec<RelationView>>;
     fn where_is(&self, npc: &str, q: &WhereIsQuery) -> Result<Option<WhereIs>>;
     fn meta(&self, key: &str) -> Result<Option<String>>;
+    /// PNG picture of an entity, if the pack has one.
+    fn image(&self, _id: &str) -> Result<Option<Vec<u8>>> {
+        Ok(None)
+    }
 }
 
 impl Backend for Pack {
@@ -27,6 +31,9 @@ impl Backend for Pack {
     }
     fn meta(&self, key: &str) -> Result<Option<String>> {
         Pack::meta(self, key)
+    }
+    fn image(&self, id: &str) -> Result<Option<Vec<u8>>> {
+        Pack::image(self, id)
     }
 }
 
@@ -201,6 +208,7 @@ pub mod fake {
                 "game_name" => Some("Stardew Valley".into()),
                 "pack_version" => Some("0.1.0".into()),
                 "schedule_rule_count" => Some("3".into()),
+                "image_count" => Some("12".into()),
                 "attribution" => Some("Example attribution".into()),
                 _ => None,
             })

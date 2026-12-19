@@ -18,7 +18,7 @@ oa-core = { path = "../core" }
 serde.workspace = true
 serde_json.workspace = true
 jsonschema = { version = "0.66", default-features = false }
-ureq = { version = "3", default-features = false, features = ["rustls"] }
+image = { version = "0.25", default-features = false, features = ["png", "webp"] }
 
 [dev-dependencies]
 rusqlite.workspace = true

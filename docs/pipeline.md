@@ -31,7 +31,7 @@ local build artefacts (not meant to be committed).
 
 | command | what it does |
 |---|---|
-| `oa-pipeline fetch --game stardew [--scope FILE] [--refresh]` | Downloads every page listed in `data/stardew/scope.json` into `cache/wiki/`. Cached pages are not requested again unless `--refresh`. |
+| `oa-pipeline fetch --game stardew [--scope FILE] [--refresh]` | Downloads every page listed in `data/stardew/scope.json` into `cache/wiki/`, plus each villager and item page's main picture into `cache/wiki/images/`. Cached pages and pictures are not requested again unless `--refresh`. Needs `curl` on the PATH. `build` puts pictures in `staging/<game>/images/`, `approve` copies them to `data/<game>/images/`, and `compile` stores them in the pack. |
 | `oa-pipeline build --game stardew [--scope FILE]` | Cached wiki pages + seed files → extract → validate each fact → merge → diff against the approved pack → `staging/stardew/`. Prints a summary. Exit 1 if the assembled pack is invalid. |
 | `oa-pipeline approve --game stardew --reviewer <name>` | Re-validates `staging/stardew/pack.json`, sets `review_status: "approved"`, writes `data/stardew/pack.json` and appends a line (time, reviewer, counts) to `data/stardew/approvals.jsonl`. Refuses without `--reviewer`. |
 | `oa-pipeline compile --input <pack.json> --out <file.sqlite> [--allow-unreviewed]` | Validates the pack (schema + integrity) and writes the SQLite pack with `oa_core::pack::compile`. Refuses `unreviewed` packs without the flag. |
@@ -53,7 +53,7 @@ cargo run -p oa-pipeline -- compile --input data/stardew/pack.json --out stardew
 
 | module | role |
 |---|---|
-| `wiki` | MediaWiki API client behind the `HttpGet` trait (real impl: `ureq` 3 + rustls). |
+| `wiki` | MediaWiki API client behind the `HttpGet` trait (real impl: the system `curl`, for HTTP/2). |
 | `parse` | Small wikitext parser + deterministic extractors. |
 | `llm` | `LlmExtractor` trait, `DisabledLlm`, `MockLlm`, output parsing/validation. |
 | `seed` | Reads and expands seed/candidate files (`docs/seed-format.md`). |

@@ -18,6 +18,8 @@ wgpu = ["eframe/wgpu"]
 oa-core = { path = "../core" }
 eframe = { version = "0.38", default-features = false, features = ["default_fonts", "x11", "wayland"] }
 serde_json.workspace = true
+# Already built for eframe; decodes the pack's PNG pictures.
+image = { version = "0.25", default-features = false, features = ["png"] }
 
 # Linux: our own blocking X11 key grab (global-hotkey 0.11 polls every 50 ms there).
 # winit already links x11rb 0.13, so this adds no new crate.

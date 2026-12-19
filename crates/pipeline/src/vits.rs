@@ -27,6 +27,14 @@ const CONFIDENCE: f32 = 0.9;
 #[derive(Debug, Default)]
 pub struct ImportReport {
     pub skipped: Vec<String>,
+    /// (pack entity id, guide item id) for every picture the entity can use.
+    pub icons: Vec<(String, String)>,
+}
+
+/// The guide's icon for an item id, if it has one.
+pub fn icon_path(repo: &Path, item_id: &str) -> std::path::PathBuf {
+    repo.join("public/icons/generated/items")
+        .join(format!("{item_id}.webp"))
 }
 
 fn read(path: &Path) -> Result<Value, String> {
@@ -149,6 +157,7 @@ pub fn import(repo: &Path) -> Result<(PackDoc, ImportReport), String> {
             continue;
         };
         let id = format!("item:{}", short_id(src, "ITEM_ID_"));
+        report.icons.push((id.clone(), src.to_string()));
         let mut ext = Map::new();
         ext.insert(
             "category".into(),
@@ -324,6 +333,10 @@ pub fn import(repo: &Path) -> Result<(PackDoc, ImportReport), String> {
                     None => ok = false,
                 }
             }
+            // Recipes show their dish's icon, as the guide does.
+            report
+                .icons
+                .push((id.clone(), s(&r["output"], "item_id").to_string()));
             match item(s(&r["output"], "item_id")) {
                 Some((obj, _)) => push(Predicate::Produces, obj, Value::Null),
                 None => ok = false,
@@ -545,6 +558,13 @@ mod tests {
         assert_eq!(sold[0].data["price"], 20);
         assert_eq!(sold[0].data["conditions"], json!(["From summer of Year 1"]));
         assert!(report.skipped.iter().any(|s| s.contains("ITEM_ID_MISSING")));
+        assert!(report
+            .icons
+            .contains(&("item:crops_carrot".into(), "ITEM_ID_CROPS_CARROT".into())));
+        assert!(report
+            .icons
+            .iter()
+            .any(|(id, src)| id.starts_with("recipe:") && src == "ITEM_ID_COOKING_001"));
         assert!(report.skipped.iter().any(|s| s.contains("无名")));
     }
 }

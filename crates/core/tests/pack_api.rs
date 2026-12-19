@@ -213,3 +213,28 @@ fn pack_is_read_only() {
     drop(p);
     assert_eq!(std::fs::metadata(&t.0).unwrap().modified().unwrap(), meta);
 }
+
+#[test]
+fn images_are_stored_by_entity_id() {
+    let doc = common::small_doc();
+    let tmp = common::compile_temp(&doc, "images");
+    let id = doc.entities[0].id.clone();
+    let dir = tmp.0.with_extension("images");
+    std::fs::create_dir_all(&dir).unwrap();
+    let png = b"\x89PNG\r\n\x1a\nfake".to_vec();
+    std::fs::write(dir.join(oa_core::pack::image_file_name(&id)), &png).unwrap();
+    std::fs::write(dir.join("npc__not_in_pack.png"), &png).unwrap();
+    std::fs::write(
+        dir.join(oa_core::pack::image_file_name(&doc.entities[1].id)),
+        b"GIF89a",
+    )
+    .unwrap();
+    let n = oa_core::pack::add_images(&doc, &tmp.0, &dir).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+    assert_eq!(n, 1, "only the PNG of a known entity");
+    let p = Pack::open(&tmp.0).unwrap();
+    assert_eq!(p.image(&id).unwrap(), Some(png));
+    assert_eq!(p.image(&doc.entities[1].id).unwrap(), None);
+    assert_eq!(p.meta("image_count").unwrap().as_deref(), Some("1"));
+    assert_eq!(oa_core::pack::image_file_name("item:a/b"), "item__a--b.png");
+}

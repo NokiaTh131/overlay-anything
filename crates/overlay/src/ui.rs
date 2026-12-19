@@ -527,6 +527,9 @@ fn list(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
 
     let scroll = std::mem::take(&mut st.scroll_to_selected);
     let mut clicked = None;
+    // With pictures, names move right of a 32 px icon column.
+    let text_x = if st.has_images { 64.0 } else { 24.0 };
+    let ctx = ui.ctx().clone();
     let hints_h = 22.0;
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
@@ -541,17 +544,24 @@ fn list(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
                     let p = ui.painter();
                     row_background(p, rect, selected, row.hovered());
                     let chip_w = chip(p, rect.right_center() - Vec2::new(6.0, 0.0), hit.kind);
-                    let text_w = (width - 24.0 - chip_w - 14.0).max(40.0);
+                    let text_w = (width - text_x - chip_w - 14.0).max(40.0);
+                    if let Some(tex) = picture(&ctx, st, backend, &hit.id) {
+                        let icon = Rect::from_min_size(
+                            rect.left_top() + Vec2::new(24.0, 8.0),
+                            Vec2::splat(32.0),
+                        );
+                        paint_picture(p, &tex, icon);
+                    }
                     let name = truncated(&hit.name, FontId::proportional(ROW), INK, text_w);
                     p.galley(
-                        rect.left_top() + Vec2::new(24.0, 6.0),
+                        rect.left_top() + Vec2::new(text_x, 6.0),
                         p.layout_job(name),
                         INK,
                     );
                     if let Some(s) = &hit.summary {
                         let sum = truncated(s, FontId::proportional(META), INK_SOFT, text_w);
                         p.galley(
-                            rect.left_top() + Vec2::new(24.0, 27.0),
+                            rect.left_top() + Vec2::new(text_x, 27.0),
                             p.layout_job(sum),
                             INK_SOFT,
                         );
@@ -571,6 +581,58 @@ fn list(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
         st.click_result(i, backend);
         ui.ctx().request_repaint(); // the state changed after drawing: show it
     }
+}
+
+/// Decoded pictures by "<game>\0<entity id>"; `None` = the pack has none.
+type Pictures = std::collections::HashMap<String, Option<egui::TextureHandle>>;
+
+/// The entity's picture as a texture, decoded once and then cached.
+fn picture(
+    ctx: &egui::Context,
+    st: &AppState,
+    backend: &dyn Backend,
+    id: &str,
+) -> Option<egui::TextureHandle> {
+    if !st.has_images {
+        return None;
+    }
+    let key = format!("{}\0{id}", st.pack_label.as_deref().unwrap_or(""));
+    let cache = egui::Id::unique("oa_pictures");
+    if let Some(hit) = ctx.data_mut(|d| {
+        d.get_temp_mut_or_default::<Pictures>(cache)
+            .get(&key)
+            .cloned()
+    }) {
+        return hit;
+    }
+    let tex = backend
+        .image(id)
+        .ok()
+        .flatten()
+        .and_then(|png| image::load_from_memory(&png).ok())
+        .map(|img| {
+            let rgba = img.to_rgba8();
+            let size = [rgba.width() as usize, rgba.height() as usize];
+            let pixels = egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw());
+            ctx.load_texture(key.clone(), pixels, egui::TextureOptions::LINEAR)
+        });
+    ctx.data_mut(|d| {
+        let map = d.get_temp_mut_or_default::<Pictures>(cache);
+        if map.len() >= 512 {
+            map.clear(); // keeps texture memory small over a long session
+        }
+        map.insert(key, tex.clone());
+    });
+    tex
+}
+
+/// Draw `tex` fitted (aspect kept) and centred in `rect`.
+fn paint_picture(p: &egui::Painter, tex: &egui::TextureHandle, rect: Rect) {
+    let size = tex.resolution_vec2();
+    let scale = (rect.width() / size.x).min(rect.height() / size.y);
+    let fitted = Rect::from_center_size(rect.center(), size * scale);
+    let uv = Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
+    p.image(tex.id(), fitted, uv, Color32::WHITE);
 }
 
 fn key_hints(ui: &mut egui::Ui) {
@@ -621,6 +683,9 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
     let unreviewed = st.unreviewed;
     let has_schedules = st.has_schedules;
     let attribution = st.attribution.clone();
+    let tex = st
+        .current_detail()
+        .and_then(|d| picture(ui.ctx(), st, backend, &d.entity.id));
     // Split borrows: the detail is read-only, the where-now inputs are edited.
     let AppState {
         stack,
@@ -645,7 +710,14 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
         });
     });
     ui.add_space(4.0);
-    ui.add(egui::Label::new(strong(&d.entity.name, TITLE, INK)).wrap());
+    ui.horizontal(|ui| {
+        if let Some(tex) = &tex {
+            let (rect, _) = ui.allocate_exact_size(Vec2::splat(48.0), Sense::hover());
+            paint_picture(ui.painter(), tex, rect);
+            ui.add_space(4.0);
+        }
+        ui.add(egui::Label::new(strong(&d.entity.name, TITLE, INK)).wrap());
+    });
     red_rule(ui);
     // CJK aliases stay searchable but the bundled fonts can't draw them.
     let aliases: Vec<&str> = d

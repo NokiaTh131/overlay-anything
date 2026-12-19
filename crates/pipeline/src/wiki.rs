@@ -5,6 +5,8 @@
 //! * At most ~1 request per second (injectable [`Clock`] so tests don't sleep).
 //! * Every page is cached as `cache/wiki/<sanitised title>.json` with its
 //!   `retrieved_at`; a cache hit makes no request (unless `refresh`).
+//! * Each page's main picture (`prop=pageimages`, a 64 px thumbnail) is cached
+//!   as `cache/wiki/images/<sanitised title>.png`, also at ~1 request/second.
 //! * Generic User-Agent, no personal information.
 
 use crate::util::{page_url, percent_encode, rfc3339_utc, sanitize_title, write_file};
@@ -44,43 +46,45 @@ impl std::error::Error for WikiError {}
 pub trait HttpGet {
     /// GET `url`, return the body of a 2xx response.
     fn get(&self, url: &str) -> Result<String, WikiError>;
+    /// GET `url` as raw bytes (pictures).
+    fn get_bytes(&self, url: &str) -> Result<Vec<u8>, WikiError> {
+        self.get(url).map(String::into_bytes)
+    }
 }
 
-/// Real transport (ureq 3, rustls).
-pub struct UreqHttp {
-    agent: ureq::Agent,
-}
+/// Real transport: runs `curl` (built into Windows 10+, Linux and macOS).
+/// The Stardew wiki's Cloudflare answers 403 to HTTP/1.1 clients, and curl
+/// speaks HTTP/2.
+#[derive(Default)]
+pub struct CurlHttp;
 
-impl UreqHttp {
+impl CurlHttp {
     pub fn new() -> Self {
-        let config = ureq::Agent::config_builder()
-            .user_agent(USER_AGENT)
-            .timeout_global(Some(Duration::from_secs(60)))
-            .build();
-        UreqHttp {
-            agent: ureq::Agent::new_with_config(config),
-        }
+        CurlHttp
     }
 }
 
-impl Default for UreqHttp {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-impl HttpGet for UreqHttp {
+impl HttpGet for CurlHttp {
     fn get(&self, url: &str) -> Result<String, WikiError> {
-        let mut resp = self
-            .agent
-            .get(url)
-            .call()
-            .map_err(|e| WikiError::Http(e.to_string()))?;
-        resp.body_mut()
-            .with_config()
-            .limit(64 * 1024 * 1024)
-            .read_to_string()
-            .map_err(|e| WikiError::Http(e.to_string()))
+        String::from_utf8(self.get_bytes(url)?).map_err(|e| WikiError::Http(e.to_string()))
+    }
+
+    fn get_bytes(&self, url: &str) -> Result<Vec<u8>, WikiError> {
+        // URLs include picture links the wiki returned: only plain https.
+        if !url.starts_with("https://") {
+            return Err(WikiError::Http(format!("refusing non-https URL {url}")));
+        }
+        let out = std::process::Command::new("curl")
+            .args(["--silent", "--show-error", "--fail", "--location"])
+            .args(["--max-time", "60", "--max-filesize", "67108864"])
+            .args(["--user-agent", USER_AGENT, "--", url])
+            .output()
+            .map_err(|e| WikiError::Http(format!("could not run curl: {e}")))?;
+        if !out.status.success() {
+            let err = String::from_utf8_lossy(&out.stderr);
+            return Err(WikiError::Http(format!("{} ({url})", err.trim())));
+        }
+        Ok(out.stdout)
     }
 }
 
@@ -200,6 +204,78 @@ impl<'a> WikiClient<'a> {
         cache_path(&self.cache_dir, title)
     }
 
+    /// Fetch the main picture of every title that has one (cache first).
+    /// Pages without a picture, or whose picture won't decode, are listed in
+    /// `missing`; they are asked about again on the next run.
+    pub fn fetch_images(&mut self, titles: &[String]) -> Result<FetchReport, WikiError> {
+        let mut report = FetchReport::default();
+        let mut todo: Vec<String> = Vec::new();
+        for t in titles {
+            if !self.refresh && image_cache_path(&self.cache_dir, t).is_file() {
+                report.cache_hits.push(t.clone());
+            } else if !todo.contains(t) {
+                todo.push(t.clone());
+            }
+        }
+        for batch in todo.chunks(MAX_BATCH) {
+            self.limiter.wait(self.clock);
+            let joined = batch
+                .iter()
+                .map(|t| t.replace('_', " "))
+                .collect::<Vec<_>>()
+                .join("|");
+            let url = format!(
+                "{}?action=query&prop=pageimages&piprop=thumbnail&pithumbsize={}&pilicense=any&pilimit=max&redirects=1&format=json&formatversion=2&titles={}",
+                self.api_url,
+                crate::util::THUMB_SIZE,
+                percent_encode(&joined)
+            );
+            let body = self.http.get(&url)?;
+            report.requests += 1;
+            let v: Value =
+                serde_json::from_str(&body).map_err(|e| WikiError::Json(e.to_string()))?;
+            if let Some(err) = v.get("error") {
+                return Err(WikiError::Api(err.to_string()));
+            }
+            let q = v.get("query").cloned().unwrap_or(Value::Null);
+            let aliases = title_aliases(&q);
+            let thumbs: HashMap<&str, &str> = q
+                .get("pages")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(|p| {
+                    Some((
+                        p["title"].as_str()?,
+                        p.pointer("/thumbnail/source")?.as_str()?,
+                    ))
+                })
+                .collect();
+            for t in batch {
+                let Some(src) = thumbs.get(resolve_title(&aliases, t).as_str()) else {
+                    report.missing.push(t.clone());
+                    continue;
+                };
+                self.limiter.wait(self.clock);
+                let bytes = self.http.get_bytes(src)?;
+                report.requests += 1;
+                match crate::util::thumbnail_png(&bytes) {
+                    Ok(png) => {
+                        let path = image_cache_path(&self.cache_dir, t);
+                        if let Some(dir) = path.parent() {
+                            std::fs::create_dir_all(dir)
+                                .map_err(|e| WikiError::Io(e.to_string()))?;
+                        }
+                        std::fs::write(&path, png).map_err(|e| WikiError::Io(e.to_string()))?;
+                        report.fetched.push(t.clone());
+                    }
+                    Err(_) => report.missing.push(t.clone()),
+                }
+            }
+        }
+        Ok(report)
+    }
+
     /// Fetch every title (cache first), writing new pages to the cache.
     pub fn fetch_pages(&mut self, titles: &[String]) -> Result<FetchReport, WikiError> {
         let mut report = FetchReport::default();
@@ -269,13 +345,7 @@ impl<'a> WikiClient<'a> {
                 return Err(WikiError::Api(err.to_string()));
             }
             let q = v.get("query").cloned().unwrap_or(Value::Null);
-            for key in ["normalized", "redirects"] {
-                for m in q.get(key).and_then(Value::as_array).into_iter().flatten() {
-                    if let (Some(f), Some(t)) = (m["from"].as_str(), m["to"].as_str()) {
-                        aliases.insert(f.to_string(), t.to_string());
-                    }
-                }
-            }
+            aliases.extend(title_aliases(&q));
             for p in q
                 .get("pages")
                 .and_then(Value::as_array)
@@ -319,13 +389,7 @@ impl<'a> WikiClient<'a> {
         }
         let mut out = HashMap::new();
         for t in titles {
-            let mut resolved = t.replace('_', " ");
-            for _ in 0..4 {
-                match aliases.get(&resolved) {
-                    Some(n) => resolved = n.clone(),
-                    None => break,
-                }
-            }
+            let resolved = resolve_title(&aliases, t);
             if let Some((ts, text)) = by_resolved.get(&resolved) {
                 out.insert(
                     t.clone(),
@@ -342,6 +406,43 @@ impl<'a> WikiClient<'a> {
         }
         Ok(out)
     }
+}
+
+/// MediaWiki's `normalized` and `redirects` lists as from -> to.
+fn title_aliases(query: &Value) -> HashMap<String, String> {
+    let mut aliases = HashMap::new();
+    for key in ["normalized", "redirects"] {
+        for m in query
+            .get(key)
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            if let (Some(f), Some(t)) = (m["from"].as_str(), m["to"].as_str()) {
+                aliases.insert(f.to_string(), t.to_string());
+            }
+        }
+    }
+    aliases
+}
+
+/// The title MediaWiki answered for a requested title.
+fn resolve_title(aliases: &HashMap<String, String>, title: &str) -> String {
+    let mut resolved = title.replace('_', " ");
+    for _ in 0..4 {
+        match aliases.get(&resolved) {
+            Some(n) => resolved = n.clone(),
+            None => break,
+        }
+    }
+    resolved
+}
+
+/// Where a page's picture is cached.
+pub fn image_cache_path(cache_dir: &Path, title: &str) -> PathBuf {
+    cache_dir
+        .join("images")
+        .join(format!("{}.png", sanitize_title(title)))
 }
 
 pub fn cache_path(cache_dir: &Path, title: &str) -> PathBuf {

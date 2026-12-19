@@ -178,3 +178,46 @@ fn user_agent_is_generic() {
         "overlay-anything-pipeline/0.1 (+open-source data tool)"
     );
 }
+
+#[test]
+fn page_pictures_are_fetched_shrunk_and_cached() {
+    struct Pics(RefCell<Vec<String>>);
+    impl HttpGet for Pics {
+        fn get(&self, url: &str) -> Result<String, WikiError> {
+            self.0.borrow_mut().push(url.to_string());
+            Ok(
+                r#"{"query":{"normalized":[{"from":"parsnip","to":"Parsnip"}],"pages":[
+                {"title":"Parsnip","thumbnail":{"source":"https://img.test/Parsnip.png"}},
+                {"title":"Abigail"}]}}"#
+                    .into(),
+            )
+        }
+        fn get_bytes(&self, url: &str) -> Result<Vec<u8>, WikiError> {
+            self.0.borrow_mut().push(url.to_string());
+            let mut out = std::io::Cursor::new(Vec::new());
+            image::RgbaImage::new(96, 96)
+                .write_to(&mut out, image::ImageFormat::Png)
+                .unwrap();
+            Ok(out.into_inner())
+        }
+    }
+    let dir = temp_dir("wiki-pics");
+    let clock = FakeClock::default();
+    let http = Pics(RefCell::new(Vec::new()));
+    let mut client = WikiClient::new(&http, &clock, dir.clone());
+    let r = client
+        .fetch_images(&titles(&["parsnip", "Abigail"]))
+        .unwrap();
+    assert_eq!(r.fetched, titles(&["parsnip"]));
+    assert_eq!(r.missing, titles(&["Abigail"]));
+    assert!(http.0.borrow()[0].contains("prop=pageimages"));
+    let png = std::fs::read(oa_pipeline::wiki::image_cache_path(&dir, "parsnip")).unwrap();
+    assert_eq!(image::load_from_memory(&png).unwrap().width(), 64);
+    // Second run: the cached picture needs no request; the page without one is asked again.
+    http.0.borrow_mut().clear();
+    let r = client
+        .fetch_images(&titles(&["parsnip", "Abigail"]))
+        .unwrap();
+    assert_eq!(r.cache_hits, titles(&["parsnip"]));
+    assert_eq!(http.0.borrow().len(), 1);
+}

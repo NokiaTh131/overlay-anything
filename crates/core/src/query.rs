@@ -386,6 +386,18 @@ impl Pack {
         Ok(Pack { conn })
     }
 
+    /// PNG picture of an entity, if the pack has one. Packs built before
+    /// pictures existed have no `images` table; they simply have none.
+    pub fn image(&self, id: &str) -> Result<Option<Vec<u8>>> {
+        let Ok(mut st) = self
+            .conn
+            .prepare_cached("SELECT png FROM images WHERE id = ?1")
+        else {
+            return Ok(None);
+        };
+        Ok(st.query_row([id], |r| r.get(0)).optional()?)
+    }
+
     pub fn meta(&self, key: &str) -> Result<Option<String>> {
         let mut st = self
             .conn

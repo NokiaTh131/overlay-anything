@@ -79,7 +79,54 @@ CREATE TABLE festivals (
   confidence REAL NOT NULL
 ) WITHOUT ROWID;
 CREATE INDEX festivals_date ON festivals(season, day);
+
+-- Small PNG pictures (item icons, villager portraits), keyed by entity id.
+CREATE TABLE images (
+  id TEXT PRIMARY KEY,
+  png BLOB NOT NULL
+);
 "#;
+
+/// Largest picture accepted into a pack (thumbnails are a few KB).
+pub const MAX_IMAGE_BYTES: usize = 512 * 1024;
+
+/// File name of an entity's picture in a pack's `images/` folder:
+/// `item:parsnip` -> `item__parsnip.png` (`/` in sub-ids becomes `--`).
+pub fn image_file_name(id: &str) -> String {
+    format!("{}.png", id.replace(':', "__").replace('/', "--"))
+}
+
+/// True for bytes that start with the PNG signature.
+pub fn is_png(bytes: &[u8]) -> bool {
+    bytes.starts_with(b"\x89PNG\r\n\x1a\n")
+}
+
+/// Store pictures from `dir` (named by [`image_file_name`]) for the pack's
+/// entities into the pack at `path`. Returns how many were stored; files that
+/// are not PNG or too large are skipped.
+pub fn add_images(
+    doc: &PackDoc,
+    path: &std::path::Path,
+    dir: &std::path::Path,
+) -> Result<usize, CompileError> {
+    let conn = Connection::open(path)?;
+    let mut st = conn.prepare("INSERT OR REPLACE INTO images(id, png) VALUES (?1, ?2)")?;
+    let mut n = 0;
+    for e in &doc.entities {
+        let Ok(bytes) = std::fs::read(dir.join(image_file_name(&e.id))) else {
+            continue;
+        };
+        if is_png(&bytes) && bytes.len() <= MAX_IMAGE_BYTES {
+            st.execute(params![e.id, bytes])?;
+            n += 1;
+        }
+    }
+    conn.execute(
+        "INSERT OR REPLACE INTO meta(key, value) VALUES ('image_count', ?1)",
+        params![n.to_string()],
+    )?;
+    Ok(n)
+}
 
 #[derive(Debug)]
 pub enum CompileError {

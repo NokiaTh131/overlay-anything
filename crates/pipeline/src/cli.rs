@@ -13,7 +13,7 @@ use crate::build::{build, BuildConfig, Layout, Scope};
 use crate::llm::DisabledLlm;
 use crate::util::{now_rfc3339, write_file};
 use crate::validate::{validate_pack_value, Schemas};
-use crate::wiki::{SystemClock, UreqHttp, WikiClient};
+use crate::wiki::{CurlHttp, SystemClock, WikiClient};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -177,7 +177,7 @@ fn cmd_fetch(root: &Path, args: &Args) -> Result<(), CliError> {
     let scope_path = scope_arg(&l, args);
     let scope = Scope::load(&scope_path).map_err(failed)?;
     let titles = scope.all_titles();
-    let http = UreqHttp::new();
+    let http = CurlHttp::new();
     let clock = SystemClock::new();
     let mut client = WikiClient::new(&http, &clock, l.cache_dir());
     client.api_url = scope.api();
@@ -195,6 +195,16 @@ fn cmd_fetch(root: &Path, args: &Args) -> Result<(), CliError> {
     for m in &report.missing {
         println!("  missing on wiki: {m}");
     }
+    // Pictures only for the pages the build turns into cards.
+    let picture_titles: Vec<String> = scope.npcs.iter().chain(&scope.items).cloned().collect();
+    let pics = client.fetch_images(&picture_titles).map_err(failed)?;
+    println!(
+        "pictures: {} cache hits, {} fetched, {} pages without one, {} requests",
+        pics.cache_hits.len(),
+        pics.fetched.len(),
+        pics.missing.len(),
+        pics.requests
+    );
     Ok(())
 }
 
@@ -271,6 +281,11 @@ fn cmd_approve(root: &Path, args: &Args) -> Result<(), CliError> {
         &(serde_json::to_string_pretty(&doc).expect("json") + "\n"),
     )
     .map_err(failed)?;
+    let pictures = copy_images(
+        &l.staging_dir().join("images"),
+        &dest.with_file_name("images"),
+    )
+    .map_err(failed)?;
     let log = serde_json::json!({
         "approved_at": now_rfc3339(),
         "reviewer": reviewer,
@@ -279,6 +294,7 @@ fn cmd_approve(root: &Path, args: &Args) -> Result<(), CliError> {
         "relations": doc.relations.len(),
         "schedules": doc.schedules.len(),
         "festivals": doc.festivals.len(),
+        "pictures": pictures,
     });
     let log_path = l.data_dir().join("approvals.jsonl");
     let mut prev = std::fs::read_to_string(&log_path).unwrap_or_default();
@@ -290,6 +306,26 @@ fn cmd_approve(root: &Path, args: &Args) -> Result<(), CliError> {
         dest.display()
     );
     Ok(())
+}
+
+/// Replace `to` with the PNGs in `from` (none if `from` is missing). Returns the count.
+fn copy_images(from: &Path, to: &Path) -> std::io::Result<usize> {
+    if to.is_dir() {
+        std::fs::remove_dir_all(to)?;
+    }
+    let Ok(files) = std::fs::read_dir(from) else {
+        return Ok(0);
+    };
+    std::fs::create_dir_all(to)?;
+    let mut n = 0;
+    for f in files.flatten() {
+        let path = f.path();
+        if path.extension().is_some_and(|e| e == "png") {
+            std::fs::copy(&path, to.join(f.file_name()))?;
+            n += 1;
+        }
+    }
+    Ok(n)
 }
 
 fn cmd_compile(root: &Path, args: &Args) -> Result<(), CliError> {
@@ -311,10 +347,18 @@ fn cmd_compile(root: &Path, args: &Args) -> Result<(), CliError> {
     let doc = validate_pack_value(&schemas, &value)
         .map_err(|e| failed(format!("invalid pack:\n  {}", e.join("\n  "))))?;
     oa_core::pack::compile(&doc, &out).map_err(failed)?;
+    // Pictures live next to the pack JSON: <dir>/images/<id>.png.
+    let images = input.with_file_name("images");
+    let pictures = if images.is_dir() {
+        oa_core::pack::add_images(&doc, &out, &images).map_err(failed)?
+    } else {
+        0
+    };
     println!(
-        "compiled {} ({} entities, {}) -> {}",
+        "compiled {} ({} entities, {} pictures, {}) -> {}",
         input.display(),
         doc.entities.len(),
+        pictures,
         doc.review_status,
         out.display()
     );
@@ -339,10 +383,26 @@ fn cmd_import_vits(root: &Path, args: &Args) -> Result<(), CliError> {
     for s in &report.skipped {
         println!("[skip] {s}");
     }
+    // Pictures go next to pack.json, where `compile` looks for them.
+    let images = out.with_file_name("images");
+    if images.is_dir() {
+        std::fs::remove_dir_all(&images).map_err(failed)?;
+    }
+    let mut pictures = 0;
+    for (id, item_id) in &report.icons {
+        let Ok(bytes) = std::fs::read(crate::vits::icon_path(&repo, item_id)) else {
+            continue; // the guide has no icon for this item
+        };
+        match crate::util::save_thumbnail(&images, id, &bytes) {
+            Ok(()) => pictures += 1,
+            Err(e) => println!("[skip] picture for {id}: {e}"),
+        }
+    }
     println!(
-        "imported {} entities, {} relations ({} skipped) from commit {} -> {}",
+        "imported {} entities, {} relations, {} pictures ({} skipped) from commit {} -> {}",
         doc.entities.len(),
         doc.relations.len(),
+        pictures,
         report.skipped.len(),
         crate::vits::PINNED_COMMIT,
         out.display()

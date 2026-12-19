@@ -167,6 +167,9 @@ pub fn configure_context(ctx: &egui::Context) {
     ctx.all_styles_mut(|s| {
         s.spacing.item_spacing = Vec2::new(8.0, 6.0);
         s.spacing.button_padding = Vec2::new(10.0, 4.0);
+        // A solid scroll bar takes its own column, so it never covers right-aligned values.
+        s.spacing.scroll = egui::style::ScrollStyle::solid();
+        s.spacing.scroll.bar_outer_margin = 6.0;
         s.spacing.interact_size.y = 28.0;
         s.text_styles
             .insert(egui::TextStyle::Body, egui::FontId::proportional(14.5));

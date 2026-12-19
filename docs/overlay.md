@@ -35,9 +35,8 @@ The detail card shows name, kind, aliases, summary, every `ext` field as
 key/value rows (generic JSON rendering: nested objects become `Parent / Child`
 rows, arrays of scalars are comma-joined, anything else is compact JSON),
 relations grouped by label (`Loves`, `Sold at`, `Used in`... from
-`RelationView::label`) with their `data` on one line, and a provenance footer
-(source type, retrieval date, confidence, source URL, and an "unreviewed data"
-note when the pack's `review_status` meta is `unreviewed`).
+`RelationView::label`) with their `data` on one line. Provenance stays in the
+pack (every fact keeps its source URL) but is not shown on the card.
 
 NPC cards have a **Where now?** panel: season, day (1-28), time, weather,
 hearts (0-14, empty = not specified). Defaults: spring 1, 12:00, sun. Times

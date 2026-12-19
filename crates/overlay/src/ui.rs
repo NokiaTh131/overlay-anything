@@ -356,7 +356,7 @@ fn inverted_label(ui: &mut egui::Ui, s: &str, size: f32) {
 }
 
 /// A ruled box with an inverted label: "TIP" for key hints, "NOTE" for
-/// warnings, errors and unreviewed data.
+/// warnings and errors.
 fn boxed(ui: &mut egui::Ui, label: &str, msg: &str) {
     egui::Frame::new()
         .stroke(Stroke::new(LINE, INK))
@@ -748,9 +748,7 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
     let mut go_back = false;
     let mut open: Option<String> = None;
     let mut where_changed = false;
-    let unreviewed = st.unreviewed;
     let has_schedules = st.has_schedules;
-    let attribution = st.attribution.clone();
     let accent = rgb(st.accent);
     let tex = st
         .current_detail()
@@ -867,33 +865,6 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
             if let Some(e) = &d.relations_error {
                 ui.add_space(8.0);
                 boxed(ui, "NOTE", e);
-            }
-            ui.add_space(20.0);
-            let p = &d.entity.provenance;
-            sub_head(ui, "Source", None);
-            ui.add_space(4.0);
-            ui.label(text(
-                format!(
-                    "{} · {} · confidence {:.0}%",
-                    p.source_type.as_str(),
-                    p.retrieved_at,
-                    p.confidence * 100.0
-                ),
-                META,
-                INK_SOFT,
-            ));
-            ui.add(egui::Label::new(text(&p.source_url, META, INK_SOFT)).wrap());
-            if let Some(a) = &attribution {
-                ui.add(egui::Label::new(text(a, META, INK_SOFT)).wrap());
-            }
-            if unreviewed {
-                ui.add_space(10.0);
-                boxed(
-                    ui,
-                    "NOTE",
-                    "Unreviewed data: generated automatically and may contain mistakes. \
-                     Check the source before relying on it.",
-                );
             }
             ui.add_space(6.0);
         });

@@ -128,7 +128,7 @@ names the field that failed, for example `"subject" is a required property`.
 Fix the seed file and build again.
 
 To try a pack before reviewing it, compile the staging pack with
-`--allow-unreviewed`; the overlay then shows a NOTE on every card.
+`--allow-unreviewed`.
 
 ## 6. Load it
 

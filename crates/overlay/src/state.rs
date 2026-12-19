@@ -489,14 +489,10 @@ pub struct AppState {
     pub where_result: WhereNowResult,
     /// The inputs `where_result` was computed for (None = never).
     where_for: Option<(String, WhereNowInputs)>,
-    /// From pack meta `review_status`.
-    pub unreviewed: bool,
     /// Game name from pack meta (shown in the bar).
     pub pack_label: Option<String>,
     /// The loaded game's colour (RGB).
     pub accent: [u8; 3],
-    /// Pack meta `attribution` (shown under each card's source).
-    pub attribution: Option<String>,
     /// The pack has NPC schedules, so NPC cards get the "Where now?" panel.
     pub has_schedules: bool,
     /// The pack has pictures: result rows leave room for them.
@@ -526,10 +522,8 @@ impl AppState {
             where_now: WhereNowInputs::default(),
             where_result: WhereNowResult::Pending,
             where_for: None,
-            unreviewed: false,
             pack_label: None,
             accent: ACCENTS[0],
-            attribution: None,
             has_schedules: false,
             has_images: false,
             picking: false,
@@ -543,12 +537,10 @@ impl AppState {
 
     /// Read pack metadata once at startup.
     pub fn load_meta(&mut self, backend: &dyn Backend) {
-        self.unreviewed = matches!(backend.meta("review_status"), Ok(Some(s)) if s == "unreviewed");
         self.pack_label = backend.meta("game_name").ok().flatten();
         let game = backend.meta("game").ok().flatten();
         let id = game.as_deref().or(self.pack_label.as_deref()).unwrap_or("");
         self.accent = accent_rgb(id, backend.meta("accent").ok().flatten().as_deref());
-        self.attribution = backend.meta("attribution").ok().flatten();
         let positive =
             |key| matches!(backend.meta(key), Ok(Some(n)) if n.parse().is_ok_and(|n: u64| n > 0));
         self.has_schedules = positive("schedule_rule_count");
@@ -964,11 +956,10 @@ mod tests {
     }
 
     #[test]
-    fn meta_flags_unreviewed() {
+    fn meta_is_loaded() {
         let b = FakeBackend::sample();
         let mut s = AppState::new(true);
         s.load_meta(&b);
-        assert!(s.unreviewed);
         assert_eq!(s.pack_label.as_deref(), Some("Stardew Valley"));
         assert!(s.has_schedules);
         assert!(s.has_images);
@@ -979,7 +970,6 @@ mod tests {
             accent_rgb("stardew_valley", None),
             accent_rgb("village_in_the_shade", None)
         );
-        assert!(s.attribution.is_some());
     }
 
     #[test]

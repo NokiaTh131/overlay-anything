@@ -8,7 +8,7 @@ use crate::seed::load_seed_dir;
 use crate::util::{canon, write_file};
 use crate::validate::{FactKind, Schemas};
 use crate::wiki::{read_cached, CachedPage, DEFAULT_API, DEFAULT_WIKI_BASE};
-use oa_core::{PackDoc, SCHEMA_VERSION};
+use oa_core::{PackDoc, Predicate, SourceType, SCHEMA_VERSION};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::path::{Path, PathBuf};
@@ -255,6 +255,17 @@ fn push_extracted(
     notes.extend(ex.notes);
 }
 
+fn is_gift(r: &oa_core::Relation) -> bool {
+    matches!(
+        r.predicate,
+        Predicate::GiftLoves
+            | Predicate::GiftLikes
+            | Predicate::GiftNeutral
+            | Predicate::GiftDislikes
+            | Predicate::GiftHates
+    )
+}
+
 /// Run the whole build and write `staging/<game>/{pack.json,review-report.md,review-report.json}`.
 pub fn build(cfg: &BuildConfig) -> Result<BuildOutcome, BuildError> {
     let mut notes: Vec<String> = Vec::new();
@@ -399,7 +410,26 @@ pub fn build(cfg: &BuildConfig) -> Result<BuildOutcome, BuildError> {
     }));
 
     // 3. Validate per fact + merge.
-    let merged = merge(candidates, cfg.schemas);
+    let mut merged = merge(candidates, cfg.schemas);
+    // The wiki's gift list for a villager is complete: drop other sources' gifts for them.
+    let wiki_gifts: std::collections::HashSet<String> = merged
+        .relations
+        .iter()
+        .filter(|r| is_gift(r) && r.provenance.source_type == SourceType::WikiApi)
+        .map(|r| r.subject.clone())
+        .collect();
+    let before = merged.relations.len();
+    merged.relations.retain(|r| {
+        !(is_gift(r)
+            && r.provenance.source_type != SourceType::WikiApi
+            && wiki_gifts.contains(&r.subject))
+    });
+    if before > merged.relations.len() {
+        notes.push(format!(
+            "dropped {} non-wiki gift relations for villagers whose wiki page lists gifts",
+            before - merged.relations.len()
+        ));
+    }
     let meta = scope
         .pack
         .clone()

@@ -10,7 +10,7 @@
 //! from the build environment). They must be re-verified against live wikitext
 //! (see `docs/pipeline.md`).
 
-use crate::stardew::{category_from_wiki, Birthday, ItemExt, NpcExt};
+use crate::stardew::{category_from_wiki, Birthday, ItemCategory, ItemExt, NpcExt};
 use crate::util::slugify;
 use oa_core::{Season, Weather, Weekday};
 use serde_json::{json, Map, Value};
@@ -125,7 +125,23 @@ pub fn preprocess(src: &str) -> String {
     ] {
         s = s.replace(tag, "");
     }
-    replace_br(&s)
+    replace_br(&param_defaults(&s))
+}
+
+/// Template parameters with a default (`{{{1|Infobox cooking}}}`) -> the default,
+/// as the page renders when viewed directly.
+fn param_defaults(s: &str) -> String {
+    let mut s = s.to_string();
+    // Innermost first: the last `{{{` before the first `}}}`.
+    while let Some(end) = s.find("}}}") {
+        let Some(start) = s[..end].rfind("{{{") else {
+            break;
+        };
+        let inner = &s[start + 3..end];
+        let default = inner.split_once('|').map_or("", |(_, d)| d).to_string();
+        s.replace_range(start..end + 3, &default);
+    }
+    s
 }
 
 fn remove_between(s: &str, open: &str, close: &str) -> String {
@@ -347,6 +363,12 @@ fn inline_template_text(t: &Template) -> Option<String> {
                     if !v.trim().chars().all(|c| c.is_ascii_digit()) {
                         return Some(v);
                     }
+                }
+            }
+            // {{Season|Fall|13}} is a date: keep the day.
+            if k == "season" {
+                if let Some(day) = t.positional(1).map(plain_text) {
+                    return first().map(|s| format!("{s} {day}"));
                 }
             }
             first()
@@ -617,6 +639,22 @@ pub fn first_int(text: &str) -> Option<i64> {
 
 /// Lines of a list value: `<br>`-, newline- or comma-separated, plain text.
 fn list_items(nodes: &[Node]) -> Vec<String> {
+    // `{{NPC|Pierre|Father}}{{NPC|Caroline|Mother}}`: one item per template.
+    let only_templates = nodes.iter().all(|n| match n {
+        Node::Template(_) => true,
+        Node::Text(t) => t.trim().is_empty(),
+        Node::Link(_) => false,
+    });
+    if only_templates && nodes.iter().any(|n| matches!(n, Node::Template(_))) {
+        return nodes
+            .iter()
+            .filter_map(|n| match n {
+                Node::Template(t) => t.positional(0).map(|v| plain_text(v).trim().to_string()),
+                _ => None,
+            })
+            .filter(|s| !s.is_empty())
+            .collect();
+    }
     plain_text(nodes)
         .split(['\n', '•'])
         .flat_map(|l| l.split(", "))
@@ -715,7 +753,35 @@ fn gift_predicate(title: &str) -> Option<&'static str> {
 /// Item names listed in a gift section: icon/link templates (`{{name|X}}`) and
 /// article links, excluding headings' universal-taste references.
 fn gift_items(body: &str) -> Vec<String> {
-    let nodes = parse(body);
+    // Current pages list gifts in a table: an image cell, then the item's name cell.
+    let lines: Vec<&str> = body.lines().map(str::trim).collect();
+    let mut table_names: Vec<String> = Vec::new();
+    for pair in lines.windows(2) {
+        if pair[0].starts_with("|[[File:")
+            && pair[1].starts_with('|')
+            && !pair[1].contains("colspan")
+        {
+            if let Some(l) = links(&parse(&pair[1][1..]))
+                .into_iter()
+                .find(|l| l.is_article())
+            {
+                let name = l.page();
+                if !table_names.contains(&name) {
+                    table_names.push(name);
+                }
+            }
+        }
+    }
+    if !table_names.is_empty() {
+        return table_names;
+    }
+    // The "All universal ... (except X)" row (a colspan cell) names no gifts.
+    let body: String = body
+        .lines()
+        .filter(|l| !l.contains("colspan"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let nodes = parse(&body);
     let mut names: Vec<String> = Vec::new();
     let mut push = |s: String| {
         let s = s.trim().to_string();
@@ -812,10 +878,19 @@ pub fn extract_item(page_title: &str, wikitext: &str) -> Extracted {
         .map(|d| d as u32);
     let regrowth = ib.named_any(&["regrowth", "regrow"]).map(plain_text);
     let is_crop = grow_days.is_some() || ib.named_any(&["seed", "seeds"]).is_some();
-    let category_raw = ib
+    let mut category_raw = ib
         .named_any(&["category", "type"])
         .map(plain_text)
         .unwrap_or_default();
+    if category_raw.trim().is_empty() {
+        // Current infoboxes have no category; the kind of infobox or the lead
+        // sentence says it ("Infobox cooking"; "The Parsnip is a vegetable crop").
+        category_raw = if ib.key().contains("cooking") {
+            "cooking".into()
+        } else {
+            lead_sentence(wikitext)
+        };
+    }
     let category = category_from_wiki(&category_raw, is_crop);
     let seasons = ib
         .named_any(&["season", "seasons"])
@@ -856,13 +931,25 @@ pub fn extract_item(page_title: &str, wikitext: &str) -> Extracted {
         "name": name,
         "ext": crate::util::canon(&ext),
     }));
-    if category_raw.trim().is_empty() {
+    if category == ItemCategory::Other {
         out.notes.push(format!(
-            "{page_title}: no category in infobox; used {}",
+            "{page_title}: no category found; used {}",
             category.as_str()
         ));
     }
     out
+}
+
+/// First sentence of the article text after the infobox, as plain text.
+fn lead_sentence(wikitext: &str) -> String {
+    let body: Vec<Node> = parse(wikitext)
+        .into_iter()
+        .skip_while(|n| !matches!(n, Node::Template(_)))
+        .skip(1)
+        .collect();
+    let text = plain_text(&body);
+    let text = text.trim_start();
+    text.split(". ").next().unwrap_or("").to_string()
 }
 
 // ---------------------------------------------------------------------------

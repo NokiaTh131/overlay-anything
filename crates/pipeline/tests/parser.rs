@@ -158,3 +158,49 @@ fn sections_nest() {
     let gifts = &s[0];
     assert!(gifts.body.contains("===Hate===") && !gifts.body.contains("==Schedule=="));
 }
+
+/// Shapes copied from the live wiki (December 2026).
+#[test]
+fn current_wiki_formats() {
+    use oa_pipeline::parse::{extract_gifts, extract_item, extract_villager};
+    let v = extract_villager(
+        "Abigail",
+        "{{Infobox villager\n|birthday  = {{Season|Fall|13}}\n|address   = [[Pierre's General Store]]\n|family    = {{NPC|Pierre|Father}}{{NPC|Caroline|Mother}}\n|marriage  = Yes\n}}\n'''Abigail''' is a villager.",
+    );
+    let ext = &v.entities[0]["ext"];
+    assert_eq!(ext["birthday"]["day"], 13, "{v:?}");
+    assert_eq!(ext["family"], serde_json::json!(["Pierre", "Caroline"]));
+
+    let pizza = extract_item(
+        "Pizza",
+        "<onlyinclude>{{{{{1|Infobox cooking}}}\n|name = Pizza\n|sellprice = 300\n}}</onlyinclude>\n'''Pizza''' is a [[Cooking|cooked dish]].",
+    );
+    assert_eq!(pizza.entities[0]["ext"]["category"], "cooking", "{pizza:?}");
+    let parsnip = extract_item(
+        "Parsnip",
+        "{{Infobox\n|eng = Parsnip\n|sellprice = 35\n}}\nThe '''Parsnip''' is a [[Vegetables|vegetable]] [[Crops|crop]] that grows.",
+    );
+    assert_eq!(parsnip.entities[0]["ext"]["category"], "crop");
+    let gem = extract_item(
+        "Ruby",
+        "{{Infobox\n|eng = Ruby\n}}\nThe '''Ruby''' is a [[Minerals|gem]] found in the mines.",
+    );
+    assert_eq!(gem.entities[0]["ext"]["category"], "gem");
+
+    let gifts = extract_gifts(
+        "npc:alex",
+        "==Gifts==\n===Love===\n{|class=\"wikitable\"\n|-\n|[[File:Alex Happy.png|48px|center]]\n|colspan=\"4\"| All [[Friendship#Universal Loves|Universal Loves]]\n|-\n|[[File:Complete Breakfast.png|center]]\n|[[Complete Breakfast]]\n|{{Description|Complete Breakfast}}\n|[[Cooking]]\n|{{Name|Fried Egg|1}}{{Name|Milk|1}}\n|}\n",
+    );
+    let objs: Vec<&str> = gifts
+        .relations
+        .iter()
+        .map(|r| r["object"].as_str().unwrap())
+        .collect();
+    assert_eq!(objs, ["item:complete_breakfast"]);
+    // Only the universal row: the "except ..." links are not gifts.
+    let none = extract_gifts(
+        "npc:sam",
+        "==Gifts==\n===Neutral===\n{| class=\"wikitable\"\n|-\n| [[File:Sam.png|48px|center]]\n| colspan=\"3\"| All [[Fruits|Fruit]] (except [[Cactus Fruit]])\n|}\n",
+    );
+    assert!(none.relations.is_empty(), "{none:?}");
+}

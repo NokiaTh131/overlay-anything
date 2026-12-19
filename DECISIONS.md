@@ -189,6 +189,15 @@ Each entry: the decision, the alternatives considered, and why. Grouped by area.
     icon. Pictures are game art (ConcernedApe, Nippon Ichi): packs with them are
     for personal use, and `data/*/images/` is git-ignored.
 
+21f. **Stardew re-fetch from the live wiki (December 2026).** Wiki facts replace
+    the AI-written ones where the wiki has them; the AI seed data still fills what
+    no parser reads yet (schedules are prose that needs the LLM step; shops and
+    festivals have no extractor). A villager's wiki gift list is taken as
+    complete: other sources' gifts for that villager are dropped. Parser fixes
+    for the current wiki: `{{Season|Fall|13}}` dates, `{{NPC|..}}` family lists,
+    `{{{1|Infobox cooking}}}` pages, categories from the lead sentence, and gift
+    tables (image cell, then name cell; the "All universal" row names no gifts).
+
 21. **Starts visible by default** (`--start-hidden` to start asleep) so a first-time user
     sees the window and learns the hotkey.
 

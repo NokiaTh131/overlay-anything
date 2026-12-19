@@ -357,8 +357,20 @@ fn flatten_into(key: &str, v: &serde_json::Value, out: &mut Vec<(String, String)
                     .join(", "),
             ));
         }
+        // Entity ids (`location:pierres_general_store`) are links, not facts to read.
+        Value::String(s) if is_entity_id(s) => {}
         other => out.push((key.to_string(), scalar_or_json(other))),
     }
+}
+
+fn is_entity_id(s: &str) -> bool {
+    s.split_once(':').is_some_and(|(kind, slug)| {
+        matches!(kind, "npc" | "item" | "location" | "recipe" | "festival")
+            && !slug.is_empty()
+            && slug
+                .chars()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
+    })
 }
 
 fn is_scalar(v: &serde_json::Value) -> bool {
@@ -940,7 +952,9 @@ mod tests {
             "nothing": null,
             "empty": [],
             "stages": [{"days": 1}, {"days": 2}],
-            "giftTastes": "many"
+            "giftTastes": "many",
+            "home": "location:pierres_general_store",
+            "address": "Pierre's General Store"
         });
         let rows = ext_rows(&ext);
         let get = |k: &str| {
@@ -950,6 +964,8 @@ mod tests {
         };
         assert_eq!(get("Birthday / Season"), Some("fall"));
         assert_eq!(get("Birthday / Day"), Some("13"));
+        assert_eq!(get("Home"), None);
+        assert_eq!(get("Address"), Some("Pierre's General Store"));
         assert_eq!(get("Sell price"), Some("50"));
         assert_eq!(get("Seasons"), Some("spring, summer"));
         assert_eq!(get("Edible"), Some("yes"));

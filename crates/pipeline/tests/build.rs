@@ -103,7 +103,8 @@ fn mini_repo(name: &str) -> std::path::PathBuf {
           "relations": [
             {{ "subject": "npc:abigail", "predicate": "lives_at", "object": "location:pierres_general_store", "page": "Abigail" }},
             {{ "subject": "npc:abigail", "predicate": "lives_at", "object": "location:pierres_general_store", "page": "Abigail" }},
-            {{ "subject": "npc:abigail", "predicate": "gift_loves", "object": "item:nowhere", "page": "Abigail" }}
+            {{ "subject": "npc:abigail", "predicate": "gift_loves", "object": "item:nowhere", "page": "Abigail" }},
+            {{ "subject": "npc:abigail", "predicate": "gift_likes", "object": "item:parsnip", "page": "Abigail" }}
           ]
         }}"#
         ),
@@ -194,6 +195,13 @@ fn wiki_and_seed_merge_with_llm_disabled() {
         .schedules
         .iter()
         .any(|s| s.id == "npc:abigail/spring_mon"));
+    // The wiki lists Abigail's gifts, so the seed's extra gift is dropped.
+    assert!(!out
+        .pack
+        .relations
+        .iter()
+        .any(|x| x.subject == "npc:abigail" && x.object == "item:parsnip"));
+    assert!(r.notes.iter().any(|n| n.contains("non-wiki gift")));
     // Skips: Emily not cached, Abigail's schedule prose (no LLM), Fish Shop has no extractor.
     let cat = |c: &str, p: &str| r.skipped.iter().any(|s| s.category == c && s.page == p);
     assert!(cat("not in wiki cache", "Emily"));

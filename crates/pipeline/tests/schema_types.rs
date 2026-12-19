@@ -314,6 +314,7 @@ fn sample_pack() -> PackDoc {
         data_license: "CC-BY-NC-SA-3.0".into(),
         attribution: "test".into(),
         review_status: "unreviewed".into(),
+        accent: None,
         entities,
         relations,
         schedules,

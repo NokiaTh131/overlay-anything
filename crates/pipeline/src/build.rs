@@ -24,6 +24,9 @@ pub struct PackMeta {
     pub pack_version: String,
     pub data_license: String,
     pub attribution: String,
+    /// The game's colour in the overlay, `#RRGGBB`.
+    #[serde(default)]
+    pub accent: Option<String>,
 }
 
 impl PackMeta {
@@ -37,6 +40,7 @@ impl PackMeta {
                 attribution: "Contains data from the Stardew Valley Wiki (https://stardewvalleywiki.com), \
                               licensed CC BY-NC-SA 3.0. Stardew Valley is a trademark of ConcernedApe LLC."
                     .into(),
+                accent: Some("#3D7A2A".into()),
             }
         } else {
             PackMeta {
@@ -45,6 +49,7 @@ impl PackMeta {
                 pack_version: "0.1.0".into(),
                 data_license: "UNKNOWN".into(),
                 attribution: "Unknown".into(),
+                accent: None,
             }
         }
     }
@@ -442,6 +447,7 @@ pub fn build(cfg: &BuildConfig) -> Result<BuildOutcome, BuildError> {
         data_license: meta.data_license,
         attribution: meta.attribution,
         review_status: "unreviewed".into(),
+        accent: meta.accent,
         entities: merged.entities,
         relations: merged.relations,
         schedules: merged.schedules,

@@ -1,9 +1,11 @@
 //! Drawing only. All decisions live in `state.rs`; this file maps state to
 //! widgets and widget events back to state calls.
 //!
-//! Look: a village notice board. A cork-brown bar (the whole window when
-//! folded) heads a cream index card; rows sit on the card's blue ruled lines,
-//! the selected row gets a red pushpin, and a red rule underlines card titles.
+//! Look: a game's instruction booklet. A black bar (the whole window when
+//! folded) carries the loaded game's colour as a square band; the page is
+//! plain booklet stock with black ink, inverted section badges on a heavy
+//! rule, and ruled rows. The game's colour is the only other ink, and it marks
+//! the one live thing: the band, the selected row, the active choice.
 
 use crate::backend::Backend;
 use crate::state::{self, Action, AppState, Detail, NavKey, WhereNowResult};
@@ -11,28 +13,21 @@ use eframe::egui::{
     self,
     text::{LayoutJob, TextFormat, TextWrapping},
     Align, Color32, CornerRadius, FontFamily, FontId, Key, Layout, Margin, Modifiers, Rect,
-    Response, RichText, Sense, Stroke, UiBuilder, Vec2,
+    Response, RichText, Sense, Stroke, StrokeKind, UiBuilder, Vec2,
 };
 use oa_core::{EntityKind, Season, Weather};
 
-// Palette. Contrast on PAPER: INK 14:1, INK_SOFT 6.3:1, LINK 6.4:1, kind and
-// season inks all >= 4.5:1; ON_CORK 8:1 and ON_CORK_SOFT 5:1 on CORK.
-pub const CORK: Color32 = Color32::from_rgb(0x6e, 0x4a, 0x2c);
-const CORK_HOVER: Color32 = Color32::from_rgb(0x85, 0x5c, 0x39);
-const ON_CORK: Color32 = Color32::from_rgb(0xfb, 0xf3, 0xe2);
-const ON_CORK_SOFT: Color32 = Color32::from_rgb(0xe0, 0xcc, 0xae);
-pub const PAPER: Color32 = Color32::from_rgb(0xfb, 0xf6, 0xea);
-pub const PAPER_DEEP: Color32 = Color32::from_rgb(0xf2, 0xe9, 0xd3);
-pub const HOVER: Color32 = Color32::from_rgb(0xf0, 0xe6, 0xd0);
-pub const INK: Color32 = Color32::from_rgb(0x2a, 0x21, 0x18);
-pub const INK_SOFT: Color32 = Color32::from_rgb(0x6a, 0x5a, 0x49);
-pub const RULE: Color32 = Color32::from_rgb(0xc9, 0xd8, 0xe6);
-pub const RULE_STRONG: Color32 = Color32::from_rgb(0xb5, 0xa4, 0x8a);
-const RED_RULE: Color32 = Color32::from_rgb(0xcc, 0x4b, 0x37);
-const PIN_TINT: Color32 = Color32::from_rgb(0xf6, 0xe0, 0xd0);
-pub const LINK: Color32 = Color32::from_rgb(0x2c, 0x5a, 0x88);
-const WARN_INK: Color32 = Color32::from_rgb(0x85, 0x4f, 0x00);
-const WARN_TINT: Color32 = Color32::from_rgb(0xfb, 0xeb, 0xc8);
+// Palette: three values on the page (ink, page, the game's colour).
+// Contrast on PAGE: INK 17:1, INK_SOFT 7:1; ON_BAR_SOFT 9:1 on BAR.
+pub const PAGE: Color32 = Color32::from_rgb(0xfa, 0xfa, 0xf7);
+pub const INK: Color32 = Color32::from_rgb(0x1a, 0x1a, 0x1a);
+pub const INK_SOFT: Color32 = Color32::from_rgb(0x55, 0x55, 0x55);
+pub const RULE: Color32 = Color32::from_rgb(0xd6, 0xd6, 0xd0);
+pub const HOVER: Color32 = Color32::from_rgb(0xee, 0xee, 0xe8);
+pub const BAR: Color32 = INK;
+const BAR_HOVER: Color32 = Color32::from_rgb(0x36, 0x36, 0x36);
+const ON_BAR: Color32 = Color32::WHITE;
+const ON_BAR_SOFT: Color32 = Color32::from_rgb(0xb8, 0xb8, 0xb8);
 
 // Type scale (Atkinson Hyperlegible, ~1.15 steps).
 const META: f32 = 12.5;
@@ -42,8 +37,11 @@ const INPUT: f32 = 17.0;
 const PLACE: f32 = 19.0;
 const TITLE: f32 = 22.0;
 
-const PAD: i8 = 14;
-const RADIUS: u8 = 10;
+const PAD: i8 = 16;
+/// Heavy rule under section heads, as in a printed booklet.
+const HEAVY: f32 = 3.0;
+/// Outline weight of badges, boxes and the search field.
+const LINE: f32 = 1.5;
 
 /// Font family name of the bold face (registered in `app::configure_context`).
 pub const BOLD: &str = "bold";
@@ -60,55 +58,64 @@ fn strong(s: impl Into<String>, size: f32, color: Color32) -> RichText {
     RichText::new(s).font(bold(size)).color(color)
 }
 
-/// Small spaced capitals for section labels ("WHERE NOW?", "LOVES  9").
-fn caps(s: &str, color: Color32) -> LayoutJob {
+/// Bold spaced capitals for sub-heads ("FACTS", "WHERE NOW?").
+fn caps(s: &str, size: f32, color: Color32) -> LayoutJob {
     let mut job = LayoutJob::default();
     job.append(
         &s.to_uppercase(),
         0.0,
         TextFormat {
-            font_id: bold(11.0),
+            font_id: bold(size),
             color,
-            extra_letter_spacing: 0.9,
+            extra_letter_spacing: 0.8,
             ..Default::default()
         },
     );
     job
 }
 
-/// Mix `c` into PAPER (`t` = share of `c`), for tinted chips.
-fn on_paper(c: Color32, t: f32) -> Color32 {
-    let m = |a: u8, b: u8| (a as f32 + (b as f32 - a as f32) * t).round() as u8;
-    Color32::from_rgb(
-        m(PAPER.r(), c.r()),
-        m(PAPER.g(), c.g()),
-        m(PAPER.b(), c.b()),
-    )
+pub fn rgb(c: [u8; 3]) -> Color32 {
+    Color32::from_rgb(c[0], c[1], c[2])
 }
 
-fn kind_color(kind: EntityKind) -> Color32 {
-    match kind {
-        EntityKind::Npc => Color32::from_rgb(0xa3, 0x3d, 0x63),
-        EntityKind::Item => Color32::from_rgb(0x3a, 0x6e, 0x2f),
-        EntityKind::Location => Color32::from_rgb(0x2c, 0x5a, 0x88),
-        EntityKind::Recipe => Color32::from_rgb(0x86, 0x50, 0x18),
-        EntityKind::Quest => Color32::from_rgb(0x67, 0x47, 0x96),
+/// Ink for text on `bg`: white or INK, whichever reads better.
+fn on(bg: Color32) -> Color32 {
+    if contrast(Color32::WHITE, bg) >= contrast(INK, bg) {
+        Color32::WHITE
+    } else {
+        INK
     }
 }
 
-fn season_color(s: Season) -> Color32 {
-    match s {
-        Season::Spring => Color32::from_rgb(0x3f, 0x7d, 0x2e),
-        Season::Summer => Color32::from_rgb(0x8f, 0x62, 0x00),
-        Season::Fall => Color32::from_rgb(0xb0, 0x4a, 0x1f),
-        Season::Winter => Color32::from_rgb(0x2f, 0x67, 0x9c),
-    }
+/// WCAG relative luminance contrast ratio.
+pub fn contrast(a: Color32, b: Color32) -> f32 {
+    let lum = |c: Color32| {
+        let f = |v: u8| {
+            let v = v as f32 / 255.0;
+            if v <= 0.03928 {
+                v / 12.92
+            } else {
+                ((v + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        0.2126 * f(c.r()) + 0.7152 * f(c.g()) + 0.0722 * f(c.b())
+    };
+    let (x, y) = (lum(a), lum(b));
+    (x.max(y) + 0.05) / (x.min(y) + 0.05)
 }
 
 fn capitalize(s: &str) -> String {
     let mut c = s.chars();
     c.next()
         .map(|f| f.to_uppercase().chain(c).collect())
+        .unwrap_or_default()
+}
+
+/// First letter of a game's name, for its colour band.
+fn initial(name: &str) -> String {
+    name.chars()
+        .find(|c| c.is_alphanumeric())
+        .map(|c| c.to_uppercase().collect())
         .unwrap_or_default()
 }
 
@@ -146,12 +153,13 @@ fn toggle_action(unfolded: bool) -> Action {
 }
 
 /// Draw one frame. Returns the side effect the shell must perform.
+/// `games` lists every game's name and colour, for the picker.
 pub fn draw(
     ui: &mut egui::Ui,
     st: &mut AppState,
     backend: Option<&dyn Backend>,
     missing: Option<&str>,
-    games: &[String],
+    games: &[(String, [u8; 3])],
 ) -> Action {
     let unfolded = st.fold.is_unfolded();
     let mut action = Action::None;
@@ -169,13 +177,12 @@ pub fn draw(
         return action;
     }
 
-    ui.painter()
-        .rect_filled(full, CornerRadius::same(RADIUS), PAPER);
+    ui.painter().rect_filled(full, CornerRadius::ZERO, PAGE);
     ui.painter().rect_stroke(
         full,
-        CornerRadius::same(RADIUS),
-        Stroke::new(1.0, RULE_STRONG),
-        egui::StrokeKind::Inside,
+        CornerRadius::ZERO,
+        Stroke::new(1.0, INK),
+        StrokeKind::Inside,
     );
     let bar_rect = Rect::from_min_size(full.min, Vec2::new(full.width(), crate::app::BAR_HEIGHT));
     match bar(ui, bar_rect, st, true, games.len() > 1) {
@@ -188,8 +195,8 @@ pub fn draw(
             .inner_margin(Margin {
                 left: PAD,
                 right: PAD,
-                top: 12,
-                bottom: 10,
+                top: 14,
+                bottom: 12,
             })
             .show(ui, |ui| {
                 ui.set_min_size(ui.available_size());
@@ -222,49 +229,55 @@ pub fn draw(
     action
 }
 
-/// The cork bar: drag handle, name, game switch, context and the fold toggle.
-/// Returns `Fold`/`Unfold` for the toggle (button, or a click on the folded
-/// bar) and `ChooseGame` when the game name is clicked.
+/// The black bar: the game's colour band, name, game switch, hotkey, fold and
+/// close. Doubles as the drag handle. Returns `Fold`/`Unfold` for the toggle
+/// (button, or a click on the folded bar) and `ChooseGame` for the game name.
 fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool, switchable: bool) -> Action {
-    let radius = if unfolded {
-        CornerRadius {
-            nw: RADIUS,
-            ne: RADIUS,
-            sw: 0,
-            se: 0,
-        }
-    } else {
-        CornerRadius::same(RADIUS)
-    };
-    // The window has no decorations: the bar doubles as a drag handle.
     let handle = ui.interact(rect, ui.scope_id().with("bar"), Sense::click_and_drag());
     if handle.drag_started() {
         ui.ctx().send_viewport_cmd(egui::ViewportCommand::StartDrag);
     }
     let fill = if !unfolded && handle.hovered() {
-        CORK_HOVER
+        BAR_HOVER
     } else {
-        CORK
+        BAR
     };
-    ui.painter().rect_filled(rect, radius, fill);
+    let p = ui.painter();
+    p.rect_filled(rect, CornerRadius::ZERO, fill);
+    // The band: a square of the game's colour with its initial.
+    let band = Rect::from_min_size(rect.min, Vec2::splat(rect.height()));
+    if let Some(name) = &st.pack_label {
+        let accent = rgb(st.accent);
+        p.rect_filled(band, CornerRadius::ZERO, accent);
+        let g = p.layout_no_wrap(initial(name), bold(18.0), on(accent));
+        p.galley(band.center() - g.size() / 2.0, g, on(accent));
+    }
 
     let mut toggle = !unfolded && handle.clicked();
     let mut choose = false;
-    let inner = rect.shrink2(Vec2::new(PAD as f32 - 2.0, 0.0));
+    let left = if st.pack_label.is_some() {
+        band.max.x
+    } else {
+        rect.min.x
+    };
+    let inner = Rect::from_min_max(
+        egui::pos2(left + 12.0, rect.min.y),
+        egui::pos2(rect.max.x - 8.0, rect.max.y),
+    );
     ui.scope_builder(
         UiBuilder::new()
             .max_rect(inner)
             .layout(Layout::left_to_right(Align::Center)),
         |ui| {
             ui.spacing_mut().item_spacing.x = 8.0;
-            ui.add(egui::Label::new(strong("overlay-anything", 14.0, ON_CORK)).selectable(false));
+            ui.add(egui::Label::new(strong("overlay-anything", 14.0, ON_BAR)).selectable(false));
             // Folded on a card: name what unfolding returns to.
             let context = match st.current_detail() {
                 Some(d) if !unfolded => Some(d.entity.name.as_str()),
                 _ => st.pack_label.as_deref(),
             };
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if chevron_button(ui, Icon::Close, None, ON_CORK, CORK_HOVER)
+                if icon_button(ui, Icon::Close, None, ON_BAR, BAR_HOVER)
                     .on_hover_text("Close overlay-anything")
                     .clicked()
                 {
@@ -276,20 +289,19 @@ fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool, switchable:
                     "Unfold (Ctrl+Shift+Space)"
                 };
                 let dir = if unfolded { Icon::Up } else { Icon::Down };
-                if chevron_button(ui, dir, None, ON_CORK, CORK_HOVER)
+                if icon_button(ui, dir, None, ON_BAR, BAR_HOVER)
                     .on_hover_text(tip)
                     .clicked()
                 {
                     toggle = true;
                 }
                 ui.add(
-                    egui::Label::new(text("Ctrl+Shift+Space", META, ON_CORK_SOFT))
-                        .selectable(false),
+                    egui::Label::new(text("Ctrl+Shift+Space", META, ON_BAR_SOFT)).selectable(false),
                 );
                 if unfolded && switchable {
                     let label = context.unwrap_or("Choose a game");
                     ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
-                        if chevron_button(ui, Icon::Down, Some(label), ON_CORK_SOFT, CORK_HOVER)
+                        if icon_button(ui, Icon::Down, Some(label), ON_BAR_SOFT, BAR_HOVER)
                             .on_hover_text("Switch game")
                             .clicked()
                         {
@@ -298,7 +310,7 @@ fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool, switchable:
                     });
                 } else if let Some(c) = context {
                     let w = ui.available_width();
-                    let job = truncated(c, FontId::proportional(META), ON_CORK_SOFT, w);
+                    let job = truncated(c, FontId::proportional(META), ON_BAR_SOFT, w);
                     ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                         ui.add(egui::Label::new(job).selectable(false));
                     });
@@ -315,34 +327,70 @@ fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool, switchable:
     }
 }
 
-/// Selected/hover tint, pushpin and ruled line of a list row.
-fn row_background(p: &egui::Painter, rect: Rect, selected: bool, hovered: bool) {
-    if selected || hovered {
-        p.rect_filled(
-            rect.shrink2(Vec2::new(0.0, 1.0)),
-            CornerRadius::same(6),
-            if selected { PIN_TINT } else { HOVER },
-        );
-    }
+/// A booklet section head: an inverted badge, the title in capitals, and a
+/// heavy rule. `badge` carries information (a count, the entry's kind).
+fn section_head(ui: &mut egui::Ui, badge: Option<&str>, title: &str) {
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 10.0;
+        if let Some(b) = badge {
+            inverted_label(ui, b, 12.0);
+        }
+        ui.add(egui::Label::new(caps(title, PLACE, INK)).selectable(false));
+    });
+    heavy_rule(ui);
+}
+
+fn heavy_rule(ui: &mut egui::Ui) {
+    ui.add_space(4.0);
+    let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), HEAVY), Sense::hover());
+    ui.painter().rect_filled(r, CornerRadius::ZERO, INK);
+    ui.add_space(10.0);
+}
+
+/// White-on-ink label ("TIP", "NOTE", a count, a kind).
+fn inverted_label(ui: &mut egui::Ui, s: &str, size: f32) {
+    let g = ui.painter().layout_no_wrap(s.to_owned(), bold(size), PAGE);
+    let (rect, _) = ui.allocate_exact_size(g.size() + Vec2::new(10.0, 4.0), Sense::hover());
+    ui.painter().rect_filled(rect, CornerRadius::ZERO, INK);
+    ui.painter().galley(rect.center() - g.size() / 2.0, g, PAGE);
+}
+
+/// A ruled box with an inverted label: "TIP" for key hints, "NOTE" for
+/// warnings, errors and unreviewed data.
+fn boxed(ui: &mut egui::Ui, label: &str, msg: &str) {
+    egui::Frame::new()
+        .stroke(Stroke::new(LINE, INK))
+        .inner_margin(Margin::symmetric(8, 6))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal_top(|ui| {
+                ui.spacing_mut().item_spacing.x = 8.0;
+                inverted_label(ui, label, 11.0);
+                ui.add(egui::Label::new(text(msg, META, INK)).wrap());
+            });
+        });
+}
+
+/// Row fill and rule. The selected row floods with `accent`.
+fn row_background(p: &egui::Painter, rect: Rect, selected: bool, hovered: bool, accent: Color32) {
     if selected {
-        p.circle_filled(
-            egui::pos2(rect.min.x + 10.0, rect.center().y),
-            4.0,
-            RED_RULE,
-        );
+        p.rect_filled(rect, CornerRadius::ZERO, accent);
+    } else if hovered {
+        p.rect_filled(rect, CornerRadius::ZERO, HOVER);
     }
     p.hline(
         rect.x_range(),
-        p.round_to_pixel_center(rect.max.y - 1.0),
+        p.round_to_pixel_center(rect.max.y - 0.5),
         Stroke::new(1.0, RULE),
     );
 }
 
 /// "Choose a game": shown at startup with several packs, or from the bar.
+/// Each row carries its game's colour; the selected row floods with it.
 fn game_picker(
     ui: &mut egui::Ui,
     st: &mut AppState,
-    games: &[String],
+    games: &[(String, [u8; 3])],
     keys: &[NavKey],
     can_cancel: bool,
 ) -> Action {
@@ -360,34 +408,49 @@ fn game_picker(
             NavKey::Enter => {}
         }
     }
-    ui.add_space(4.0);
-    ui.label(strong("Choose a game", TITLE, INK));
-    red_rule(ui);
-    ui.add_space(4.0);
+    section_head(ui, Some(&games.len().to_string()), "Choose a game");
     let width = ui.available_width();
     ui.spacing_mut().item_spacing.y = 0.0;
-    for (i, name) in games.iter().enumerate() {
-        let (rect, row) = ui.allocate_exact_size(Vec2::new(width, 44.0), Sense::click());
+    for (i, (name, accent)) in games.iter().enumerate() {
+        let accent = rgb(*accent);
+        let (rect, row) = ui.allocate_exact_size(Vec2::new(width, 46.0), Sense::click());
+        let selected = i == st.game_sel;
         let p = ui.painter();
-        row_background(p, rect, i == st.game_sel, row.hovered());
-        let job = truncated(name, FontId::proportional(ROW), INK, width - 34.0);
+        row_background(p, rect, selected, row.hovered(), accent);
+        let sq = Rect::from_min_size(
+            egui::pos2(rect.min.x + 8.0, rect.center().y - 14.0),
+            Vec2::splat(28.0),
+        );
+        p.rect_filled(sq, CornerRadius::ZERO, accent);
+        if selected {
+            p.rect_stroke(
+                sq,
+                CornerRadius::ZERO,
+                Stroke::new(LINE, on(accent)),
+                StrokeKind::Inside,
+            );
+        }
+        let g = p.layout_no_wrap(initial(name), bold(15.0), on(accent));
+        p.galley(sq.center() - g.size() / 2.0, g, on(accent));
+        let fg = if selected { on(accent) } else { INK };
+        let job = truncated(name, bold(ROW), fg, width - 56.0);
         let g = p.layout_job(job);
         p.galley(
-            egui::pos2(rect.min.x + 24.0, rect.center().y - g.size().y / 2.0),
+            egui::pos2(rect.min.x + 48.0, rect.center().y - g.size().y / 2.0),
             g,
-            INK,
+            fg,
         );
         if row.clicked() {
             action = Action::PickGame(i);
         }
     }
-    ui.add_space(10.0);
+    ui.add_space(12.0);
     let hint = if can_cancel {
         "Up/Down to move · Enter to choose · Esc to go back"
     } else {
         "Up/Down to move · Enter to choose"
     };
-    ui.label(text(hint, META, INK_SOFT));
+    boxed(ui, "TIP", hint);
     action
 }
 
@@ -400,7 +463,7 @@ enum Icon {
 }
 
 /// A flat button with a drawn icon (and optional label after it).
-fn chevron_button(
+fn icon_button(
     ui: &mut egui::Ui,
     dir: Icon,
     label: Option<&str>,
@@ -411,13 +474,13 @@ fn chevron_button(
         ui.painter()
             .layout_no_wrap(l.to_owned(), FontId::proportional(BODY), fg)
     });
-    let text_w = galley.as_ref().map_or(0.0, |g| g.size().x + 6.0);
+    let text_w = galley.as_ref().map_or(0.0, |g| g.size().x + 8.0);
     let size = Vec2::new(28.0 + text_w, 28.0);
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
     if ui.is_rect_visible(rect) {
         let p = ui.painter();
         if resp.hovered() || resp.has_focus() {
-            p.rect_filled(rect, CornerRadius::same(6), hover);
+            p.rect_filled(rect, CornerRadius::ZERO, hover);
         }
         let c = egui::pos2(rect.min.x + 14.0, rect.center().y);
         let v = Vec2::new;
@@ -446,29 +509,20 @@ fn truncated(s: &str, font: FontId, color: Color32, width: f32) -> LayoutJob {
 }
 
 fn missing_pack(ui: &mut egui::Ui, msg: &str) {
-    ui.add_space(8.0);
-    ui.label(strong("No knowledge pack loaded", TITLE, INK));
-    red_rule(ui);
+    section_head(ui, None, "No game pack");
     ui.label(text(msg, BODY, INK));
-    ui.add_space(8.0);
-    ui.label(text(
-        "Pass --pack PATH, set OA_PACK, or put data/stardew/stardew.pack.sqlite next to the \
-         executable or in the current directory, then restart.",
-        BODY,
-        INK_SOFT,
-    ));
+    ui.add_space(10.0);
+    boxed(
+        ui,
+        "NOTE",
+        "Put a data\\<game>\\<game>.pack.sqlite next to the executable or in the \
+         current folder (or pass --pack PATH, or set OA_PACK), then restart.",
+    );
 }
 
-/// The index card's red header rule, under a title.
-fn red_rule(ui: &mut egui::Ui) {
-    let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 8.0), Sense::hover());
-    ui.painter()
-        .hline(r.x_range(), r.center().y, Stroke::new(2.0, RED_RULE));
-}
-
-/// A blue ruled line under the last row.
+/// A thin rule under a fact or relation row.
 fn ruled(ui: &mut egui::Ui) {
-    let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 5.0), Sense::hover());
+    let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 7.0), Sense::hover());
     ui.painter().hline(
         r.x_range(),
         ui.painter().round_to_pixel_center(r.center().y),
@@ -476,13 +530,33 @@ fn ruled(ui: &mut egui::Ui) {
     );
 }
 
+/// Sub-head inside a card: bold capitals, a count at the right margin.
+fn sub_head(ui: &mut egui::Ui, title: &str, count: Option<usize>) {
+    ui.horizontal(|ui| {
+        ui.add(egui::Label::new(caps(title, 11.5, INK)).selectable(false));
+        if let Some(n) = count {
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                ui.add(egui::Label::new(strong(n.to_string(), 11.5, INK)).selectable(false));
+            });
+        }
+    });
+    let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 4.0), Sense::hover());
+    ui.painter().hline(
+        r.x_range(),
+        ui.painter().round_to_pixel_center(r.center().y),
+        Stroke::new(1.0, INK),
+    );
+}
+
 fn list(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
+    let count = (!st.results.is_empty()).then(|| st.results.len().to_string());
+    section_head(ui, count.as_deref(), "Look it up");
     let edit = egui::TextEdit::singleline(&mut st.query)
-        .hint_text(text("Search villagers, items, places…", INPUT, INK_SOFT))
+        .hint_text(text("Search people, items, places…", INPUT, INK_SOFT))
         .desired_width(f32::INFINITY)
         .font(FontId::proportional(INPUT))
         .text_color(INK)
-        .margin(Margin::symmetric(10, 7));
+        .margin(Margin::symmetric(10, 8));
     let resp = ui.add(edit);
     if std::mem::take(&mut st.focus_search) {
         resp.request_focus();
@@ -491,24 +565,18 @@ fn list(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
         st.sync_query(backend);
     }
     if let Some(e) = &st.error {
-        ui.add_space(6.0);
-        warn_strip(ui, e);
+        ui.add_space(8.0);
+        boxed(ui, "NOTE", e);
     }
-    ui.add_space(8.0);
+    ui.add_space(10.0);
 
     if st.results.is_empty() {
-        ui.add_space(6.0);
         if st.query.trim().is_empty() {
-            ui.label(strong("Look something up", ROW, INK));
-            ui.add_space(2.0);
             ui.label(text(
-                "Type a villager, item or place, like “parsnip” or “abigail”. \
-                 Typos are fine.",
+                "Type a name: a person, an item or a place. Typos are fine.",
                 BODY,
-                INK_SOFT,
+                INK,
             ));
-            ui.add_space(10.0);
-            key_hints(ui);
         } else {
             ui.label(strong(
                 format!("Nothing matches “{}”", st.query.trim()),
@@ -522,15 +590,18 @@ fn list(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
                 INK_SOFT,
             ));
         }
+        ui.add_space(12.0);
+        key_hints(ui);
         return;
     }
 
     let scroll = std::mem::take(&mut st.scroll_to_selected);
     let mut clicked = None;
-    // With pictures, names move right of a 32 px icon column.
-    let text_x = if st.has_images { 64.0 } else { 24.0 };
+    let accent = rgb(st.accent);
+    // With pictures, names move right of a 28 px picture column.
+    let text_x = if st.has_images { 46.0 } else { 10.0 };
     let ctx = ui.ctx().clone();
-    let hints_h = 22.0;
+    let hints_h = 46.0;
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .max_height((ui.available_height() - hints_h).max(60.0))
@@ -538,32 +609,42 @@ fn list(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
             ui.spacing_mut().item_spacing.y = 0.0;
             let width = ui.available_width();
             for (i, hit) in st.results.iter().enumerate() {
-                let (rect, row) = ui.allocate_exact_size(Vec2::new(width, 48.0), Sense::click());
+                let (rect, row) = ui.allocate_exact_size(Vec2::new(width, 50.0), Sense::click());
                 let selected = i == st.selected;
                 if ui.is_rect_visible(rect) {
                     let p = ui.painter();
-                    row_background(p, rect, selected, row.hovered());
-                    let chip_w = chip(p, rect.right_center() - Vec2::new(6.0, 0.0), hit.kind);
-                    let text_w = (width - text_x - chip_w - 14.0).max(40.0);
+                    row_background(p, rect, selected, row.hovered(), accent);
+                    let (fg, soft) = if selected {
+                        (on(accent), on(accent))
+                    } else {
+                        (INK, INK_SOFT)
+                    };
+                    let badge_w = badge(
+                        p,
+                        rect.right_center() - Vec2::new(8.0, 0.0),
+                        state::kind_badge(hit.kind),
+                        fg,
+                    );
+                    let text_w = (width - text_x - badge_w - 18.0).max(40.0);
                     if let Some(tex) = picture(&ctx, st, backend, &hit.id) {
                         let icon = Rect::from_min_size(
-                            rect.left_top() + Vec2::new(24.0, 8.0),
-                            Vec2::splat(32.0),
+                            egui::pos2(rect.min.x + 8.0, rect.center().y - 14.0),
+                            Vec2::splat(28.0),
                         );
                         paint_picture(p, &tex, icon);
                     }
-                    let name = truncated(&hit.name, FontId::proportional(ROW), INK, text_w);
+                    let name = truncated(&hit.name, bold(ROW), fg, text_w);
                     p.galley(
-                        rect.left_top() + Vec2::new(text_x, 6.0),
+                        rect.left_top() + Vec2::new(text_x, 7.0),
                         p.layout_job(name),
-                        INK,
+                        fg,
                     );
                     if let Some(s) = &hit.summary {
-                        let sum = truncated(s, FontId::proportional(META), INK_SOFT, text_w);
+                        let sum = truncated(s, FontId::proportional(META), soft, text_w);
                         p.galley(
-                            rect.left_top() + Vec2::new(text_x, 27.0),
+                            rect.left_top() + Vec2::new(text_x, 28.0),
                             p.layout_job(sum),
-                            INK_SOFT,
+                            soft,
                         );
                     }
                 }
@@ -575,7 +656,7 @@ fn list(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
                 }
             }
         });
-    ui.add_space(4.0);
+    ui.add_space(8.0);
     key_hints(ui);
     if let Some(i) = clicked {
         st.click_result(i, backend);
@@ -636,44 +717,31 @@ fn paint_picture(p: &egui::Painter, tex: &egui::TextureHandle, rect: Rect) {
 }
 
 fn key_hints(ui: &mut egui::Ui) {
-    ui.label(text(
-        "Up/Down to move · Enter to open · Esc to fold",
-        META,
-        INK_SOFT,
-    ));
+    boxed(ui, "TIP", "Up/Down to move · Enter to open · Esc to fold");
 }
 
-/// Kind chip with its right edge at `right_center`. Returns its width.
-fn chip(p: &egui::Painter, right_center: egui::Pos2, kind: EntityKind) -> f32 {
-    let c = kind_color(kind);
-    let g = p.layout_no_wrap(state::kind_badge(kind).to_owned(), bold(10.5), c);
-    let size = g.size() + Vec2::new(12.0, 4.0);
+/// Outlined kind badge with its right edge at `right_center`. Returns its width.
+fn badge(p: &egui::Painter, right_center: egui::Pos2, label: &str, fg: Color32) -> f32 {
+    let g = p.layout_no_wrap(label.to_owned(), bold(10.5), fg);
+    let size = g.size() + Vec2::new(10.0, 4.0);
     let rect = Rect::from_min_size(right_center - Vec2::new(size.x, size.y / 2.0), size);
-    p.rect_filled(rect, CornerRadius::same(4), on_paper(c, 0.13));
-    p.galley(rect.center() - g.size() / 2.0, g, c);
+    p.rect_stroke(
+        rect,
+        CornerRadius::ZERO,
+        Stroke::new(LINE, fg),
+        StrokeKind::Inside,
+    );
+    p.galley(rect.center() - g.size() / 2.0, g, fg);
     size.x
 }
 
-fn chip_ui(ui: &mut egui::Ui, kind: EntityKind) {
-    let g = ui.painter().layout_no_wrap(
-        state::kind_badge(kind).to_owned(),
-        bold(10.5),
-        Color32::WHITE,
-    );
-    let (rect, _) = ui.allocate_exact_size(g.size() + Vec2::new(12.0, 4.0), Sense::hover());
-    chip(ui.painter(), rect.right_center(), kind);
-}
-
-fn warn_strip(ui: &mut egui::Ui, msg: &str) {
-    egui::Frame::new()
-        .fill(WARN_TINT)
-        .stroke(Stroke::new(1.0, on_paper(WARN_INK, 0.35)))
-        .corner_radius(CornerRadius::same(6))
-        .inner_margin(Margin::symmetric(10, 6))
-        .show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            ui.label(text(msg, META, WARN_INK));
-        });
+fn badge_ui(ui: &mut egui::Ui, kind: EntityKind) {
+    let label = state::kind_badge(kind);
+    let g = ui
+        .painter()
+        .layout_no_wrap(label.to_owned(), bold(10.5), INK);
+    let (rect, _) = ui.allocate_exact_size(g.size() + Vec2::new(10.0, 4.0), Sense::hover());
+    badge(ui.painter(), rect.right_center(), label, INK);
 }
 
 fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
@@ -683,6 +751,7 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
     let unreviewed = st.unreviewed;
     let has_schedules = st.has_schedules;
     let attribution = st.attribution.clone();
+    let accent = rgb(st.accent);
     let tex = st
         .current_detail()
         .and_then(|d| picture(ui.ctx(), st, backend, &d.entity.id));
@@ -698,96 +767,96 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
     };
     let d: &Detail = d;
 
+    if icon_button(ui, Icon::Left, Some("Back"), INK, HOVER)
+        .on_hover_text("Back (Esc)")
+        .clicked()
+    {
+        go_back = true;
+    }
+    ui.add_space(6.0);
+    // Entry head, like a section head: picture, inverted kind badge, name, heavy rule.
     ui.horizontal(|ui| {
-        if chevron_button(ui, Icon::Left, Some("Back"), INK_SOFT, HOVER)
-            .on_hover_text("Back (Esc)")
-            .clicked()
-        {
-            go_back = true;
-        }
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            chip_ui(ui, d.entity.kind);
-        });
-    });
-    ui.add_space(4.0);
-    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 10.0;
         if let Some(tex) = &tex {
             let (rect, _) = ui.allocate_exact_size(Vec2::splat(48.0), Sense::hover());
             paint_picture(ui.painter(), tex, rect);
-            ui.add_space(4.0);
         }
+        inverted_label(ui, state::kind_badge(d.entity.kind), 12.0);
         ui.add(egui::Label::new(strong(&d.entity.name, TITLE, INK)).wrap());
     });
-    red_rule(ui);
-    // CJK aliases stay searchable but the bundled fonts can't draw them.
-    let aliases: Vec<&str> = d
-        .entity
-        .aliases
-        .iter()
-        .map(String::as_str)
-        .filter(|a| a.chars().all(|c| (c as u32) < 0x2E80))
-        .collect();
-    if !aliases.is_empty() {
-        ui.label(text(
-            format!("Also called {}", aliases.join(", ")),
-            META,
-            INK_SOFT,
-        ));
-    }
+    heavy_rule(ui);
 
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .show(ui, |ui| {
+            // CJK aliases stay searchable but the bundled fonts can't draw them.
+            let aliases: Vec<&str> = d
+                .entity
+                .aliases
+                .iter()
+                .map(String::as_str)
+                .filter(|a| a.chars().all(|c| (c as u32) < 0x2E80))
+                .collect();
+            if !aliases.is_empty() {
+                ui.label(text(
+                    format!("Also called {}", aliases.join(", ")),
+                    META,
+                    INK_SOFT,
+                ));
+                ui.add_space(4.0);
+            }
             if let Some(s) = &d.entity.summary {
-                ui.add_space(2.0);
                 ui.add(egui::Label::new(text(s, BODY, INK)).wrap());
             }
             if d.is_npc() && has_schedules {
-                ui.add_space(10.0);
-                where_changed = where_now_panel(ui, where_now, where_result);
+                ui.add_space(14.0);
+                where_changed = where_now_panel(ui, where_now, where_result, accent);
             }
             if !d.ext_rows.is_empty() {
-                ui.add_space(14.0);
-                ui.label(caps("Facts", INK_SOFT));
-                ui.add_space(2.0);
-                let label_w = (ui.available_width() * 0.36).clamp(90.0, 170.0);
+                ui.add_space(18.0);
+                sub_head(ui, "Facts", None);
+                ui.add_space(4.0);
+                let label_w = (ui.available_width() * 0.4).clamp(90.0, 180.0);
                 for (k, v) in &d.ext_rows {
+                    // Spec-sheet rows: label left, value set tight to the right margin.
                     ui.horizontal_top(|ui| {
                         ui.allocate_ui_with_layout(
                             Vec2::new(label_w, 0.0),
                             Layout::top_down(Align::Min),
                             |ui| {
                                 ui.set_width(label_w);
-                                ui.add(egui::Label::new(text(k, META + 0.5, INK_SOFT)).wrap());
+                                ui.add(egui::Label::new(text(k, BODY, INK_SOFT)).wrap());
                             },
                         );
-                        ui.add(egui::Label::new(text(v, BODY, INK)).wrap());
+                        ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                            ui.add(egui::Label::new(text(v, BODY, INK)).wrap());
+                        });
                     });
                     ruled(ui);
                 }
             }
             for g in &d.relations {
-                ui.add_space(14.0);
-                ui.label(caps(&format!("{}  {}", g.label, g.items.len()), INK_SOFT));
-                ui.add_space(2.0);
+                ui.add_space(18.0);
+                sub_head(ui, g.label, Some(g.items.len()));
+                ui.add_space(4.0);
                 for item in &g.items {
                     ui.horizontal_wrapped(|ui| {
                         let r = &item.view;
                         let link = ui
                             .add(
-                                egui::Label::new(text(&r.other_name, BODY, LINK))
+                                egui::Label::new(strong(&r.other_name, BODY, INK))
                                     .sense(Sense::click()),
                             )
                             .on_hover_cursor(egui::CursorIcon::PointingHand);
                         if link.hovered() {
                             let y = link.rect.max.y - 1.0;
                             ui.painter()
-                                .hline(link.rect.x_range(), y, Stroke::new(1.0, LINK));
+                                .hline(link.rect.x_range(), y, Stroke::new(1.5, INK));
                         }
                         if link.clicked() {
                             open = Some(r.other_id.clone());
                         }
-                        chip_ui(ui, r.other_kind);
+                        badge_ui(ui, r.other_kind);
                         if let Some(t) = &item.data_text {
                             ui.label(text(t, META, INK_SOFT));
                         }
@@ -797,12 +866,12 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
             }
             if let Some(e) = &d.relations_error {
                 ui.add_space(8.0);
-                warn_strip(ui, e);
+                boxed(ui, "NOTE", e);
             }
-            ui.add_space(16.0);
+            ui.add_space(20.0);
             let p = &d.entity.provenance;
-            ui.label(caps("Source", INK_SOFT));
-            ui.add_space(2.0);
+            sub_head(ui, "Source", None);
+            ui.add_space(4.0);
             ui.label(text(
                 format!(
                     "{} · {} · confidence {:.0}%",
@@ -818,9 +887,10 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
                 ui.add(egui::Label::new(text(a, META, INK_SOFT)).wrap());
             }
             if unreviewed {
-                ui.add_space(8.0);
-                warn_strip(
+                ui.add_space(10.0);
+                boxed(
                     ui,
+                    "NOTE",
                     "Unreviewed data: generated automatically and may contain mistakes. \
                      Check the source before relying on it.",
                 );
@@ -843,12 +913,12 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
     }
 }
 
-/// One option of a segmented control; the selected one is filled with `color`.
-fn segment(ui: &mut egui::Ui, selected: bool, label: &str, color: Color32) -> Response {
+/// One option of a segmented control; the selected one floods with `accent`.
+fn segment(ui: &mut egui::Ui, selected: bool, label: &str, accent: Color32) -> Response {
     let (fill, fg, stroke) = if selected {
-        (color, PAPER, color)
+        (accent, on(accent), accent)
     } else {
-        (PAPER, INK, RULE_STRONG)
+        (PAGE, INK, INK)
     };
     let font = if selected {
         bold(META + 0.5)
@@ -859,7 +929,7 @@ fn segment(ui: &mut egui::Ui, selected: bool, label: &str, color: Color32) -> Re
         egui::Button::new(RichText::new(label).font(font).color(fg))
             .fill(fill)
             .stroke(Stroke::new(1.0, stroke))
-            .corner_radius(CornerRadius::same(6))
+            .corner_radius(CornerRadius::ZERO)
             .min_size(Vec2::new(0.0, 26.0)),
     )
 }
@@ -882,22 +952,20 @@ fn where_now_panel(
     ui: &mut egui::Ui,
     w: &mut state::WhereNowInputs,
     result: &WhereNowResult,
+    accent: Color32,
 ) -> bool {
     let mut changed = false;
     egui::Frame::new()
-        .fill(PAPER_DEEP)
-        .stroke(Stroke::new(1.0, RULE_STRONG))
-        .corner_radius(CornerRadius::same(8))
+        .stroke(Stroke::new(LINE, INK))
         .inner_margin(Margin::same(12))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(caps("Where now?", INK_SOFT));
-            ui.add_space(6.0);
+            ui.add(egui::Label::new(caps("Where now?", 11.5, INK)).selectable(false));
+            ui.add_space(8.0);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = 4.0;
                 for s in Season::ALL {
-                    if segment(ui, w.season == s, &capitalize(s.as_str()), season_color(s))
-                        .clicked()
+                    if segment(ui, w.season == s, &capitalize(s.as_str()), accent).clicked()
                         && w.season != s
                     {
                         w.season = s;
@@ -909,33 +977,38 @@ fn where_now_panel(
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = 4.0;
                 for x in Weather::ALL {
-                    if segment(ui, w.weather == x, &capitalize(x.as_str()), INK_SOFT).clicked()
-                        && w.weather != x
-                    {
+                    // "Sun" next to the seasons reads as Sunday.
+                    let label = match x {
+                        Weather::Sun => "Sunny".to_owned(),
+                        _ => capitalize(x.as_str()),
+                    };
+                    if segment(ui, w.weather == x, &label, accent).clicked() && w.weather != x {
                         w.weather = x;
                         changed = true;
                     }
                 }
             });
-            ui.add_space(6.0);
+            ui.add_space(8.0);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = 6.0;
                 changed |= small_field(ui, "Day", &mut w.day, 30.0, "1");
+                if let Ok(day) = w.day.trim().parse::<u8>() {
+                    let wd = oa_core::Weekday::from_day_of_month(day);
+                    ui.label(text(capitalize(wd.as_str()), META + 0.5, INK_SOFT));
+                }
                 ui.add_space(6.0);
                 changed |= small_field(ui, "Time", &mut w.time, 70.0, "12:00");
                 ui.add_space(6.0);
                 changed |= small_field(ui, "Hearts", &mut w.hearts, 30.0, "–");
             });
-            ui.add_space(10.0);
+            ui.add_space(12.0);
             match result {
                 WhereNowResult::Pending => {}
                 WhereNowResult::Unknown => {
                     ui.label(strong("No schedule rule matches", ROW, INK));
                     ui.label(text("Try another day, time or weather.", META, INK_SOFT));
                 }
-                WhereNowResult::Error(e) => {
-                    warn_strip(ui, e);
-                }
+                WhereNowResult::Error(e) => boxed(ui, "NOTE", e),
                 WhereNowResult::Found(r) => {
                     let mut place = r.location_name.clone();
                     if let (Some(x), Some(y)) = (r.x, r.y) {
@@ -945,8 +1018,7 @@ fn where_now_panel(
                     if let Some(n) = &r.note {
                         ui.add(egui::Label::new(text(n, BODY, INK_SOFT)).wrap());
                     }
-                    ui.add_space(6.0);
-                    // Labelled segments, like a ticket: SINCE | UNTIL | RULE.
+                    ui.add_space(8.0);
                     let mut rule = format!("{} (priority {})", r.rule_label, r.rule_priority);
                     if let Some(f) = &r.festival {
                         rule.push_str(&format!(" · {f}"));
@@ -960,12 +1032,14 @@ fn where_now_panel(
                         ui.spacing_mut().item_spacing.x = 18.0;
                         for (label, value) in [("Since", since), ("Until", until), ("Rule", rule)] {
                             ui.vertical(|ui| {
-                                ui.label(caps(label, INK_SOFT));
+                                ui.add(
+                                    egui::Label::new(caps(label, 10.5, INK_SOFT)).selectable(false),
+                                );
                                 ui.label(text(value, BODY, INK));
                             });
                         }
                     });
-                    ui.add_space(4.0);
+                    ui.add_space(6.0);
                     ui.label(text(
                         format!(
                             "{} · confidence {:.0}%",
@@ -985,36 +1059,18 @@ fn where_now_panel(
 mod tests {
     use super::*;
 
-    /// WCAG relative luminance contrast ratio.
-    fn contrast(a: Color32, b: Color32) -> f32 {
-        let lum = |c: Color32| {
-            let f = |v: u8| {
-                let v = v as f32 / 255.0;
-                if v <= 0.03928 {
-                    v / 12.92
-                } else {
-                    ((v + 0.055) / 1.055).powf(2.4)
-                }
-            };
-            0.2126 * f(c.r()) + 0.7152 * f(c.g()) + 0.0722 * f(c.b())
-        };
-        let (x, y) = (lum(a), lum(b));
-        (x.max(y) + 0.05) / (x.min(y) + 0.05)
-    }
-
     #[test]
     fn text_colours_meet_contrast() {
         for (fg, bg) in [
-            (INK, PAPER),
-            (INK_SOFT, PAPER),
-            (INK_SOFT, PAPER_DEEP),
-            (INK_SOFT, PIN_TINT),
-            (LINK, PAPER),
-            (ON_CORK, CORK),
-            (ON_CORK, CORK_HOVER),
-            (ON_CORK_SOFT, CORK),
-            (WARN_INK, WARN_TINT),
-            (PAPER, INK_SOFT),
+            (INK, PAGE),
+            (INK_SOFT, PAGE),
+            (INK_SOFT, HOVER),
+            (INK, HOVER),
+            (ON_BAR, BAR),
+            (ON_BAR, BAR_HOVER),
+            (ON_BAR_SOFT, BAR),
+            (ON_BAR_SOFT, BAR_HOVER),
+            (PAGE, INK),
         ] {
             assert!(
                 contrast(fg, bg) >= 4.5,
@@ -1022,18 +1078,15 @@ mod tests {
                 contrast(fg, bg)
             );
         }
-        for k in [
-            EntityKind::Npc,
-            EntityKind::Item,
-            EntityKind::Location,
-            EntityKind::Recipe,
-            EntityKind::Quest,
-        ] {
-            let c = kind_color(k);
-            assert!(contrast(c, on_paper(c, 0.13)) >= 4.5, "{k:?} chip");
+        // Every game colour, fallback or the packs' own, carries its text.
+        for c in state::ACCENTS
+            .iter()
+            .chain(&[[0x3d, 0x7a, 0x2a], [0x33, 0x65, 0x8a]])
+        {
+            let a = rgb(*c);
+            assert!(contrast(on(a), a) >= 4.5, "{a:?}: {}", contrast(on(a), a));
         }
-        for s in Season::ALL {
-            assert!(contrast(PAPER, season_color(s)) >= 4.5, "{s:?} segment");
-        }
+        // A light pack colour gets ink, not white.
+        assert_eq!(on(Color32::from_rgb(0xf5, 0xd6, 0x4c)), INK);
     }
 }

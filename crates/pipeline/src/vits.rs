@@ -434,6 +434,7 @@ pub fn import(repo: &Path) -> Result<(PackDoc, ImportReport), String> {
                       Personal use only; not affiliated."
             .into(),
         review_status: "unreviewed".into(),
+        accent: Some("#33658A".into()),
         entities,
         relations,
         schedules: Vec::new(),

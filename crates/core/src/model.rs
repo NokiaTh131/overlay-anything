@@ -414,6 +414,9 @@ pub struct PackDoc {
     pub attribution: String,
     /// `unreviewed` until a human runs `oa-pipeline approve`.
     pub review_status: String,
+    /// The game's colour in the overlay, `#RRGGBB` (optional).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accent: Option<String>,
     pub entities: Vec<Entity>,
     #[serde(default)]
     pub relations: Vec<Relation>,

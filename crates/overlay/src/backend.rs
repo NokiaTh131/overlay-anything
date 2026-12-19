@@ -206,6 +206,7 @@ pub mod fake {
             Ok(match key {
                 "review_status" => Some("unreviewed".into()),
                 "game_name" => Some("Stardew Valley".into()),
+                "game" => Some("stardew_valley".into()),
                 "pack_version" => Some("0.1.0".into()),
                 "schedule_rule_count" => Some("3".into()),
                 "image_count" => Some("12".into()),

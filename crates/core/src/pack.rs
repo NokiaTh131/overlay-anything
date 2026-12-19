@@ -177,6 +177,7 @@ pub fn compile(doc: &PackDoc, path: &std::path::Path) -> Result<(), CompileError
             ("data_license", doc.data_license.clone()),
             ("attribution", doc.attribution.clone()),
             ("review_status", doc.review_status.clone()),
+            ("accent", doc.accent.clone().unwrap_or_default()),
             ("entity_count", doc.entities.len().to_string()),
             ("relation_count", doc.relations.len().to_string()),
             ("schedule_rule_count", doc.schedules.len().to_string()),

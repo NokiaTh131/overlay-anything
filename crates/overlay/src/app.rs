@@ -19,22 +19,25 @@ const EDGE_MARGIN: f32 = 16.0;
 #[derive(Debug, Clone, PartialEq)]
 pub struct Game {
     pub name: String,
+    pub accent: [u8; 3],
     pub path: std::path::PathBuf,
 }
 
 impl Game {
     /// Name from the pack's own meta, else the folder name.
     pub fn at(path: std::path::PathBuf) -> Game {
-        let name = oa_core::Pack::open(&path)
-            .ok()
-            .and_then(|p| p.meta("game_name").ok().flatten())
+        let pack = oa_core::Pack::open(&path).ok();
+        let meta = |k| pack.as_ref().and_then(|p| p.meta(k).ok().flatten());
+        let name = meta("game_name")
             .or_else(|| {
                 path.parent()
                     .and_then(|d| d.file_name())
                     .map(|n| n.to_string_lossy().replace('_', " "))
             })
             .unwrap_or_else(|| path.display().to_string());
-        Game { name, path }
+        let id = meta("game").unwrap_or_else(|| name.clone());
+        let accent = state::accent_rgb(&id, meta("accent").as_deref());
+        Game { name, accent, path }
     }
 }
 
@@ -51,7 +54,7 @@ pub struct OverlayApp {
     state: AppState,
     /// Every game pack found at startup (one entry with `--pack`).
     games: Vec<Game>,
-    game_names: Vec<String>,
+    game_chips: Vec<(String, [u8; 3])>,
     backend: Option<Box<dyn Backend>>,
     /// Friendly message shown when the pack could not be opened.
     missing: Option<String>,
@@ -72,7 +75,7 @@ impl OverlayApp {
     pub fn new(games: Vec<Game>, vis: SharedFold) -> Self {
         let mut app = Self {
             state: AppState::new(vis.get()),
-            game_names: games.iter().map(|g| g.name.clone()).collect(),
+            game_chips: games.iter().map(|g| (g.name.clone(), g.accent)).collect(),
             games,
             backend: None,
             missing: None,
@@ -213,30 +216,32 @@ fn fonts() -> egui::FontDefinitions {
 fn visuals() -> egui::Visuals {
     use egui::{CornerRadius, Stroke};
     let mut v = egui::Visuals::light();
-    v.panel_fill = ui::PAPER;
-    v.window_fill = ui::PAPER;
-    v.extreme_bg_color = ui::PAPER; // text inputs
-    v.faint_bg_color = ui::PAPER_DEEP;
-    v.hyperlink_color = ui::LINK;
-    v.window_stroke = Stroke::new(1.0, ui::RULE_STRONG);
-    v.selection.bg_fill = egui::Color32::from_rgb(0xcf, 0xdf, 0xee);
-    v.selection.stroke = Stroke::new(1.5, ui::LINK);
+    v.panel_fill = ui::PAGE;
+    v.window_fill = ui::PAGE;
+    v.extreme_bg_color = egui::Color32::WHITE; // text inputs sit a step brighter than the page
+    v.faint_bg_color = ui::HOVER;
+    v.hyperlink_color = ui::INK;
+    v.window_stroke = Stroke::new(1.0, ui::INK);
+    v.window_corner_radius = CornerRadius::ZERO;
+    v.menu_corner_radius = CornerRadius::ZERO;
+    v.selection.bg_fill = ui::RULE;
+    v.selection.stroke = Stroke::new(2.0, ui::INK);
     v.text_cursor.stroke = Stroke::new(2.0, ui::INK);
-    let r = CornerRadius::same(6);
     let w = &mut v.widgets;
     w.noninteractive.fg_stroke = Stroke::new(1.0, ui::INK);
     w.noninteractive.bg_stroke = Stroke::new(1.0, ui::RULE);
+    w.noninteractive.corner_radius = CornerRadius::ZERO;
     for (st, bg, border) in [
-        (&mut w.inactive, ui::PAPER, ui::RULE_STRONG),
-        (&mut w.hovered, ui::HOVER, ui::INK_SOFT),
-        (&mut w.active, ui::PAPER_DEEP, ui::INK),
-        (&mut w.open, ui::HOVER, ui::INK_SOFT),
+        (&mut w.inactive, ui::PAGE, 1.5),
+        (&mut w.hovered, ui::HOVER, 2.0),
+        (&mut w.active, ui::HOVER, 2.0),
+        (&mut w.open, ui::HOVER, 2.0),
     ] {
         st.bg_fill = bg;
         st.weak_bg_fill = bg;
-        st.bg_stroke = Stroke::new(1.0, border);
+        st.bg_stroke = Stroke::new(border, ui::INK);
         st.fg_stroke = Stroke::new(1.0, ui::INK);
-        st.corner_radius = r;
+        st.corner_radius = CornerRadius::ZERO;
         st.expansion = 0.0;
     }
     v
@@ -299,7 +304,7 @@ impl eframe::App for OverlayApp {
             &mut self.state,
             self.backend.as_deref(),
             self.missing.as_deref(),
-            &self.game_names,
+            &self.game_chips,
         );
         match action {
             Action::None => {}

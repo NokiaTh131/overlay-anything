@@ -14,6 +14,7 @@
     "data_license": { "type": "string", "minLength": 1 },
     "attribution": { "type": "string", "minLength": 1 },
     "review_status": { "enum": ["unreviewed", "approved"] },
+    "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
     "entities": { "type": "array", "items": { "$ref": "#/$defs/entity" } },
     "relations": { "type": "array", "items": { "$ref": "#/$defs/relation" } },
     "schedules": { "type": "array", "items": { "$ref": "#/$defs/schedule_rule" } },

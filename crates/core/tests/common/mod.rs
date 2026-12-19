@@ -284,6 +284,7 @@ pub fn small_doc() -> PackDoc {
         data_license: "CC0-1.0".into(),
         attribution: "synthetic".into(),
         review_status: "unreviewed".into(),
+        accent: None,
         entities,
         relations,
         schedules,

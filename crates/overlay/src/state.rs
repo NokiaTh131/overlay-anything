@@ -390,6 +390,33 @@ fn scalar_or_json(v: &serde_json::Value) -> String {
 }
 
 /// `gift_tastes` -> `Gift tastes`, `sellPrice` -> `Sell price`.
+/// Fallback game colours (white text reads on each at >= 4.5:1).
+pub const ACCENTS: [[u8; 3]; 8] = [
+    [0x2e, 0x6b, 0x9e], // blue
+    [0x2e, 0x7d, 0x32], // green
+    [0x8e, 0x24, 0xaa], // purple
+    [0xad, 0x14, 0x57], // magenta
+    [0xb2, 0x3a, 0x1e], // rust
+    [0x00, 0x69, 0x5c], // teal
+    [0x8a, 0x4b, 0x00], // umber
+    [0x45, 0x27, 0xa0], // indigo
+];
+
+/// A game's colour: the pack's own `#RRGGBB`, else a fixed pick from
+/// [`ACCENTS`] by the game id, so each game keeps its colour across launches.
+pub fn accent_rgb(game: &str, meta: Option<&str>) -> [u8; 3] {
+    let hex = meta
+        .and_then(|m| m.strip_prefix('#'))
+        .filter(|h| h.len() == 6);
+    if let Some(v) = hex.and_then(|h| u32::from_str_radix(h, 16).ok()) {
+        return [(v >> 16) as u8, (v >> 8) as u8, v as u8];
+    }
+    let h = game.bytes().fold(2_166_136_261u32, |h, b| {
+        (h ^ b as u32).wrapping_mul(16_777_619)
+    });
+    ACCENTS[h as usize % ACCENTS.len()]
+}
+
 pub fn humanize_key(k: &str) -> String {
     let mut out = String::with_capacity(k.len() + 4);
     let mut prev_lower = false;
@@ -466,6 +493,8 @@ pub struct AppState {
     pub unreviewed: bool,
     /// Game name from pack meta (shown in the bar).
     pub pack_label: Option<String>,
+    /// The loaded game's colour (RGB).
+    pub accent: [u8; 3],
     /// Pack meta `attribution` (shown under each card's source).
     pub attribution: Option<String>,
     /// The pack has NPC schedules, so NPC cards get the "Where now?" panel.
@@ -499,6 +528,7 @@ impl AppState {
             where_for: None,
             unreviewed: false,
             pack_label: None,
+            accent: ACCENTS[0],
             attribution: None,
             has_schedules: false,
             has_images: false,
@@ -515,6 +545,9 @@ impl AppState {
     pub fn load_meta(&mut self, backend: &dyn Backend) {
         self.unreviewed = matches!(backend.meta("review_status"), Ok(Some(s)) if s == "unreviewed");
         self.pack_label = backend.meta("game_name").ok().flatten();
+        let game = backend.meta("game").ok().flatten();
+        let id = game.as_deref().or(self.pack_label.as_deref()).unwrap_or("");
+        self.accent = accent_rgb(id, backend.meta("accent").ok().flatten().as_deref());
         self.attribution = backend.meta("attribution").ok().flatten();
         let positive =
             |key| matches!(backend.meta(key), Ok(Some(n)) if n.parse().is_ok_and(|n: u64| n > 0));
@@ -939,6 +972,13 @@ mod tests {
         assert_eq!(s.pack_label.as_deref(), Some("Stardew Valley"));
         assert!(s.has_schedules);
         assert!(s.has_images);
+        assert_eq!(s.accent, accent_rgb("stardew_valley", None));
+        assert_eq!(accent_rgb("x", Some("#3D7A2A")), [0x3d, 0x7a, 0x2a]);
+        assert_eq!(accent_rgb("x", Some("green")), accent_rgb("x", None));
+        assert_ne!(
+            accent_rgb("stardew_valley", None),
+            accent_rgb("village_in_the_shade", None)
+        );
         assert!(s.attribution.is_some());
     }
 

@@ -41,6 +41,7 @@ fn pack(tag: &str) -> Tmp {
         data_license: "CC0-1.0".into(),
         attribution: "x".into(),
         review_status: "unreviewed".into(),
+        accent: None,
         entities: vec![
             ent("npc:abigail", EntityKind::Npc, "Abigail"),
             ent("item:parsnip", EntityKind::Item, "Parsnip"),

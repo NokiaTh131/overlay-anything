@@ -264,12 +264,18 @@ fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool, switchable:
                 _ => st.pack_label.as_deref(),
             };
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if chevron_button(ui, Icon::Close, None, ON_CORK, CORK_HOVER)
+                    .on_hover_text("Close overlay-anything")
+                    .clicked()
+                {
+                    ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+                }
                 let tip = if unfolded {
                     "Fold to a bar (Ctrl+Shift+Space)"
                 } else {
                     "Unfold (Ctrl+Shift+Space)"
                 };
-                let dir = if unfolded { Chevron::Up } else { Chevron::Down };
+                let dir = if unfolded { Icon::Up } else { Icon::Down };
                 if chevron_button(ui, dir, None, ON_CORK, CORK_HOVER)
                     .on_hover_text(tip)
                     .clicked()
@@ -283,7 +289,7 @@ fn bar(ui: &mut egui::Ui, rect: Rect, st: &AppState, unfolded: bool, switchable:
                 if unfolded && switchable {
                     let label = context.unwrap_or("Choose a game");
                     ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
-                        if chevron_button(ui, Chevron::Down, Some(label), ON_CORK_SOFT, CORK_HOVER)
+                        if chevron_button(ui, Icon::Down, Some(label), ON_CORK_SOFT, CORK_HOVER)
                             .on_hover_text("Switch game")
                             .clicked()
                         {
@@ -386,16 +392,17 @@ fn game_picker(
 }
 
 #[derive(Clone, Copy)]
-enum Chevron {
+enum Icon {
     Up,
     Down,
     Left,
+    Close,
 }
 
-/// A flat button with a drawn chevron (and optional label after it).
+/// A flat button with a drawn icon (and optional label after it).
 fn chevron_button(
     ui: &mut egui::Ui,
-    dir: Chevron,
+    dir: Icon,
     label: Option<&str>,
     fg: Color32,
     hover: Color32,
@@ -413,26 +420,17 @@ fn chevron_button(
             p.rect_filled(rect, CornerRadius::same(6), hover);
         }
         let c = egui::pos2(rect.min.x + 14.0, rect.center().y);
-        let (a, b, d) = match dir {
-            Chevron::Up => (
-                Vec2::new(-5.0, 2.5),
-                Vec2::new(5.0, 2.5),
-                Vec2::new(0.0, -2.5),
-            ),
-            Chevron::Down => (
-                Vec2::new(-5.0, -2.5),
-                Vec2::new(5.0, -2.5),
-                Vec2::new(0.0, 2.5),
-            ),
-            Chevron::Left => (
-                Vec2::new(2.5, -5.0),
-                Vec2::new(2.5, 5.0),
-                Vec2::new(-2.5, 0.0),
-            ),
+        let v = Vec2::new;
+        let segments = match dir {
+            Icon::Up => [[v(-5.0, 2.5), v(0.0, -2.5)], [v(0.0, -2.5), v(5.0, 2.5)]],
+            Icon::Down => [[v(-5.0, -2.5), v(0.0, 2.5)], [v(0.0, 2.5), v(5.0, -2.5)]],
+            Icon::Left => [[v(2.5, -5.0), v(-2.5, 0.0)], [v(-2.5, 0.0), v(2.5, 5.0)]],
+            Icon::Close => [[v(-4.5, -4.5), v(4.5, 4.5)], [v(-4.5, 4.5), v(4.5, -4.5)]],
         };
         let stroke = Stroke::new(1.8, fg);
-        p.line_segment([c + a, c + d], stroke);
-        p.line_segment([c + d, c + b], stroke);
+        for [a, b] in segments {
+            p.line_segment([c + a, c + b], stroke);
+        }
         if let Some(g) = galley {
             let pos = egui::pos2(rect.min.x + 26.0, rect.center().y - g.size().y / 2.0);
             p.galley(pos, g, fg);
@@ -636,7 +634,7 @@ fn detail(ui: &mut egui::Ui, st: &mut AppState, backend: &dyn Backend) {
     let d: &Detail = d;
 
     ui.horizontal(|ui| {
-        if chevron_button(ui, Chevron::Left, Some("Back"), INK_SOFT, HOVER)
+        if chevron_button(ui, Icon::Left, Some("Back"), INK_SOFT, HOVER)
             .on_hover_text("Back (Esc)")
             .clicked()
         {

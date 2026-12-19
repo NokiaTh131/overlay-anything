@@ -29,6 +29,7 @@ path, "hidden = asleep", hidden measurements) document v0.1 and are superseded.
 | click a related entity | Open its card (cards stack) |
 | Esc | Back one card; on the result list, fold to the bar |
 | drag the bar | Move the window (it has no title bar) |
+| X button in the bar | Close the overlay |
 
 The detail card shows name, kind, aliases, summary, every `ext` field as
 key/value rows (generic JSON rendering: nested objects become `Parent / Child`

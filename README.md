@@ -2,8 +2,9 @@
 
 A lightweight desktop overlay, written entirely in Rust, for looking up game
 knowledge while you play: items, NPCs, locations, gift tastes, shops and
-"where is this NPC right now?". First game: **Stardew Valley**. The engine is
-game-agnostic; other games are added as data packs.
+"where is this NPC right now?". The engine knows no game: each game is a
+data pack, and the overlay picks one at startup. The repo ships a
+**Stardew Valley** pack; [Add a game](#add-a-game) shows how to make more.
 
 * It always stays on screen. Press **Ctrl+Shift+Space** (or the chevron button)
   to fold it to a small always-on-top bar or unfold the full panel. Idle, it
@@ -21,6 +22,32 @@ game-agnostic; other games are added as data packs.
 > from the build environment. Every fact is marked `llm_extracted` and the pack is
 > `unreviewed`. Run the pipeline against the live wiki (see
 > [How to run it](#how-to-run-it)) and review the report before trusting it.
+
+## Add a game
+
+A game is a folder of JSON files (`data/<game>/scope.json` plus
+`data/<game>/seed/*.json`) that `oa-pipeline` validates, puts in a review
+report, and compiles into `<game>.pack.sqlite`. No Rust code is needed.
+
+**With an AI agent (easiest).** Open the repo in Claude Code (or any agent
+that reads `AGENTS.md`) and say:
+
+> add My Game from https://my-game.example.org/wiki
+
+The bundled skill (`.claude/skills/add-game/`) has the agent check the
+source's licence, write the seed files, build until every fact validates, and
+hand you the review report. You approve it yourself:
+
+```sh
+cargo run --release -p oa-pipeline -- approve --game my_game --reviewer "your name"
+cargo run --release -p oa-pipeline -- compile --input data/my_game/pack.json --out data/my_game/my_game.pack.sqlite
+```
+
+Then copy the `.pack.sqlite` into `data/my_game/` next to
+`overlay-anything.exe`.
+
+**By hand.** The format (entities, relations, ids, pictures, the game's
+colour) and every command are in [docs/adding-a-game.md](docs/adding-a-game.md).
 
 ## Architecture
 
@@ -173,7 +200,8 @@ cargo bench -p oa-core --bench search
 ## Licences: code vs data
 
 * **Code** (everything outside `data/`): **MIT**, see [LICENSE](LICENSE).
-* **Data** (`data/`): **CC BY-NC-SA 3.0**, see [data/LICENSE-DATA](data/LICENSE-DATA).
+* **Data**: each game's folder carries its source's licence.
+  `data/stardew/` is **CC BY-NC-SA 3.0**, see [data/LICENSE-DATA](data/LICENSE-DATA).
   The facts describe, and are meant to be derived from, the Stardew Valley Wiki,
   whose text is CC BY-NC-SA. Keeping the data in its own folder with its own
   licence lets the engine stay MIT while the pack keeps the wiki's share-alike,

@@ -230,7 +230,12 @@ fn hovered(bar: &Bar) -> Vec<u8> {
     };
     let mut out = bar.rgba.clone();
     for row in out.chunks_exact_mut(bar.shape.w as usize * 4) {
-        for px in row.chunks_exact_mut(4).skip(bar.shape.band as usize) {
+        for px in row
+            .as_chunks_mut::<4>()
+            .0
+            .iter_mut()
+            .skip(bar.shape.band as usize)
+        {
             px[..3].iter_mut().for_each(|c| *c = lift(*c));
         }
     }

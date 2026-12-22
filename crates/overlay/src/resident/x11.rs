@@ -234,7 +234,9 @@ impl Shell {
         let (conn, root) = (&*self.conn, self.root());
         let (w, h) = (bar.shape.w as usize, bar.shape.h as usize);
         let bgrx: Vec<u8> = rgba
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .flat_map(|p| [p[2], p[1], p[0], 0])
             .collect();
         let pic = conn.generate_id()?;

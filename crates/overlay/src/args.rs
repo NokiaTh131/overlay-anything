@@ -5,15 +5,40 @@ use std::path::{Path, PathBuf};
 /// Relative location of the default pack.
 pub const DEFAULT_PACK_REL: &str = "data/stardew/stardew.pack.sqlite";
 
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Args {
     pub pack: Option<PathBuf>,
     /// `Some(true)` = `--show`, `Some(false)` = `--start-folded`, `None` = default (unfolded).
     pub start_unfolded: Option<bool>,
     /// Scripted measurement run (see docs/overlay.md).
     pub measure: bool,
+    /// Seconds folded before the UI is unloaded; `None` = never (`--keep-loaded`).
+    pub unload_after: Option<u64>,
+    /// Internal: this is the UI process, started by the resident.
+    pub ui_process: bool,
     pub help: bool,
     pub version: bool,
+}
+
+/// Internal flag the resident adds when it starts the UI process.
+pub const UI_PROCESS: &str = "--ui-process";
+
+/// Folded this long, the UI is unloaded. Long enough that a quick peek away
+/// and back is instant, short enough to free the memory for the game.
+pub const DEFAULT_UNLOAD_AFTER: u64 = 10;
+
+impl Default for Args {
+    fn default() -> Self {
+        Self {
+            pack: None,
+            start_unfolded: None,
+            measure: false,
+            unload_after: Some(DEFAULT_UNLOAD_AFTER),
+            ui_process: false,
+            help: false,
+            version: false,
+        }
+    }
 }
 
 impl Args {
@@ -25,12 +50,17 @@ impl Args {
 pub const USAGE: &str = "\
 overlay-anything - searchable game knowledge overlay
 
-USAGE: overlay-anything [--pack PATH] [--show | --start-folded] [--measure]
+USAGE: overlay-anything [--pack PATH] [--show | --start-folded]
+                        [--unload-after SECS | --keep-loaded] [--measure]
 
   --pack PATH      pack file (default: $OA_PACK, else data/stardew/stardew.pack.sqlite
                    next to the executable, else in the current directory)
   --show           start unfolded (default)
   --start-folded   start folded to the compact bar (--start-hidden is an old alias)
+  --unload-after SECS
+                   free the UI's memory after SECS seconds folded (default 10);
+                   the bar stays on screen and unfolding starts the UI again
+  --keep-loaded    never free it: unfolding is always instant, uses more RAM
   --measure        scripted unfold/search/fold run that prints timings, then exits
   -h, --help       this help
   -V, --version    print version
@@ -47,6 +77,17 @@ pub fn parse<I: IntoIterator<Item = String>>(args: I) -> Result<Args, String> {
             s if s.starts_with("--pack=") => out.pack = Some(PathBuf::from(&s["--pack=".len()..])),
             "--show" => out.start_unfolded = Some(true),
             "--start-folded" | "--start-hidden" => out.start_unfolded = Some(false),
+            "--unload-after" => {
+                let v = it
+                    .next()
+                    .ok_or("--unload-after needs a number of seconds")?;
+                out.unload_after = Some(parse_secs(&v)?);
+            }
+            s if s.starts_with("--unload-after=") => {
+                out.unload_after = Some(parse_secs(&s["--unload-after=".len()..])?)
+            }
+            "--keep-loaded" => out.unload_after = None,
+            UI_PROCESS => out.ui_process = true,
             "--measure" => out.measure = true,
             "-h" | "--help" => out.help = true,
             "-V" | "--version" => out.version = true,
@@ -54,6 +95,11 @@ pub fn parse<I: IntoIterator<Item = String>>(args: I) -> Result<Args, String> {
         }
     }
     Ok(out)
+}
+
+fn parse_secs(s: &str) -> Result<u64, String> {
+    s.parse()
+        .map_err(|_| format!("--unload-after needs a number of seconds, got {s:?}"))
 }
 
 /// Pick the pack path: `--pack`, else `$OA_PACK`, else the default path next
@@ -143,6 +189,11 @@ mod tests {
         assert!(p(&["--bogus"]).is_err());
         assert!(p(&["--measure"]).unwrap().measure);
         assert!(p(&["-h"]).unwrap().help);
+        assert_eq!(p(&["--unload-after", "3"]).unwrap().unload_after, Some(3));
+        assert_eq!(p(&["--unload-after=0"]).unwrap().unload_after, Some(0));
+        assert_eq!(p(&["--keep-loaded"]).unwrap().unload_after, None);
+        assert!(p(&["--unload-after"]).is_err());
+        assert!(p(&["--unload-after", "soon"]).is_err());
     }
 
     #[test]

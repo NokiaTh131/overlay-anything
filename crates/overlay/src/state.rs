@@ -160,7 +160,7 @@ pub enum Screen {
 // ---------------------------------------------------------------------------
 
 /// Raw, editable inputs of the "Where now?" panel (text fields stay as typed).
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct WhereNowInputs {
     pub season: Season,
     pub day: String,
@@ -558,6 +558,35 @@ impl AppState {
         }
     }
 
+    /// Entity ids of the open cards, bottom first.
+    pub fn open_cards(&self) -> Vec<String> {
+        self.stack
+            .iter()
+            .map(|Screen::Detail(d)| d.entity.id.clone())
+            .collect()
+    }
+
+    /// Bring back a folded session: same search, selection, cards and "Where
+    /// now?" inputs. Cards the pack no longer has are skipped.
+    pub fn resume(
+        &mut self,
+        query: String,
+        selected: usize,
+        cards: &[String],
+        where_now: WhereNowInputs,
+        backend: &dyn Backend,
+    ) {
+        self.query = query;
+        self.sync_query(backend);
+        self.selected = clamp_selection(selected, self.results.len());
+        self.where_now = where_now;
+        for id in cards {
+            self.open(id, backend);
+        }
+        self.error = None;
+        self.focus_search = !self.in_detail();
+    }
+
     /// Call after the search box may have changed. Searches only when the
     /// trimmed text differs from the last searched text. Returns whether a search ran.
     pub fn sync_query(&mut self, backend: &dyn Backend) -> bool {
@@ -742,6 +771,33 @@ pub fn top_right_position(monitor: [f32; 2], win: [f32; 2], margin: f32) -> [f32
 mod tests {
     use super::*;
     use crate::backend::fake::FakeBackend;
+
+    #[test]
+    fn resume_restores_a_folded_session() {
+        let b = FakeBackend::sample();
+        let mut a = AppState::new(true);
+        a.query = "a".into();
+        a.sync_query(&b);
+        a.move_selection(1);
+        a.where_now.time = "9pm".into();
+        a.open("npc:abigail", &b);
+        a.open("item:amethyst", &b);
+        a.back();
+        a.refresh_where_now(&b); // the card does this on every frame
+
+        let mut r = AppState::new(true);
+        let mut cards = a.open_cards();
+        assert_eq!(cards, ["npc:abigail"]);
+        cards.push("item:gone".into());
+        r.resume(a.query.clone(), a.selected, &cards, a.where_now.clone(), &b);
+        assert_eq!(r.results, a.results);
+        assert_eq!(r.selected, 1);
+        assert_eq!(r.stack, a.stack);
+        assert_eq!(r.where_result, a.where_result);
+        assert!(!r.focus_search && r.error.is_none());
+        assert_eq!(r.handle_key(NavKey::Esc, &b), Action::None);
+        assert!(!r.in_detail(), "Esc goes back to the same list");
+    }
 
     #[test]
     fn time_parsing() {

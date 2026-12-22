@@ -17,6 +17,46 @@ folding hands keyboard focus back to the window that had it before the unfold
 the active window. Sections below that describe hiding (the direct `set_visible`
 path, "hidden = asleep", hidden measurements) document v0.1 and are superseded.
 
+## Two processes: the resident and the UI
+
+An OpenGL context keeps its driver loaded for as long as it exists, which is
+most of the overlay's memory, and eframe can't drop it while running. So the
+program you start is a small **resident** process (`src/resident/`) that runs
+the UI as a second process (`--ui-process`, internal) and outlives it:
+
+```
+resident: hotkey + folded bar            UI: egui/eframe, OpenGL, pack
+  start / unfold  ── session (JSON) ──>    opens as it was left
+  hotkey          ── toggle ─────────>     folds / unfolds
+  hides its bar   <── ready ──────────     first frame is on screen
+  shows its bar   <── handoff ────────     folded for --unload-after seconds:
+  (same pixels)   ── release ────────>     picture of the bar + session; exits
+```
+
+* **The folded bar never leaves the screen.** The UI photographs its own folded
+  bar, and the resident shows that picture at the same place in a plain X11 or
+  Win32 window that never takes keyboard focus. Hovering, dragging, clicking to
+  unfold and the close button work the same; tooltips are the one thing missing.
+* **The session** is the game, search text, selection, open cards, "Where now?"
+  inputs and window size (`src/handoff.rs`). It lives in memory only; nothing is
+  written to disk. Scroll positions are not kept.
+* **Races**: a handoff says how many toggles the UI had seen. If the resident has
+  sent more, you pressed the hotkey meanwhile, so it ignores the handoff.
+* **Failures**: the UI exits when the resident goes away (its stdin closes), and
+  the resident exits with the UI's code when the UI ends without a handoff.
+* **One process instead**: `--keep-loaded`, `--measure`,
+  `OA_EXIT_AFTER_FIRST_FRAME`, macOS and Wayland sessions.
+
+`scripts/measure_resident.sh`, Xvfb + Mesa llvmpipe, resident set size:
+
+| | before | now |
+|---|---|---|
+| folded, UI unloaded | 118 MB | **6 MB** (0.8 MB own heap) |
+| unfolded | 116-120 MB | 108-111 MB + 6 MB resident |
+| folded to unfolded | ~2 ms | ~2 ms within 10 s of folding, then ~95 ms |
+
+Not measured on Windows yet; a GPU driver there may take longer to load.
+
 ## Controls
 
 | Key / action | Effect |
@@ -55,9 +95,11 @@ off to save binary size and RAM); typing works normally.
 | `--pack PATH` | Pack file. Else `$OA_PACK`, else `data/stardew/stardew.pack.sqlite` next to the executable, else in the current directory. If none exists the window shows a friendly message instead of crashing. |
 | `--show` | Start unfolded (**default**, so a first-time user sees the panel). |
 | `--start-folded` | Start folded to the bar (`--start-hidden` is an old alias). |
+| `--unload-after SECS` | Unload the UI after this long folded (default 10). |
+| `--keep-loaded` | Never unload it: one process, unfolding is always instant. |
 | `--measure` | Scripted run for measurements (see below), then exit. |
 | `OA_EXIT_AFTER_FIRST_FRAME=1` | Print `first_frame_ms=` (process start to first painted frame) and exit. |
-| `OA_TRACE=1` | Print `renderer=`, `first_frame_ms=` and visibility changes. |
+| `OA_TRACE=1` | Print `ui=ready ms=` and `ui=unloaded`; with `--keep-loaded`, `renderer=`, `first_frame_ms=` and fold changes. |
 | `OA_NO_HOTKEY=1` | Do not register the global hotkey (debugging / comparisons). |
 | `OA_MEASURE_QUERIES=a,b,c` | Queries typed by `--measure`. |
 

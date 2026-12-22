@@ -59,7 +59,7 @@ measure_backend() {
     echo "### global hotkey via XTest (no window manager under Xvfb, so keyboard focus is set with xdotool)"
     env "$@" OA_PACK="$PACK" "${XVFB[@]}" bash -c '
       bin=$1
-      OA_TRACE=1 "$bin" --start-hidden > /tmp/oa-hk.$$ 2>&1 & pid=$!
+      OA_TRACE=1 "$bin" --keep-loaded --start-hidden > /tmp/oa-hk.$$ 2>&1 & pid=$!
       sleep 2
       mapped() { xdotool search --onlyvisible --name overlay-anything 2>/dev/null | wc -l; }
       echo "start-hidden mapped=$(mapped) rss_kb=$(awk "/VmRSS/{print \$2}" /proc/$pid/status)"

@@ -1,11 +1,13 @@
 //! The eframe `App`: glue between eframe, the pure state and the drawing code.
 
 use crate::backend::Backend;
+use crate::handoff::{BarShape, Header, Session};
 use crate::hotkey::SharedFold;
 use crate::measure::{Cmd, Measure};
 use crate::state::{self, Action, AppState, Fold};
 use crate::ui;
-use eframe::egui::{self, Vec2, ViewportCommand};
+use crate::ui_link::UiLink;
+use eframe::egui::{self, Pos2, Rect, Vec2, ViewportCommand};
 
 /// Unfolded window size in points (the user can resize it; folding keeps the width).
 pub const WINDOW_SIZE: [f32; 2] = [520.0, 640.0];
@@ -55,6 +57,8 @@ pub struct OverlayApp {
     /// Every game pack found at startup (one entry with `--pack`).
     games: Vec<Game>,
     game_chips: Vec<(String, [u8; 3])>,
+    /// Index in `games` of the open game.
+    game: usize,
     backend: Option<Box<dyn Backend>>,
     /// Friendly message shown when the pack could not be opened.
     missing: Option<String>,
@@ -66,6 +70,10 @@ pub struct OverlayApp {
     unfolded_size: Vec2,
     focus: focus::Restore,
     pub measure: Option<Measure>,
+    /// Link to the resident process, when this is its UI process.
+    pub link: Option<UiLink>,
+    /// Where to open instead of the top-right corner (a resumed session), in points.
+    position: Option<[f32; 2]>,
     /// Global hotkey registration; dropping it unregisters the hotkey.
     pub hotkey: Option<crate::hotkey::Hotkey>,
 }
@@ -77,6 +85,7 @@ impl OverlayApp {
             state: AppState::new(vis.get()),
             game_chips: games.iter().map(|g| (g.name.clone(), g.accent)).collect(),
             games,
+            game: 0,
             backend: None,
             missing: None,
             vis,
@@ -85,6 +94,8 @@ impl OverlayApp {
             unfolded_size: WINDOW_SIZE.into(),
             focus: Default::default(),
             measure: None,
+            link: None,
+            position: None,
             hotkey: None,
         };
         match app.games.len() {
@@ -95,6 +106,72 @@ impl OverlayApp {
         app
     }
 
+    /// Reopen a session the resident kept while the UI was unloaded.
+    pub fn resume(&mut self, s: Session) {
+        self.unfolded_size = s.size.into();
+        self.position = Some(s.pos);
+        self.focus.remember(); // our window is not up yet: this is the game
+        let game = |g: &Game| Some(&g.path) == s.pack.as_ref();
+        if let Some(i) = self.games.iter().position(game) {
+            if self.games.len() > 1 {
+                self.pick(i);
+            }
+            if let Some(b) = &self.backend {
+                self.state
+                    .resume(s.query, s.selected, &s.cards, s.where_now, b.as_ref());
+            }
+        }
+        self.state.picking = s.picking;
+        self.state.game_sel = s.game_sel;
+    }
+
+    /// The session and the folded bar's geometry, or `None` while the bar is
+    /// not at rest (still resizing, or under the pointer and so highlighted).
+    fn handoff(&self, ctx: &egui::Context, toggles: u32) -> Option<Header> {
+        let (rect, scale, pointer) = ctx.input(|i| {
+            let scale = i.viewport().native_pixels_per_point.unwrap_or(1.0);
+            (i.viewport().inner_rect, scale, i.pointer.latest_pos())
+        });
+        let rect = rect.filter(|r| (r.height() - BAR_HEIGHT).abs() < 1.0)?;
+        if pointer.is_some_and(|p| Rect::from_min_size(Pos2::ZERO, rect.size()).contains(p)) {
+            return None;
+        }
+        let px = |v: f32| (v * scale).round() as i32;
+        let st = &self.state;
+        let band = if st.pack_label.is_some() {
+            BAR_HEIGHT
+        } else {
+            0.0
+        };
+        Some(Header {
+            toggles,
+            session: Session {
+                pack: self
+                    .backend
+                    .is_some()
+                    .then(|| self.games.get(self.game).map(|g| g.path.clone()))
+                    .flatten(),
+                picking: st.picking,
+                game_sel: st.game_sel,
+                query: st.query.clone(),
+                selected: st.selected,
+                cards: st.open_cards(),
+                where_now: st.where_now.clone(),
+                size: self.unfolded_size.into(),
+                pos: rect.min.into(),
+            },
+            bar: BarShape {
+                x: px(rect.min.x),
+                y: px(rect.min.y),
+                w: px(rect.width()) as u32,
+                h: px(rect.height()) as u32,
+                close_from: px(rect.width() - ui::CLOSE_ZONE) as u32,
+                band: px(band) as u32,
+                scale,
+            },
+        })
+    }
+
     /// Switch to game `i`: fresh search and cards, same fold state.
     fn pick(&mut self, i: usize) {
         let Some(game) = self.games.get(i) else {
@@ -102,6 +179,7 @@ impl OverlayApp {
         };
         self.state = AppState::new(self.state.fold.is_unfolded());
         self.state.game_sel = i;
+        self.game = i;
         self.state.focus_search = true;
         match open_pack(&game.path) {
             Ok(b) => {
@@ -137,7 +215,9 @@ impl OverlayApp {
             ctx.send_viewport_cmd(ViewportCommand::InnerSize(self.unfolded_size));
             ctx.send_viewport_cmd(ViewportCommand::MinInnerSize(MIN_UNFOLDED.into()));
             ctx.send_viewport_cmd(ViewportCommand::Resizable(true));
-            if !first {
+            if first && self.position.is_some() {
+                ctx.send_viewport_cmd(ViewportCommand::Focus);
+            } else if !first {
                 // Before taking focus: remember who had it (normally the game).
                 self.focus.remember();
                 ctx.send_viewport_cmd(ViewportCommand::Focus);
@@ -253,6 +333,9 @@ fn visuals() -> egui::Visuals {
 impl eframe::App for OverlayApp {
     /// Runs before every pass.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        if let Some(l) = self.link.as_mut() {
+            l.on_logic();
+        }
         // The hotkey thread may have flipped the flag; bring the UI state in line
         // (`ui()` then resizes the window).
         let want = Fold::from_bool(self.vis.get());
@@ -297,7 +380,9 @@ impl eframe::App for OverlayApp {
             if self.measure.is_some() {
                 println!("renderer={}", renderer_info(frame));
             }
-            if let Some(mon) = ctx.input(|i| i.viewport().monitor_size) {
+            if let Some(pos) = self.position {
+                ctx.send_viewport_cmd(ViewportCommand::OuterPosition(pos.into()));
+            } else if let Some(mon) = ctx.input(|i| i.viewport().monitor_size) {
                 let pos = state::top_right_position([mon.x, mon.y], WINDOW_SIZE, EDGE_MARGIN);
                 ctx.send_viewport_cmd(ViewportCommand::OuterPosition(pos.into()));
             }
@@ -322,6 +407,11 @@ impl eframe::App for OverlayApp {
         self.sync_window(&ctx);
         if let Some(m) = self.measure.as_mut() {
             m.on_ui(&ctx);
+        }
+        if let Some(mut l) = self.link.take() {
+            let folded = !self.state.fold.is_unfolded();
+            l.on_ui(&ctx, &self.vis, folded, |seen| self.handoff(&ctx, seen));
+            self.link = Some(l);
         }
     }
 

@@ -17,6 +17,7 @@ wgpu = ["eframe/wgpu"]
 [dependencies]
 oa-core = { path = "../core" }
 eframe = { version = "0.38", default-features = false, features = ["default_fonts", "x11", "wayland"] }
+serde.workspace = true
 serde_json.workspace = true
 # Already built for eframe; decodes the pack's PNG pictures.
 image = { version = "0.25", default-features = false, features = ["png"] }
@@ -29,7 +30,11 @@ x11rb = { version = "0.13", features = ["xkb"] }
 [target.'cfg(not(target_os = "linux"))'.dependencies]
 global-hotkey = "0.11"
 
-# Windows: give keyboard focus back to the game on fold. winit already links
-# windows-sys 0.52, so this adds no new crate.
+# Windows: give keyboard focus back to the game on fold, and the resident's bar
+# window (`resident/win32.rs`). winit already links windows-sys 0.52, so this
+# adds no new crate.
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse"] }
+windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.52", features = ["Win32_System_ProcessStatus", "Win32_System_Threading"] }

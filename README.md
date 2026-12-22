@@ -11,6 +11,9 @@ data pack, and the overlay picks one at startup. The repo ships a
 * It always stays on screen. Press **Ctrl+Shift+Space** (or the chevron button)
   to fold it to a small always-on-top bar or unfold the full panel. Idle, it
   does no rendering and no polling, ~0% CPU.
+* Folded for 10 seconds, it unloads its UI and keeps only the bar and the hotkey:
+  ~6 MB of RAM instead of ~118 MB (measured on Linux). Unfolding brings back the
+  same card or search.
 * Type to search (typo-tolerant: `parsnp` finds Parsnip). Enter opens a card.
 * Item cards show where to buy it, who loves it, what it is made from, each
   with its wiki source. NPC cards have a **Where now?** panel: set the in-game
@@ -173,6 +176,8 @@ cargo build --release -p oa-overlay
 * **Ctrl+Shift+Space** folds/unfolds it from anywhere (so does the chevron button
   in the bar, or a click on the folded bar); **Esc** goes back one card, or folds
   it from the result list. Nothing hides it completely. Drag the bar to move it.
+* `--unload-after SECS` changes when a folded overlay frees its memory (default
+  10); `--keep-loaded` never does, so unfolding is always instant.
 * Run Stardew Valley in **Windowed** or **Windowed Borderless** mode;
   exclusive fullscreen draws over every other window.
 * To ship it, copy `overlay-anything.exe` and `data\stardew\stardew.pack.sqlite`

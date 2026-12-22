@@ -59,6 +59,13 @@ pub fn toggle_from_any_thread(ctx: &egui::Context, vis: &SharedFold) -> bool {
     now
 }
 
+/// Tell the user the global hotkey is off, and why.
+pub fn warn_unavailable(why: &str) {
+    eprintln!("overlay-anything: global hotkey Ctrl+Shift+Space unavailable ({why}); use the window's own shortcuts");
+}
+
+#[cfg(target_os = "linux")]
+pub use platform::KeyFilter;
 pub use platform::{register, Hotkey};
 
 /// Windows / macOS: the `global-hotkey` crate. Its manager must be created on
@@ -122,8 +129,35 @@ mod platform {
     const XK_SPACE: u32 = 0x0020;
 
     pub struct Hotkey {
-        conn: Option<RustConnection>,
+        /// The connection and its default screen, until a listener takes them.
+        conn: Option<(RustConnection, usize)>,
         keycode: u8,
+    }
+
+    /// Picks the hotkey's presses out of the X event stream, without key repeat.
+    pub struct KeyFilter {
+        keycode: u8,
+        held: bool,
+    }
+
+    impl KeyFilter {
+        pub fn pressed(&mut self, ev: &Event) -> bool {
+            let relevant =
+                KeyButMask::CONTROL | KeyButMask::SHIFT | KeyButMask::MOD1 | KeyButMask::MOD4;
+            let wanted = KeyButMask::CONTROL | KeyButMask::SHIFT;
+            match ev {
+                Event::KeyPress(e)
+                    if e.detail == self.keycode && (e.state & relevant) == wanted =>
+                {
+                    !std::mem::replace(&mut self.held, true)
+                }
+                Event::KeyRelease(e) if e.detail == self.keycode => {
+                    self.held = false;
+                    false
+                }
+                _ => false,
+            }
+        }
     }
 
     /// Lock modifiers that must not prevent the hotkey from matching.
@@ -175,7 +209,7 @@ mod platform {
         }
         conn.flush().map_err(|e| e.to_string())?;
         Ok(Hotkey {
-            conn: Some(conn),
+            conn: Some((conn, screen)),
             keycode,
         })
     }
@@ -197,28 +231,30 @@ mod platform {
     }
 
     impl Hotkey {
+        /// The X connection holding the grab, its default screen, and the filter.
+        pub fn into_parts(self) -> Option<(RustConnection, usize, KeyFilter)> {
+            let (conn, screen) = self.conn?;
+            let keys = KeyFilter {
+                keycode: self.keycode,
+                held: false,
+            };
+            Some((conn, screen, keys))
+        }
+
         /// Spawn the helper thread; it owns the X connection from now on.
         pub fn spawn_listener(&mut self, ctx: egui::Context, vis: SharedFold) {
-            let Some(conn) = self.conn.take() else { return };
-            let keycode = self.keycode;
+            let taken = Hotkey {
+                conn: self.conn.take(),
+                keycode: self.keycode,
+            };
+            let Some((conn, _, mut keys)) = taken.into_parts() else {
+                return;
+            };
             spawn("oa-hotkey", move || {
-                let relevant =
-                    KeyButMask::CONTROL | KeyButMask::SHIFT | KeyButMask::MOD1 | KeyButMask::MOD4;
-                let wanted = KeyButMask::CONTROL | KeyButMask::SHIFT;
-                let mut held = false;
                 // Blocks in the kernel until the X server sends something.
                 while let Ok(ev) = conn.wait_for_event() {
-                    match ev {
-                        Event::KeyPress(e)
-                            if e.detail == keycode && (e.state & relevant) == wanted =>
-                        {
-                            if !held {
-                                held = true;
-                                toggle_from_any_thread(&ctx, &vis);
-                            }
-                        }
-                        Event::KeyRelease(e) if e.detail == keycode => held = false,
-                        _ => {}
+                    if keys.pressed(&ev) {
+                        toggle_from_any_thread(&ctx, &vis);
                     }
                 }
             });
@@ -226,7 +262,7 @@ mod platform {
     }
 }
 
-fn spawn(name: &str, f: impl FnOnce() + Send + 'static) {
+pub fn spawn(name: &str, f: impl FnOnce() + Send + 'static) {
     if let Err(e) = std::thread::Builder::new()
         .name(name.into())
         .stack_size(128 * 1024)

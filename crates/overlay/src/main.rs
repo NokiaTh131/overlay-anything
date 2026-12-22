@@ -8,12 +8,16 @@
 mod app;
 mod args;
 mod backend;
+mod handoff;
 mod hotkey;
 mod measure;
+#[cfg(any(windows, target_os = "linux"))]
+mod resident;
 mod state;
 #[cfg(test)]
 mod synth;
 mod ui;
+mod ui_link;
 
 use app::{Game, OverlayApp, WINDOW_SIZE};
 use eframe::egui;
@@ -38,6 +42,26 @@ fn main() {
         println!("overlay-anything {}", env!("CARGO_PKG_VERSION"));
         return;
     }
+
+    let env_on = |name| std::env::var_os(name).is_some_and(|v| v != "0");
+    let no_hotkey = env_on("OA_NO_HOTKEY");
+    let exit_after_first_frame = env_on("OA_EXIT_AFTER_FIRST_FRAME");
+    // Normally this process only keeps the hotkey and the folded bar, and runs
+    // the UI in a second one. The measuring modes and `--keep-loaded` use one.
+    let single = args.measure || exit_after_first_frame || args.unload_after.is_none();
+    #[cfg(any(windows, target_os = "linux"))]
+    if !args.ui_process && !single {
+        match resident::run(!no_hotkey) {
+            Ok(code) => std::process::exit(code),
+            Err(e) => eprintln!("overlay-anything: keeping the UI loaded ({e})"),
+        }
+    }
+    let ui_process = args.ui_process && !single;
+    let session = if ui_process {
+        ui_link::read_session()
+    } else {
+        None
+    };
 
     let exe_dir = std::env::current_exe()
         .ok()
@@ -67,30 +91,26 @@ fn main() {
     };
     let games: Vec<Game> = packs.into_iter().map(Game::at).collect();
 
-    let exit_after_first_frame =
-        std::env::var_os("OA_EXIT_AFTER_FIRST_FRAME").is_some_and(|v| v != "0");
-    let unfolded = args.unfolded_at_start();
+    let unfolded = session.is_some() || args.unfolded_at_start();
     let vis = SharedFold::new(unfolded);
 
     // The hotkey manager must be created on the main thread before the event
     // loop and kept alive until exit (dropping it unregisters the hotkey).
-    let no_hotkey = std::env::var_os("OA_NO_HOTKEY").is_some_and(|v| v != "0");
-    let mut hotkey = match if no_hotkey {
-        Err("disabled by OA_NO_HOTKEY".to_string())
+    // The resident has it already when this is its UI process.
+    let mut hotkey = if no_hotkey || ui_process {
+        None
     } else {
         hotkey::register()
-    } {
-        Ok(h) => Some(h),
-        Err(e) => {
-            eprintln!("overlay-anything: global hotkey Ctrl+Shift+Space unavailable ({e}); use the window's own shortcuts");
-            None
-        }
+            .inspect_err(|e| hotkey::warn_unavailable(e))
+            .ok()
     };
 
-    let options = native_options();
+    let options = native_options(session.as_ref());
     // OA_TRACE=1: print first-frame time and fold changes (used by scripts/measure_overlay.sh).
-    let trace = std::env::var_os("OA_TRACE").is_some_and(|v| v != "0");
+    // The UI process's stdout belongs to the resident.
+    let trace = env_on("OA_TRACE") && !ui_process;
     let measure_on = args.measure || exit_after_first_frame || trace;
+    let grace = args.unload_after.map(std::time::Duration::from_secs);
     let measure_queries = vec![
         "abi".to_string(),
         "parsnip".into(),
@@ -105,6 +125,13 @@ fn main() {
         Box::new(move |cc| {
             app::configure_context(&cc.egui_ctx);
             let mut app = OverlayApp::new(games, vis.clone());
+            if let Some(s) = session {
+                app.resume(s);
+            }
+            if let (true, Some(grace)) = (ui_process, grace) {
+                let link = ui_link::UiLink::start(cc.egui_ctx.clone(), vis.clone(), grace);
+                app.link = Some(link);
+            }
             if let Some(h) = hotkey.as_mut() {
                 h.spawn_listener(cc.egui_ctx.clone(), vis.clone());
             }
@@ -126,8 +153,8 @@ fn main() {
     }
 }
 
-fn native_options() -> eframe::NativeOptions {
-    let viewport = egui::ViewportBuilder::default()
+fn native_options(session: Option<&handoff::Session>) -> eframe::NativeOptions {
+    let mut viewport = egui::ViewportBuilder::default()
         .with_title("overlay-anything")
         .with_app_id("overlay-anything")
         .with_inner_size(WINDOW_SIZE)
@@ -137,6 +164,9 @@ fn native_options() -> eframe::NativeOptions {
         .with_always_on_top()
         .with_taskbar(false)
         .with_resizable(true);
+    if let Some(s) = session {
+        viewport = viewport.with_inner_size(s.size).with_position(s.pos);
+    }
     #[allow(unused_mut)]
     let mut opts = eframe::NativeOptions {
         viewport,

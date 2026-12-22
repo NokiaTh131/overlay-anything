@@ -25,7 +25,10 @@ pub const INK_SOFT: Color32 = Color32::from_rgb(0x55, 0x55, 0x55);
 pub const RULE: Color32 = Color32::from_rgb(0xd6, 0xd6, 0xd0);
 pub const HOVER: Color32 = Color32::from_rgb(0xee, 0xee, 0xe8);
 pub const BAR: Color32 = INK;
-const BAR_HOVER: Color32 = Color32::from_rgb(0x36, 0x36, 0x36);
+pub const BAR_HOVER: Color32 = Color32::from_rgb(0x36, 0x36, 0x36);
+/// Right end of the bar that belongs to the close button: its 28 pt, the 8 pt
+/// margin and half the gap to the fold button.
+pub const CLOSE_ZONE: f32 = 40.0;
 const ON_BAR: Color32 = Color32::WHITE;
 const ON_BAR_SOFT: Color32 = Color32::from_rgb(0xb8, 0xb8, 0xb8);
 

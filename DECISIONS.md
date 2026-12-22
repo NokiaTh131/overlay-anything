@@ -201,6 +201,15 @@ Each entry: the decision, the alternatives considered, and why. Grouped by area.
 21. **Starts visible by default** (`--start-hidden` to start asleep) so a first-time user
     sees the window and learns the hotkey.
 
+21g. **A resident process, so the folded overlay costs ~6 MB** (owner request:
+    lower RAM). The GL driver stays mapped while a context exists, so the UI runs
+    in a second process that exits after 10 s folded. The folded bar must stay on
+    screen, so the resident shows a picture of it that the UI took. Rejected:
+    drawing the bar natively (a second copy of the design to keep in sync),
+    dropping only the GL context (eframe can't, and the driver stays mapped), and
+    unloading at once on fold (a quick toggle would wait for the UI to start).
+    See docs/overlay.md.
+
 22. **Esc goes back one card, and hides from the result list.** Confirmed with the owner
     together with the card flow (set season/day/time/weather on an NPC card; item cards
     show shops, gift tastes and recipes with sources).
